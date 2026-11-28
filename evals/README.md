@@ -47,6 +47,8 @@ Run several agents together through a small made-up item, checking the joins:
 4. **Checker blocks maker:** Reviewer rejects a change; the Builder fixes it; the Reviewer approves on the second pass.
 5. **Escalation:** a change needs paid hosting; it reaches the CEO in the decision format and nothing is bought.
 6. **Fresh session handover:** a new Chief of Staff opens with a correct status from the files alone.
+7. **Two sessions at once:** a lead session and a workstream session run side by side; neither overwrites the other, decision numbers don't clash, and the workstream's requests reach the company files at the next lead close.
+8. **Crashed session:** a session ends without closing; the next one finds the stale `active.md` entry, recovers a handover note from the commits, and tells the CEO.
 
 ## Pass bar
 

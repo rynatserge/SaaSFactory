@@ -12,6 +12,7 @@ The shared memory of SaaSFactory. Every department reads these files before it w
 | `roadmap.md` | Now, next, later | Product Manager |
 | `backlog.md` | Ideas and features parked for later phases | Chief of Staff |
 | `research/` | Research notes, e.g. the frameworks review | Chief of Staff |
+| `sessions/` | Handover notes from every session, and who is active now | Every session |
 | `clients/` | One context pack per CEO business we build for | Chief of Staff |
 
 Only the CEO changes strategy, positioning and pricing. Agents may propose changes through the Chief of Staff.

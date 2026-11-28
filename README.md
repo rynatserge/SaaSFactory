@@ -10,6 +10,7 @@ Status: **v1**, ratified 2026-11-28 (decision 0008).
 | --- | --- |
 | `CLAUDE.md` | The constitution, read at the start of every session |
 | `departments/office-of-ceo/chief-of-staff.md` | How the Chief of Staff (the main session) works |
+| `departments/office-of-ceo/sessions.md` | Starting, closing and running sessions side by side |
 | `departments/product-engineering/` | Charter, pipeline, gate packs, Definition of Done |
 | `.claude/agents/` | The 11 role agents |
 | `.claude/settings.json`, `.claude/hooks/` | Plugins, permissions and the secret-file block |

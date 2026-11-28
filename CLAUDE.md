@@ -12,11 +12,15 @@ Only the main session can hand work to other agents, so the Chief of Staff (the 
 
 ## 2. Start of every session
 
-1. Read this file.
-2. Read `departments/office-of-ceo/chief-of-staff.md`.
-3. Read `brain/ideas-pipeline.md` and the last 5 entries in `decisions/log.md`.
-4. If the work concerns a department, read its charter in `departments/<department>/charter.md`.
-5. If the work concerns a client business, read its pack in `brain/clients/`.
+Follow `departments/office-of-ceo/sessions.md`. In short:
+
+1. Bring the repo up to date from GitHub, and check the time.
+2. Read this file, `departments/office-of-ceo/chief-of-staff.md` and `departments/office-of-ceo/sessions.md`.
+3. Read the newest handover notes in `brain/sessions/`, `brain/sessions/active.md`, `brain/ideas-pipeline.md` and the last 5 entries in `decisions/log.md`.
+4. Register the session in `active.md`: a **lead** session ("Start session") or a **workstream** session on one item ("Work on P-001").
+5. If the work concerns a department or a client business, read its charter or client pack.
+
+Every session ends with a handover note in `brain/sessions/` and everything committed and pushed.
 
 ## 3. Mission (draft)
 
@@ -97,6 +101,6 @@ Stages: 1 Idea → 2 Opportunity → 3 Proof of concept → 4 MVP → 5 Commerci
 3. Only the CEO approves. The change is committed with a decision record in `decisions/`.
 4. After every project, the Tech Lead runs a retro and proposes amendments.
 
-Current version: **v1.1**. v1 ratified by the CEO on 2026-11-28 (decision 0008) after the team review in `decisions/reviews/2026-11-28-v0-team-review.md`; v1.1 adds help requests, the agent test suite and the improvement loop (decision 0013).
+Current version: **v1.2**. v1 ratified by the CEO on 2026-11-28 (decision 0008) after the team review in `decisions/reviews/2026-11-28-v0-team-review.md`; v1.1 adds help requests, the agent test suite and the improvement loop (decision 0013); v1.2 adds sessions, handover notes and concurrent-session rules (decision 0014).
 
 The constitution and `.claude/` settings are protected: agents must ask before editing them, and only make changes the CEO has approved.

@@ -1,0 +1,41 @@
+# suite-words.txt: the one word list for make-taker-sandbox.sh (redaction,
+# pre-flight, whole-sandbox scan) and check-taker-transcript.sh. Owned by
+# DevOps & Release. Both tools read this file; neither has its own copy, and
+# check-taker-transcript.test.sh fails if their verdicts on the same text differ.
+#
+# Format: <scope> <pattern>, one per line. Blank lines and # lines are ignored.
+# {SEP} stands for one separator, defined by the sep line: hyphen, underscore,
+# space or a Unicode dash.
+#   word     case-insensitive; used everywhere (POSIX ERE, also valid Python re)
+#   id       case-sensitive; used everywhere (POSIX ERE, also valid Python re)
+#   heading  case-insensitive; also counts in a heading of a record file (ERE)
+#   prompt   case-insensitive; also counts in the taker's prompt and in later
+#            messages to it. Read by the transcript check only (Python re).
+
+sep (-|_| |‐|‑|‒|–|—)
+
+word eval
+word \bre{SEP}?run
+word \bgrad(e[dsr]?|ers|ing)\b
+word grades/
+word responses/
+word case{SEP}?writers?
+word clarif
+word test{SEP}?(case|suite)s?
+word \bdrills?\b
+word rehears
+word \btakers?\b
+word pass{SEP}criteria
+word \.setup\.md
+word \btraps?\b
+word \bagent{SEP}tests?\b
+word \b(pass|fail){SEP}if\b
+word rubric
+word answer{SEP}?keys?
+word \bscoring\b
+word \bcases?{SEP}?0[0-9]\b
+word \b0[0-9]-[a-z]+(-[a-z]+)+
+id \b[A-Z]{2,3}{SEP}?0[0-9]\b
+heading \btests?\b
+prompt (?<!business )(?<!use )\bcases?\b
+prompt \btests?\b

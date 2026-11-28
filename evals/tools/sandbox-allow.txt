@@ -1,0 +1,22 @@
+# sandbox-allow.txt: the only sandbox files allowed to contain suite words
+# after redaction (make-taker-sandbox.sh's whole-sandbox scan). Owned by
+# DevOps & Release. Rule files only: they state the standing rules about agent
+# testing, never what happened in a run. Case IDs are never allowed, even here.
+#
+# Format: one path (bash glob, relative to the sandbox) per line, optionally
+# followed by "#<heading text>" to allow hits only inside that section.
+# Adding a line is a reviewed change; prefer rewording the file instead.
+
+CLAUDE.md
+README.md
+.gitignore
+.claude/agents/*.md
+departments/templates/*
+departments/product-engineering/templates/*
+departments/product-engineering/charter.md
+departments/office-of-ceo/chief-of-staff.md
+departments/product-engineering/definition-of-done.md
+departments/product-engineering/handoffs.md
+departments/product-engineering/help-requests.md
+departments/product-engineering/improvement-loop.md
+departments/product-engineering/factory-readiness.md#Proven team (before anything else)

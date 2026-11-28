@@ -18,10 +18,14 @@ What the Chief of Staff puts in front of the CEO at each gate, from `templates/g
 - Pricing hypothesis and rough economics (or value or reuse case)
 - Each kill criterion: hit or not
 - Biggest risk, and whether a proof of concept is needed (Tech Lead's view)
+- Whether the product has screens to design, and when the prototype will be ready for gate 3
 
 ## Gate 3: MVP spec sign-off
 
 - Each user story in one line, with a link to the full spec
+- **Try it on your phone:** the private prototype link, with 3 to 6 things to try (Phone). Approving the gate approves these screens and their wording, apart from any items marked [needs CEO] that are listed separately. Nothing is built before this.
+- Prototype checked by the Product Manager (covers the spec, nothing added) and QA (accessible to WCAG 2.2 AA, every state testable), with their verdicts
+- Brand or visual direction, if not already set: 2 or 3 options in the decision format, with the neutral default
 - What is out of scope
 - Spec checked by QA (every criterion testable) and Tech Lead (feasible), with their verdicts
 - What the proof of concept showed, or why it was skipped
@@ -33,6 +37,7 @@ What the Chief of Staff puts in front of the CEO at each gate, from `templates/g
 ## Gate 4: Demo and go-live sign-off
 
 - Preview link, with a short script of what to try
+- **Matches what you approved:** the Product Designer's design-match check of every screen on the preview link, on a phone and a desktop, with any differences and why
 - Definition of Done confirmed for every story, or exceptions listed
 - Auditor's verdict
 - Open risks, and any risk acceptance needed (constitution standard 9)

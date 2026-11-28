@@ -9,6 +9,7 @@ The team owns **how** we work. "How" means recognised best practice, not reasona
 | Ideation | Jobs to be Done; Teresa Torres, *Continuous Discovery Habits* (opportunity solution trees); Marty Cagan, *Inspired* (value, usability, feasibility and viability risks) | Frame the customer's job and pain before any solution; name the riskiest assumption |
 | Validation (stage 2) | Lean Startup (Eric Ries): falsifiable hypotheses with kill criteria set in advance; Rob Fitzpatrick, *The Mom Test* for evidence quality | Evidence over opinion; cheapest test first |
 | Proof of concept | Spike or prototype to retire the riskiest assumption only | Throwaway; time-boxed; answers one question |
+| Design (stages 2 to 4) | Nielsen's 10 usability heuristics; mobile first (Luke Wroblewski); Atomic Design (Brad Frost) for the design system; GOV.UK Design System patterns and content style guide for plain language; WCAG 2.2 AA | Prototype before build; test it on a phone; design tokens, not one-off values |
 | MVP | Lean Startup MVP; Basecamp *Shape Up* (fixed time, variable scope; appetite set before building) | Smallest thing real users will use or pay for; scope cut, never quality |
 | Commercial release | Stage-Gate (Robert Cooper) go/kill gates; staged rollout behind feature flags | Launch to a small group first; measure; widen |
 | Scale | Product metrics (activation, retention, revenue); Sean Ellis product/market fit test | Grow what retains |

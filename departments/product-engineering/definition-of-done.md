@@ -13,6 +13,8 @@ Applies to every feature from the MVP stage onward. A feature is done only when 
 - [ ] No secrets in the code; keys only in the named secret stores (constitution standard 7)
 - [ ] Each organisation can only see its own data, proved by automated cross-customer tests
 - [ ] Accessibility: automated scan passes, **and** QA's manual checks recorded (keyboard only, screen reader smoke test, 200% zoom, visible focus)
+- [ ] Screens match the approved design and wording (or a logged, agreed design change), checked by the Product Designer on the preview link at 320px and desktop widths, with screenshots in the story log
+- [ ] Screens use only design-system tokens and components; any new component was added to the design system first
 - [ ] Works on latest Chrome, Safari and Firefox, plus one mobile screen size
 - [ ] Pages meet the Core Web Vitals "good" thresholds on the preview link
 - [ ] Analytics events in place for every user action in the spec
@@ -27,6 +29,7 @@ Applies to every feature from the MVP stage onward. A feature is done only when 
 - [ ] All automated checks pass
 - [ ] Approved by the reviewer identity
 - [ ] No secrets; data separation tests pass if any data is touched
+- [ ] If a screen changed: Product Designer confirms it uses the design system and approved wording
 
 ## Checks that enforce this
 

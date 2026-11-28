@@ -8,6 +8,8 @@
 
 Files to read, plan section, any decisions that apply.
 
+Designs: link to screens and handoff note (if the story changes a screen).
+
 ## Log
 
 Each agent adds an entry when it finishes its part. Newest at the bottom.

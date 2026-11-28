@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0029 | D-007 approved ("Yes"): the extra blocks beyond D-004's wording stay (HR toolkit connectors; claude.ai Gmail, Google Calendar, HubSpot). Closes Auditor M3's approval gap for 0025 | CEO | project settings |
 | 2026-11-28 | 0028 | v1.4: agent instruction files are the team's (passing test plus Auditor check, then a what-and-why summary to the CEO, who can veto); constitution, settings and hooks stay with the CEO. Retrospective OK for today's PM and Builder edits (D-006, option A) | CEO | `0028-v1-4-agent-files-team-owned.md` |
 | 2026-11-28 | 0027 | D-005 approved: the six synced toolkits (engineering, marketing, HR, product management, sales, customer support) switched off for SaaSFactory sessions only. CEO's words: "We don't need them until we have a product." Revisit when a product exists, each with a Security report | CEO | `0026-synced-toolkits-and-npm-security-report.md` |
 | 2026-11-28 | 0026 | Security report: six synced toolkits to be turned off for SaaSFactory sessions (pending CEO, D-005); npm packages covered by one stack report per product repo plus enforced checks (team method; reading of standard 8 recorded) | Security (verdict); CEO (D-005 pending) | `0026-synced-toolkits-and-npm-security-report.md` |

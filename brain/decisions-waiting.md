@@ -13,4 +13,4 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Task | Decided | Phone or laptop | Needed by |
 | --- | --- | --- | --- | --- |
-| T-001 | Buy GitHub Pro on your GitHub account | 0009 | Laptop | Before DevOps sets merge rules |
+| T-001 | Buy GitHub Pro on your GitHub account | 0009, deferred by 0021 | Laptop | When the first item passes gate 3, before any build story starts |

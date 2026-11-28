@@ -151,6 +151,12 @@
     ]
   },
   "enabledPlugins": {
-    "superpowers@anthropic-plugin-directory": true
+    "superpowers@anthropic-plugin-directory": true,
+    "engineering@synced": false,
+    "marketing@synced": false,
+    "human-resources@synced": false,
+    "product-management@synced": false,
+    "sales@synced": false,
+    "customer-support@synced": false
   }
 }

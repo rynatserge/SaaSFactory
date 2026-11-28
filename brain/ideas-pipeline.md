@@ -18,6 +18,8 @@ Every idea, its route and its stage. The Chief of Staff keeps this current; newe
 
 ## Parked ideas
 
+Limits: one item building (stages 3 to 5), three at most in stage 2. Everything else is parked here. See "Harnessing the CEO" in `departments/office-of-ceo/chief-of-staff.md`.
+
 None yet. The CEO has many ideas to add.
 
 ## History

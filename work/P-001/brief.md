@@ -7,9 +7,9 @@
 
 Every SaaS product needs accounts. Build them once, properly, and let every future product and build-crew job inherit them: sign-up, login, password reset, email verification, Google and Microsoft sign-in, organisations with invites and roles, and the basic email these need. It is also the pilot that proves the factory works end to end.
 
-## Kill criteria (for CEO approval)
+## Kill criteria (confirmed by the CEO, 2026-11-28, decision 0019)
 
-The CEO chose this pilot by decision 0004 before gate 1 kill criteria existed. Proposed, for the CEO to confirm before stage 2 research starts:
+The CEO chose this pilot by decision 0004 before gate 1 kill criteria existed. Confirmed as proposed:
 
 | Criterion | Threshold |
 | --- | --- |

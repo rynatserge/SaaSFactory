@@ -8,7 +8,6 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
-| W-001 | Confirm P-001 kill criteria (`work/P-001/brief.md`) | 2026-11-28 | Phone | No (fixed once approved) | None: waits | Waits; P-001 stage 2 paused until then |
 
 ## CEO tasks (already decided, just to do)
 

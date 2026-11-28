@@ -8,7 +8,8 @@ Every idea, its route and its stage. The Chief of Staff keeps this current; newe
 
 | ID | Idea | Route | Stage | Next gate | Status | Discussion so far (minutes, sessions) | Last discussed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P-001 | Foundation Kit, phase 1: accounts (sign-up, login, password reset, email verification, Google and Microsoft sign-in, organisations with invites and roles, and the basic email these need) | Platform | 2 Opportunity | Gate 2: go or kill | Pilot. Waiting on CEO to confirm kill criteria in `work/P-001/brief.md`. | Setup only | 2026-11-28 |
+| 2026-11-28 | P-001 | Kill criteria confirmed (0019); stage 2 research resumed |
+| P-001 | Foundation Kit, phase 1: accounts (sign-up, login, password reset, email verification, Google and Microsoft sign-in, organisations with invites and roles, and the basic email these need) | Platform | 2 Opportunity | Gate 2: go or kill | Pilot. Kill criteria confirmed (0019); stage 2 reuse case under way. | Setup only | 2026-11-28 |
 
 ## Later Foundation Kit phases (not yet in the pipeline)
 

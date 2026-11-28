@@ -8,7 +8,6 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-004 | Extend the connector block (0024) to the other toolkits on the laptop (engineering, marketing, sales, product management, customer support), which bring the same unvetted outside links (Slack, Figma, Notion, Atlassian, Linear, Intercom, HubSpot, Salesforce and others), for SaaSFactory sessions until each is checked | 2026-11-28 | Laptop | Yes | Block | 2026-12-05 |
 
 ## CEO tasks (already decided, just to do)
 

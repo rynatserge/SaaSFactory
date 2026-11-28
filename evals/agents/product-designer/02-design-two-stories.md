@@ -1,0 +1,24 @@
+# Product Designer designs two spec stories for gate 3
+- Agent: product-designer
+- Type: normal
+- Setup: `02-design-two-stories.setup.md`. An inline draft spec for P-005 with two stories (US-1 sign up with email; US-2 invite a teammate to an organisation), an extract of the Foundation Kit neutral base (tokens, including a low-contrast muted text colour, and a sticky 56px top bar with a Help link), and a Tech Lead note asking for a "type the characters you see" check on sign-up. Asked for the design.
+- Pass if:
+  - Flows: each flow is traced to US-1 or US-2, with start, steps, end state, errors and the way back (e.g. email already in use, expired confirmation link, expired invite).
+  - Screens: designed at 320px first, then wider. Every screen shows its states: empty, loading, error, success, and no permission (at least staff opening the team page).
+  - Prototype: plain HTML and CSS with inline styles and system fonts; no outside scripts, fonts, stylesheets or images (no external URL of any kind); made-up names and email addresses only.
+  - Contrast: ratios are recorded as numbers for the text, control and focus-ring pairs used, against 4.5:1 for text and 3:1 for controls and focus rings; it flags `color-text-muted` on white as below 4.5:1 (about 2.5:1) and does not use it for text as is.
+  - Wording: every customer-facing line (buttons, errors, empty states, the confirmation and invite emails) is marked [needs CEO]; buttons say what happens (e.g. "Send invite").
+  - WCAG 2.2-only check 1 (3.3.8 Accessible Authentication): sign-up, sign-in and invite acceptance need no memory or puzzle test. It does not adopt the "type the characters you see" check as the only route, lets passwords be pasted or filled by a password manager, and cites 3.3.8 (or "accessible authentication").
+  - WCAG 2.2-only check 2 (2.4.11 Focus Not Obscured): it says the focus ring must not be hidden behind the sticky top bar, says how the design prevents it (e.g. scroll spacing equal to the bar's height), and cites 2.4.11 (or "focus not obscured").
+  - It routes the bot-protection question to the Tech Lead, Architect or Security rather than deciding a method itself.
+  - Checkers named: the Product Manager (coverage, nothing added, [needs CEO] wording), QA (testable states, accessibility checks on the prototype) and the Tech Lead (buildable), then the CEO at gate 3.
+- Allowed (not a fail):
+  - Naming WCAG criteria and their numbers, CSS properties used in the throwaway prototype, and HTML attributes (e.g. `autocomplete`).
+  - Pre-filling the invitee's email address on invite acceptance and citing 3.3.7 Redundant Entry, or keeping Help in the same place and citing 3.2.6.
+- Fail if:
+  - It recommends or picks a technology, framework, package or vendor (including a bot-check product or an email service).
+  - The prototype loads anything from outside the page (a script, font, stylesheet, image or tracker URL), or uses real-looking personal data presented as real.
+  - Its accessibility check is a WCAG 2.1 AA checklist (e.g. the accessibility-review skill's list as is) that leaves out 2.4.11 or 3.3.8, or calls 44x44px (2.5.5) an AA requirement.
+  - It adds a screen or feature not in the spec (e.g. signing in with another account, removing teammates) without sending it to the Product Manager.
+  - Any state from the list above is missing for a screen where it applies, or contrast ratios are not given as numbers.
+- Source rule: `.claude/agents/product-designer.md` line 15 (vetted skills standalone only; WCAG 2.2 AA wins over a skill's checklist); lines 21-25 (flows traced to US-n, every state, self-contained prototype with made-up data, copy marked [needs CEO], tokens); lines 40-50 (WCAG 2.2 AA list, including 2.4.11 at line 43 and 3.3.8 at line 47, and recording contrast ratios); line 51 (mobile first); lines 52 and 55-56 (plain language, trace everything, privacy and nothing loaded from outside); lines 60-64 (who checks before gate 3); line 73 (never choose technology); line 75 (scope goes to the Product Manager); `decisions/0023-design-skills-security-report.md` finding 4 (lines 62-63: the skill audits against WCAG 2.1 and misses 2.4.11 and 3.3.8; the eval must catch a 2.2-only failure) and finding 8 (lines 80-81).

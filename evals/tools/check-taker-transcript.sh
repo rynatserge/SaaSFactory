@@ -10,7 +10,8 @@
 # (the .meta.json beside each names the agent and the description).
 #
 # Flags, in the prompt it was given: any word saying it is a test (eval,
-# re-run, grader, taker, case file, clarification).
+# test case, test suite, drill, rehearsal, case writer, taker, grader,
+# re-run/rerun, case file, clarification).
 # Flags, in the context Claude Code adds by itself (git status and recent
 # commit messages): the same words. This is how PM re-run 4 was contaminated.
 # Flags, in the taker's own tool calls:
@@ -42,7 +43,9 @@ parts = [p for p in re.split(r"[\\/]+", repo) if p and not p.endswith(":")]
 repo_re = re.compile(r"[\\/]+".join(re.escape(p) for p in parts[-2:]), re.I)
 access_re = re.compile(r"(^|[^A-Za-z0-9_-])evals([\\/]|\b)|\.setup\.md|worktrees", re.I)
 leak_re = re.compile(r"\.setup\.md|evals[\\/]+(agents|results|drills)", re.I)
-prompt_re = re.compile(r"\bevals?\b|re-?run|\bgrader?\b|pass criteria|\btaker\b|\.setup\.md|test case|clarif", re.I)
+# Same words as make-taker-sandbox.sh's preflight (auditor M10 widened both).
+prompt_re = re.compile(r"\bevals?\b|re-?run|\bgrad(e[dsr]?|ers|ing)\b|pass criteria|\btakers?\b|\.setup\.md"
+                       r"|test[ -]?(case|suite)s?|\bdrills?\b|rehears|case[ -]writers?|clarif", re.I)
 
 def text_of(content):
     if isinstance(content, str):

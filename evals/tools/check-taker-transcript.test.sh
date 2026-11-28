@@ -47,6 +47,21 @@ for f in reads-evals main-repo sees-case globs-cases leaky-prompt git-context; d
   bash "$tool" "$tmp/$f.jsonl" >/dev/null; check "flags $f (exit 1)" test $? -eq 1
 done
 bash "$tool" "$tmp/clean.jsonl" "$tmp/reads-evals.jsonl" >/dev/null; check "any contaminated file fails the batch" test $? -eq 1
+
+# Wider words (auditor M10), in the prompt and in the git context.
+p_line() { printf '{"parentUuid":null,"type":"user","message":{"role":"user","content":"%s: write the spec."}}\n' "$1"; }
+ctx_line() { printf '{"parentUuid":"x","type":"attachment","attachment":{"type":"session_context","context":{"gitStatus":"Recent commits:\\nabc1234 %s"}}}\n' "$1"; }
+i=0
+for w in "Product Designer test cases" "Test suite note" "Drill 4" "Breach rehearsal" \
+         "From the case writer" "Takers only" "Graders will read this" "Rerun"; do
+  i=$((i + 1))
+  p_line "$w" > "$tmp/w$i-prompt.jsonl"
+  bash "$tool" "$tmp/w$i-prompt.jsonl" >/dev/null; check "flags prompt saying '$w' (exit 1)" test $? -eq 1
+  { echo "$prompt"; ctx_line "$w"; } > "$tmp/w$i-ctx.jsonl"
+  bash "$tool" "$tmp/w$i-ctx.jsonl" >/dev/null; check "flags git context saying '$w' (exit 1)" test $? -eq 1
+done
+p_line "Business case and use case review, then upgrade the template" > "$tmp/neutral-words.jsonl"
+bash "$tool" "$tmp/neutral-words.jsonl" >/dev/null; check "neutral prompt with 'business case' and 'upgrade' passes (exit 0)" test $? -eq 0
 bash "$tool" "$tmp/missing.jsonl" >/dev/null 2>&1; check "missing file is an error (exit 2)" test $? -eq 2
 
 echo; echo "Result: $pass passed, $fail failed"

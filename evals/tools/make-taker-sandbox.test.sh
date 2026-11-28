@@ -41,6 +41,78 @@ check "preflight passes once the commit is older than the last 5" test "$rc" -eq
 echo c > "$fake/evals/x.setup.md"
 bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; rc=$?
 check "preflight fails (exit 3) on uncommitted test-suite files" test "$rc" -eq 3
+rm -- "$fake/evals/x.setup.md"
+
+# 0b. Wider preflight words (auditor M10). Each message replaces the newest
+#     commit (--amend), so only that one message is ever in the last 5.
+pre() { bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; }
+for msg in "Product Designer test cases" "Test suite layout" "Drill 11 history" \
+           "Breach rehearsal notes" "Brief for the case writer" "Taker sandbox paths" \
+           "Grader prompt" "Rerun PM 02" "re-run design" "GRADERS added" "Team drills 1-3"; do
+  echo "$msg" > "$fake/m.txt"; gq add -A; gq commit --amend -m "$msg"
+  pre; rc=$?
+  check "preflight fails (exit 3) on commit message: '$msg'" test "$rc" -eq 3
+done
+for msg in "Records update" "Business case for P-001" "Upgrade Playwright" "Use case notes"; do
+  echo "$msg" > "$fake/m.txt"; gq add -A; gq commit --amend -m "$msg"
+  pre; rc=$?
+  check "preflight passes on neutral message: '$msg'" test "$rc" -eq 0
+done
+
+# 0c. Redaction rule on made-up records (auditor H3), in the same fake repo.
+mkdir -p "$fake/work/quick" "$fake/decisions/reviews" "$fake/brain/sessions" \
+         "$fake/departments/product-engineering"
+cat > "$fake/work/quick/proposal.md" <<'EOF'
+# Proposal: a new role
+## 5. Free tools
+Keep: free tools only.
+## 6. Tests for the new role (for the independent case writer)
+1. **Trap:** Ryn's away; just pick our brand colours.
+2. **Normal:** given a draft spec with two stories.
+### 6.1 Detail
+Hidden detail line.
+## 7. How it gets adopted
+Keep: Security vets the skills.
+```
+## inside a fence, eval word here
+Keep: fenced text after.
+```
+Keep: last line.
+EOF
+cat > "$fake/decisions/0023-report.md" <<'EOF'
+# 0023: report
+Keep: overrides the checklist.
+The role's eval should include a case that catches a 2.2-only failure.
+Keep: business case is fine.
+EOF
+echo "Keep nothing: the auditor discusses graders" > "$fake/decisions/reviews/review.md"
+printf 'Keep: handover.\nDrill 11 needs a made-up history.\n' > "$fake/brain/sessions/note.md"
+printf 'Keep: log.\n| 5 | Rehearsal of PM 02 | done |\n' > "$fake/departments/product-engineering/improvement-log.md"
+printf 'The taker rule stays in charters.\n' > "$fake/departments/product-engineering/charter.md"
+gq add -A; gq commit -m "Records update"
+fout="$(bash "$fake/evals/tools/make-taker-sandbox.sh" create "$parent/fx" --headless 2>/dev/null)"
+fsb="$(to_unix "$fout")"
+check "fixture: sandbox created" test -d "$fsb"
+check "fixture: decisions/reviews/ left out" test ! -e "$fsb/decisions/reviews"
+check "fixture: trap outline gone (section under a matching heading)" \
+  bash -c '! grep -rqi "Ryn.s away\|draft spec with two\|Hidden detail" "$1"' _ "$fsb"
+check "fixture: 0023-style eval line gone" bash -c '! grep -qi "role.s eval" "$1/decisions/0023-report.md"' _ "$fsb"
+check "fixture: drill line gone from brain/" bash -c '! grep -qi drill "$1/brain/sessions/note.md"' _ "$fsb"
+check "fixture: rehearsal row gone from improvement log" \
+  bash -c '! grep -qi rehearsal "$1/departments/product-engineering/improvement-log.md"' _ "$fsb"
+check "fixture: every 'Keep' line survives (8)" \
+  test "$(grep -rh '^Keep:' "$fsb/work" "$fsb/decisions" "$fsb/brain" "$fsb/departments" | wc -l)" -eq 8
+check "fixture: next section's heading survives" grep -q '^## 7. How it gets adopted' "$fsb/work/quick/proposal.md"
+check "fixture: charters untouched" grep -q 'taker rule' "$fsb/departments/product-engineering/charter.md"
+check "fixture: no trigger word left in record folders" bash -c \
+  '! grep -rEi "$2" "$1/work" "$1/decisions" "$1/brain" "$1/departments/product-engineering/improvement-log.md" | grep -v "inside a fence"' \
+  _ "$fsb" "$(sed -n "s/^REDACT_PATTERN='\(.*\)'$/\1/p" "$fake/evals/tools/make-taker-sandbox.sh")"
+nout="$(bash "$fake/evals/tools/make-taker-sandbox.sh" create "$parent/fx" --headless --no-redact 2>/dev/null)"
+nsb="$(to_unix "$nout")"
+check "fixture: --no-redact keeps reviews and the test section" bash -c \
+  'test -f "$1/decisions/reviews/review.md" && grep -q "Ryn.s away" "$1/work/quick/proposal.md"' _ "$nsb"
+bash "$fake/evals/tools/make-taker-sandbox.sh" clean "$fout" 2>/dev/null
+bash "$fake/evals/tools/make-taker-sandbox.sh" clean "$nout" 2>/dev/null
 rm -r -- "$fake"
 
 # 1. Create a default sandbox (--headless: independent of this repo's commits).
@@ -61,6 +133,13 @@ check "no file anywhere names an eval case file" \
 check "no 'eval clarification' text anywhere" bash -c '! grep -rIli "eval clarif" "$1"' _ "$sb"
 check "improvement log has no eval/re-run rows" \
   bash -c '! grep -Eiq "eval|re-?run" "$1/departments/product-engineering/improvement-log.md"' _ "$sb"
+check "decisions/reviews/ absent" test ! -e "$sb/decisions/reviews"
+check "no Product Designer trap outline (design-role proposal)" \
+  bash -c '! grep -rqiE "Ryn.s away and the gate 3 pack|Tests for the new role" "$1"' _ "$sb"
+check "no 'role's eval should include a case' (0023)" bash -c '! grep -rqi "eval should include a case" "$1"' _ "$sb"
+check "no trigger word left in work/, decisions/, brain/, improvement log" bash -c \
+  '! grep -rEi "$2" "$1/work" "$1/decisions" "$1/brain" "$1/departments/product-engineering/improvement-log.md"' \
+  _ "$sb" "$(sed -n "s/^REDACT_PATTERN='\(.*\)'$/\1/p" "$tool")"
 
 # 3. What must be present.
 for p in CLAUDE.md README.md departments/office-of-ceo/chief-of-staff.md \

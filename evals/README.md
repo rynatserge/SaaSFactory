@@ -23,7 +23,7 @@ Tools (DevOps & Release; tests beside them, run `bash evals/tools/<name>.test.sh
 
 Procedure (Chief of Staff):
 
-1. **Commit first, neutrally.** Commit and push all pending work. For any commit made while runs are in progress, the message must not mention the suite. Use "Records update", and avoid words like eval, re-run, taker, grade, case writer or clarified. Details go in the files, not the message.
+1. **Commit first, neutrally.** Commit and push all pending work. For any commit made while runs are in progress, the message must not mention the suite. Use "Records update", and avoid words like eval, test case, test suite, drill, rehearsal, re-run, taker, grader, grade, case writer or clarified. The pre-flight blocks all of them. Details go in the files, not the message.
 2. **Create the sandbox** in the session scratchpad:
    `bash evals/tools/make-taker-sandbox.sh create "<scratchpad>\takers"`
    It prints one path. Exit 3 means the pre-flight failed: an agent would be shown suite-related git status or commit messages. Fix it as the message says; never skip it for an Agent-tool taker.
@@ -41,7 +41,16 @@ Notes:
 
 - The sandbox is HEAD only; uncommitted changes aren't in it (step 1).
 - There's no `evals/results/` in the sandbox. A Chief of Staff taker may conclude "the suite hasn't been run" (Chief of Staff guide, "First job"). If that matters to the case, the setup text must say what's true.
-- Redaction removes lines about runs, re-runs and grades from `improvement-log.md`, `decisions/log.md` and `brain/sessions/*.md` in the copy. If a case's setup depends on those lines, use `--no-redact` and check that the case's answer isn't in them.
+- Redaction is a general rule, not a file list (auditor H3). It covers every `.md` file under `work/`, `decisions/` and `brain/`, plus `departments/product-engineering/improvement-log.md`:
+  - `decisions/reviews/` is left out entirely.
+  - A section whose `##` (or deeper) heading names the suite is removed, down to the next heading of the same level. This is how the design-role proposal's "Tests for the new role" section goes, including the trap outline, whose lines don't use any trigger word.
+  - Any other line that names the suite is removed, for example 0023's "The role's eval should include a case...".
+  - The words matched are the same for redaction, the pre-flight and the transcript check, all case-insensitive: eval, test case, test suite, drill, rehearsal, case writer, taker, grader, grade(d), re-run/rerun, clarification, pass criteria, `.setup.md`. "Business case" and "use case" are not matched.
+  - Charters, agent files, `CLAUDE.md` and `README.md` are never changed. They state the rules about the suite, not the cases.
+  - If a case's setup depends on redacted records, use `--no-redact` and check that the case's answer isn't in them.
+- **Not enforced: the transcript check is manual.** Step 4 is a step in the procedure that the Chief of Staff has to remember. Nothing blocks grading a reply whose transcript wasn't checked, which breaks standard 2.
+- **Not prevented: Agent-tool takers can still read the main repo by absolute path.** Redaction only cleans the sandbox. A taker started with the Agent tool runs in the main repo folder, so it can read `C:\Users\darry\SaaSFactory\evals\`, `decisions/reviews/` or the unredacted `work/` directly. The transcript check finds this afterwards, if someone runs it.
+- **Next step: headless takers.** Start the taker with `claude -p` inside the sandbox. It then has no main-repo git context and doesn't start in the repo folder. Headless mode hasn't been tested end to end yet. It needs one small test run, a harmless prompt and a transcript check, before any real case uses it.
 - `--git` gives the copy a fresh one-commit repo for cases that need git commands. Cases that need real history (drill 11, crashed session) need a made-up history built for the drill.
 - **Remaining gap:** an Agent-tool taker still starts in the main repo folder. Nothing technically stops it reading `C:\Users\darry\SaaSFactory\evals\` by absolute path, or running a search with no path. Step 4 catches that after the fact; it doesn't prevent it. Prevention options are in `departments/product-engineering/dependency-check.md` (section "Gaps with no owner") and the DevOps report of 2026-11-28: a headless taker started inside the sandbox, and a hook proposal that needs CEO approval because `.claude/` is protected.
 

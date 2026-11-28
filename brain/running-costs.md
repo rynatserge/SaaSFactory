@@ -12,3 +12,10 @@ Owned by DevOps & Release. Every service we use, its free limit and current use.
 ## Claude usage
 
 Big runs use the CEO's Claude plan. Before any run of 4 or more agents (team reviews, the test suite, parallel builders), the Chief of Staff states roughly how big it is. Needing a higher plan or extra usage is a spend decision.
+
+### Usage readings (CEO's figures)
+
+| Date and time (UK) | Session | Week | Week resets | Note |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 15:15 | 17% | 5% | — | From the 14:42 handover note |
+| 2026-11-28 21:21 | 5% | 6% | 2026-12-04 15:00 | After one Auditor check; DevOps fix running. Guardrail: stop and ask at 40% weekly (0022) |

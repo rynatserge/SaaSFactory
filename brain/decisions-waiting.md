@@ -8,6 +8,7 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
+| D-005 | Turn off the six other toolkits (engineering, marketing, HR, product management, sales, customer support) for SaaSFactory sessions only; your use elsewhere is unaffected (0026) | 2026-11-28 | Laptop | Yes | Turn off | 2026-12-05 |
 
 ## CEO tasks (already decided, just to do)
 

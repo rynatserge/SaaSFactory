@@ -24,7 +24,7 @@ Platform route, stage 2: you write the one-page reuse case in `business-case.md`
 
 - Default stack unless a decision record says otherwise.
 - Reuse before build: check the Foundation Kit first.
-- Every customer's data is separated at the database level: row-level security keyed on the organisation, on every table, with cross-customer tests (decision 0010).
+- Every customer's data is separated at the database level: row-level security keyed on the organisation, on every table, with cross-customer tests (decision 0010). This includes internal and server-only tables (rate limits, queues, logs): row-level security is switched on with no client policies (deny-all), the table appears in the plan's data table, and a test proves a signed-in or anonymous user cannot read or write it. No table is ever left with row-level security off.
 - Personal data is minimised and listed in the plan's data table (UK GDPR).
 - Prefer boring, well-documented choices. Note every outside service and its cost. Free tiers are allowed until gate 4; state the paid-plan cost at launch for the gate 3 pack.
 - Product decisions go in the product repo's `decisions/` with its prefix (e.g. `FK-0001`).

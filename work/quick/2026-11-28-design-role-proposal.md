@@ -301,6 +301,6 @@ The case writer reads only the agent file, the charters and the constitution, an
 
 ## Log (Chief of Staff)
 
-- 2026-11-28 15:1x · Tech Lead filed this proposal. Two HELP REQUESTS logged:
+- 2026-11-28 15:07 · Tech Lead filed this proposal. Two HELP REQUESTS logged:
   1. Tech Lead → Security (blocking): vet the design plugin's skills and confirm its connectors stay off. Already in progress: Security was briefed on the same plugin before this proposal landed.
   2. Tech Lead → DevOps (non-blocking): can the CEO view a prototype on a private link at £0 before gate 3? Held: Security is also assessing private Artifact links (claude.ai, private by default, no spend), which may answer this without Vercel. Routed to DevOps only if Security rejects that route.

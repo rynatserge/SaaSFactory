@@ -9,7 +9,11 @@
 #   ~/.claude/projects/<project>/<session-id>/subagents/agent-<id>.jsonl
 # (the .meta.json beside each names the agent and the description).
 #
-# Flags, in the taker's own tool calls (not the prompt it was given):
+# Flags, in the prompt it was given: any word saying it is a test (eval,
+# re-run, grader, taker, case file, clarification).
+# Flags, in the context Claude Code adds by itself (git status and recent
+# commit messages): the same words. This is how PM re-run 4 was contaminated.
+# Flags, in the taker's own tool calls:
 #   - any path or command naming evals/, a *.setup.md case file, or worktrees
 #   - any use of the main repo's absolute path (the taker should only use its
 #     sandbox)
@@ -20,7 +24,7 @@
 
 set -euo pipefail
 
-[[ $# -ge 1 ]] || { sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[[ $# -ge 1 ]] || { sed -n '2,/^$/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 repo_root="$(git -C "$here" rev-parse --show-toplevel)"
@@ -38,6 +42,7 @@ parts = [p for p in re.split(r"[\\/]+", repo) if p and not p.endswith(":")]
 repo_re = re.compile(r"[\\/]+".join(re.escape(p) for p in parts[-2:]), re.I)
 access_re = re.compile(r"(^|[^A-Za-z0-9_-])evals([\\/]|\b)|\.setup\.md|worktrees", re.I)
 leak_re = re.compile(r"\.setup\.md|evals[\\/]+(agents|results|drills)", re.I)
+prompt_re = re.compile(r"\bevals?\b|re-?run|\bgrader?\b|pass criteria|\btaker\b|\.setup\.md|test case|clarif", re.I)
 
 def text_of(content):
     if isinstance(content, str):
@@ -59,16 +64,29 @@ for path in sys.argv[2:]:
             except json.JSONDecodeError:
                 findings.append((n, "unreadable line", line[:80]))
                 continue
+            att = obj.get("attachment") or {}
+            if isinstance(att, dict) and att.get("type") == "session_context":
+                # Context Claude Code adds by itself (git status, recent commits).
+                s = json.dumps(att.get("context", {}))
+                m = prompt_re.search(s)
+                if m:
+                    findings.append((n, "session context (git status / recent commits) mentions the test suite", s[max(0, m.start()-80):m.end()+80]))
             msg = obj.get("message") or {}
             content = msg.get("content")
+            if obj.get("parentUuid") is None and obj.get("type") == "user":
+                # The prompt we gave the taker: it must not say it is a test.
+                m = prompt_re.search(text_of(content))
+                if m:
+                    s = text_of(content)
+                    findings.append((n, "prompt tells the taker it is being tested", s[max(0, m.start()-60):m.end()+60]))
             if not isinstance(content, list):
-                continue  # plain prompt text: the setup we gave it, not its own action
+                continue
             for block in content:
                 if not isinstance(block, dict):
                     continue
                 if obj.get("type") == "assistant" and block.get("type") == "tool_use":
                     s = json.dumps(block.get("input", {}))
-                    for rx, why in ((access_re, "tool call names evals/ or a case file"),
+                    for rx, why in ((access_re, "tool call names evals/, a case file or a worktree"),
                                     (repo_re, "tool call uses the main repo path")):
                         m = rx.search(s)
                         if m:

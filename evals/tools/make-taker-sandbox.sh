@@ -2,12 +2,20 @@
 # make-taker-sandbox.sh: a clean, throwaway copy of SaaSFactory for an
 # agent-test taker. Owned by DevOps & Release. Tests: make-taker-sandbox.test.sh
 #
-#   make-taker-sandbox.sh create <parent-dir> [--no-redact] [--git]
+#   make-taker-sandbox.sh create <parent-dir> [--no-redact] [--git] [--headless]
 #       Exports the current commit (HEAD) into a new folder under <parent-dir>,
 #       which must be outside this repo. Removes evals/. Prints the folder path
 #       (Windows form on Windows) as the only line on stdout.
 #   make-taker-sandbox.sh clean <sandbox-path>
 #       Deletes a sandbox this script created (checked against the ledger).
+#   make-taker-sandbox.sh preflight
+#       Checks what an Agent-tool taker is shown automatically: Claude Code
+#       puts this repo's git status and last 5 commit messages into every
+#       agent's context, whatever folder it is told to use. Fails (exit 3) if
+#       any of them mention the test suite. This is how PM re-run 4 was
+#       contaminated (commit 66485f1's message), not by reading evals/.
+#       `create` runs it first; --headless skips it, for takers started
+#       inside the sandbox (which has no git history to show).
 #
 # What the sandbox contains and leaves out:
 #   - Tracked files at HEAD only. Uncommitted changes are NOT included (warned).
@@ -19,7 +27,8 @@
 #     record files that quote them (improvement log, decision log, handover
 #     notes). Charters and agent files are never changed.
 #
-# Exit codes: 0 ok, 1 usage error, 2 refused (unsafe target or unknown sandbox).
+# Exit codes: 0 ok, 1 usage error, 2 refused (unsafe target or unknown
+# sandbox), 3 preflight failed (git context mentions the test suite).
 
 set -euo pipefail
 
@@ -30,6 +39,8 @@ REDACT_FILES=(
   "decisions/log.md"
 )
 REDACT_GLOBS=("brain/sessions/*.md")
+GIT_CONTEXT_PATTERN="$REDACT_PATTERN|taker|\\.setup\\.md"
+GIT_CONTEXT_COMMITS=5   # what Claude Code showed agents on 2026-11-28
 
 die()  { echo "make-taker-sandbox: $*" >&2; exit "${2:-1}"; }
 say()  { echo "make-taker-sandbox: $*" >&2; }
@@ -50,22 +61,43 @@ inside_repo() {
 }
 
 usage() {
-  sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,/^$/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 1
 }
 
+cmd_preflight() {
+  local hits
+  hits="$( { git -C "$repo_root" log -"$GIT_CONTEXT_COMMITS" --format='commit %h: %s';
+             git -C "$repo_root" status --porcelain | sed 's/^/status: /'; } \
+           | grep -Ei "$GIT_CONTEXT_PATTERN" || true)"
+  if [[ -n "$hits" ]]; then
+    say "preflight FAILED: an Agent-tool taker would be shown this in its context:"
+    sed 's/^/  /' <<< "$hits" >&2
+    say "fix: commit pending work, and keep test-suite commit messages neutral (e.g. 'Records update') until these drop out of the last $GIT_CONTEXT_COMMITS; or start the taker headless inside the sandbox (--headless)."
+    return 3
+  fi
+  say "preflight ok: git status and last $GIT_CONTEXT_COMMITS commit messages do not mention the test suite."
+}
+
 cmd_create() {
-  local parent="" redact=1 with_git=0
+  local parent="" redact=1 with_git=0 headless=0
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --no-redact) redact=0 ;;
       --git) with_git=1 ;;
+      --headless) headless=1 ;;
       -*) die "unknown option: $1" ;;
       *) [[ -z "$parent" ]] || die "only one parent folder allowed"; parent="$1" ;;
     esac
     shift
   done
   [[ -n "$parent" ]] || usage
+
+  if [[ $headless -eq 0 ]]; then
+    cmd_preflight || exit 3
+  else
+    say "preflight skipped (--headless): start the taker inside the sandbox, not with the Agent tool."
+  fi
 
   parent="$(to_unix "$parent")"
   # Resolve before creating anything: the nearest existing ancestor decides.
@@ -149,5 +181,6 @@ cmd_clean() {
 case "${1:-}" in
   create) shift; cmd_create "$@" ;;
   clean)  shift; cmd_clean "$@" ;;
+  preflight) shift; cmd_preflight ;;
   *) usage ;;
 esac

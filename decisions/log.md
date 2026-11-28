@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0024 | CEO approved D-001 (Product Designer agent added; design plugin connectors blocked; ask before Artifact publishes) and D-002 (Google Drive, Typefully and Claude Docs connectors off for SaaSFactory sessions, via project settings; confirmed blocked in-session). Facts (D-003): this laptop's Claude Code account is the CEO's personal one; the second synced account is Recite Me; 'help improve Claude' is off | CEO | `0023-design-skills-security-report.md`, project settings |
 | 2026-11-28 | 0023 | Security report: design plugin skills approved with conditions (no connectors, WCAG 2.2 overrides); design connectors rejected; private Artifact links approved with conditions. CEO decisions on settings and live connectors pending (D-001 to D-003) | Security (verdict); CEO (pending) | `0023-design-skills-security-report.md` |
 | 2026-11-28 | 0022 | Dress rehearsal before the pilot builds: sandbox fix and clean PM re-run, then tools check (DevOps, Auditor), then 9 team drills. Guardrail: must not exhaust the weekly Claude allowance (5% used at approval, resets 2026-12-04); Chief of Staff checks usage between parts and stops at 40% to ask | CEO | `brain/sessions/` (lead 2026-11-28) |
 | 2026-11-28 | 0021 | GitHub Pro purchase (0009) deferred until the first item passes into build (stage 3). Merge rules are set then, before any build story starts | CEO | `brain/decisions-waiting.md` |

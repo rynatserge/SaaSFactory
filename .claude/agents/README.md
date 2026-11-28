@@ -9,6 +9,7 @@ One file per role. Each states the role's job, its limits, and only the tools it
 | `product-manager` | 3 to 4 | Yes (spec) |
 | `architect` | 3 to 4 | Yes (plan, decision records) |
 | `tech-lead` | 4 to 5 | Yes (tasks, stories, retro) |
+| `product-designer` | 2 to 5 | Yes (designs, prototype files, design system; no app code; never publishes) |
 | `builder` | 3 to 5 | Yes (code) |
 | `qa-engineer` | 4 to 5 | Yes (tests only) |
 | `reviewer` | 4 to 5 | **No**, by design |

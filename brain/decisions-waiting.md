@@ -8,9 +8,6 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-001 | Approve changes to the team's protected settings: add the Product Designer agent; block the design plugin's outside connectors; ask before every private-link publish (0023 findings 1, 5) | 2026-11-28 | Laptop | Yes | Approve | 2026-12-05 |
-| D-002 | Switch off the Google Drive, Typefully and Claude Docs connectors for SaaSFactory sessions until each is security-checked (0023 finding 2) | 2026-11-28 | Laptop | Yes | Switch off | 2026-12-05 |
-| D-003 | Which account is the second Claude account on the laptop (Recite Me?) (0023 finding 10). Also: check the 'help improve Claude' privacy setting is off on your personal account (finding 12) | 2026-11-28 | Phone | n/a (a fact) | None: waits | — |
 
 ## CEO tasks (already decided, just to do)
 

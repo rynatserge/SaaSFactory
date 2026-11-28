@@ -20,15 +20,35 @@
       "Bash(git push --force-with-lease:*)",
       "Bash(git reset --hard:*)",
       "Bash(rm -rf:*)",
-      "Bash(git filter-branch:*)"
+      "Bash(git filter-branch:*)",
+      "mcp__plugin_design_figma__*",
+      "mcp__plugin_design_notion__*",
+      "mcp__plugin_design_linear__*",
+      "mcp__plugin_design_slack__*",
+      "mcp__plugin_design_asana__*",
+      "mcp__plugin_design_atlassian__*",
+      "mcp__plugin_design_intercom__*"
     ],
     "ask": [
       "Edit(./CLAUDE.md)",
       "Write(./CLAUDE.md)",
       "Edit(./.claude/**)",
-      "Write(./.claude/**)"
+      "Write(./.claude/**)",
+      "Artifact"
     ]
   },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Google Drive" },
+    { "serverName": "claude.ai Typefully - Social Media Scheduler" },
+    { "serverName": "claude.ai Claude Docs" },
+    { "serverName": "plugin:design:figma" },
+    { "serverName": "plugin:design:notion" },
+    { "serverName": "plugin:design:linear" },
+    { "serverName": "plugin:design:slack" },
+    { "serverName": "plugin:design:asana" },
+    { "serverName": "plugin:design:atlassian" },
+    { "serverName": "plugin:design:intercom" }
+  ],
   "hooks": {
     "PreToolUse": [
       {

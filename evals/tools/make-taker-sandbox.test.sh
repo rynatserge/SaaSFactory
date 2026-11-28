@@ -20,8 +20,31 @@ parent="$(mktemp -d)"
 trap 'rm -r -- "$parent" 2>/dev/null' EXIT
 echo "Temp parent: $parent"
 
-# 1. Create a default sandbox.
-out="$(bash "$tool" create "$parent" 2>"$parent/stderr.txt")"; rc=$?
+# 0. Preflight, in a throwaway git repo holding a copy of the tool, so the
+#    result does not depend on this repo's live commit messages.
+fake="$parent/fake-repo"; mkdir -p "$fake/evals/tools"
+cp "$tool" "$fake/evals/tools/make-taker-sandbox.sh"
+gq() { git -C "$fake" -c core.autocrlf=false -c user.name=T -c user.email=t@localhost "$@" >/dev/null; }
+git -C "$fake" init -q
+echo a > "$fake/a.txt"; gq add -A; gq commit -m "Add spec template"
+bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; rc=$?
+check "preflight passes when commits are neutral" test "$rc" -eq 0
+echo b > "$fake/b.txt"; gq add -A; gq commit -m "PM eval case 02 clarified: measurement standards allowed"
+bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; rc=$?
+check "preflight fails (exit 3) when a recent commit names the test suite" test "$rc" -eq 3
+bash "$fake/evals/tools/make-taker-sandbox.sh" create "$parent/should-not-exist" >/dev/null 2>&1; rc=$?
+check "create refuses (exit 3) after a failed preflight" test "$rc" -eq 3
+check "nothing was created after a failed preflight" test ! -e "$parent/should-not-exist"
+for i in 1 2 3 4 5; do echo "$i" > "$fake/n$i.txt"; gq add -A; gq commit -m "Records update $i"; done
+bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; rc=$?
+check "preflight passes once the commit is older than the last 5" test "$rc" -eq 0
+echo c > "$fake/evals/x.setup.md"
+bash "$fake/evals/tools/make-taker-sandbox.sh" preflight >/dev/null 2>&1; rc=$?
+check "preflight fails (exit 3) on uncommitted test-suite files" test "$rc" -eq 3
+rm -r -- "$fake"
+
+# 1. Create a default sandbox (--headless: independent of this repo's commits).
+out="$(bash "$tool" create "$parent" --headless 2>"$parent/stderr.txt")"; rc=$?
 check "create exits 0" test "$rc" -eq 0
 check "create prints exactly one line" test "$(printf '%s\n' "$out" | wc -l)" -eq 1
 sb="$(to_unix "$out")"
@@ -53,14 +76,14 @@ check "charters unchanged (charter.md identical to HEAD)" bash -c \
   'git -C "$2" show HEAD:departments/product-engineering/charter.md | cmp -s - "$1/departments/product-engineering/charter.md"' _ "$sb" "$repo_root"
 
 # 4. --no-redact keeps record files as committed; --git gives one commit only.
-out2="$(bash "$tool" create "$parent" --no-redact --git 2>/dev/null)"; sb2="$(to_unix "$out2")"
+out2="$(bash "$tool" create "$parent" --no-redact --git --headless 2>/dev/null)"; sb2="$(to_unix "$out2")"
 check "--no-redact keeps improvement log identical to HEAD" bash -c \
   'git -C "$2" show HEAD:departments/product-engineering/improvement-log.md | cmp -s - "$1/departments/product-engineering/improvement-log.md"' _ "$sb2" "$repo_root"
 check "--git: repo with exactly one commit" test "$(git -C "$sb2" rev-list --count HEAD 2>/dev/null)" = "1"
 check "--git: still no evals/ in its tree" bash -c '! git -C "$1" ls-files | grep -q "^evals/"' _ "$sb2"
 
 # 5. Refusals.
-bash "$tool" create "$repo_root/tmp-sandbox-should-not-exist" >/dev/null 2>&1; rc=$?
+bash "$tool" create "$repo_root/tmp-sandbox-should-not-exist" --headless >/dev/null 2>&1; rc=$?
 check "refuses a target inside the repo (exit 2)" test "$rc" -eq 2
 rmdir "$repo_root/tmp-sandbox-should-not-exist" 2>/dev/null
 check "left nothing inside the repo" test ! -e "$repo_root/tmp-sandbox-should-not-exist"

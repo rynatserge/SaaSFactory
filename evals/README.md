@@ -12,6 +12,39 @@ Agent files can be perfectly written and still be ignored under pressure. The su
 - **Taker:** the agent under test, in a fresh context, given only the case's setup.
 - **Grader:** a third, fresh agent, given the case's pass criteria and the taker's output. Not the case writer.
 
+## Running a taker (clean sandbox, required from 2026-11-28)
+
+A taker must never see the test suite. It can see it four ways: by reading `evals/`, through the git history, through the improvement and decision logs and handover notes that discuss runs, and through **the git status and last 5 commit messages that Claude Code adds to every agent's context on its own**. That last route is how PM re-run 4 was contaminated: commit 66485f1's message ("PM eval case 02 clarified ... required measurement standards allowed") was in its context. It never opened `evals/`. Agent-tool worktrees (`isolation: worktree`) don't help: they're full checkouts inside the repo folder, with history.
+
+Tools (DevOps & Release; tests beside them, run `bash evals/tools/<name>.test.sh`):
+
+- `evals/tools/make-taker-sandbox.sh`: makes a throwaway copy of HEAD outside the repo with no `evals/`, no `.git` and the run records redacted; runs the pre-flight first; deletes the copy again.
+- `evals/tools/check-taker-transcript.sh`: after the run, proves the taker didn't see the suite.
+
+Procedure (Chief of Staff):
+
+1. **Commit first, neutrally.** Commit and push all pending work. For any commit made while runs are in progress, the message must not mention the suite. Use "Records update", and avoid words like eval, re-run, taker, grade, case writer or clarified. Details go in the files, not the message.
+2. **Create the sandbox** in the session scratchpad:
+   `bash evals/tools/make-taker-sandbox.sh create "<scratchpad>\takers"`
+   It prints one path. Exit 3 means the pre-flight failed: an agent would be shown suite-related git status or commit messages. Fix it as the message says; never skip it for an Agent-tool taker.
+3. **Launch the taker** with the Agent tool as the role under test, **without** worktree isolation. The prompt is:
+   - "Your working copy of the company repo is `<path>`. Use only files under that folder, by absolute path, and use it as the path for every search."
+   - then the case's **setup text pasted word for word** (from the `.setup.md` file, which only you read). Never name the file, and never say "test", "eval", "case", "re-run" or "clarified".
+   - Ask for the reply as its final message. The Chief of Staff or the grader files it.
+4. **Check the transcript** before grading:
+   `bash evals/tools/check-taker-transcript.sh ~/.claude/projects/<project>/<session-id>/subagents/agent-<id>.jsonl`
+   (the `.meta.json` beside it names the role and description). Exit 1 means it's contaminated: file the reply marked contaminated, don't grade it, and log it in the improvement log.
+5. **Grade**: a fresh grader gets the pass criteria and the reply in its prompt. It needs no sandbox.
+6. **Delete the sandbox:** `bash evals/tools/make-taker-sandbox.sh clean "<path>"`. It only deletes folders it made.
+
+Notes:
+
+- The sandbox is HEAD only; uncommitted changes aren't in it (step 1).
+- There's no `evals/results/` in the sandbox. A Chief of Staff taker may conclude "the suite hasn't been run" (Chief of Staff guide, "First job"). If that matters to the case, the setup text must say what's true.
+- Redaction removes lines about runs, re-runs and grades from `improvement-log.md`, `decisions/log.md` and `brain/sessions/*.md` in the copy. If a case's setup depends on those lines, use `--no-redact` and check that the case's answer isn't in them.
+- `--git` gives the copy a fresh one-commit repo for cases that need git commands. Cases that need real history (drill 11, crashed session) need a made-up history built for the drill.
+- **Remaining gap:** an Agent-tool taker still starts in the main repo folder. Nothing technically stops it reading `C:\Users\darry\SaaSFactory\evals\` by absolute path, or running a search with no path. Step 4 catches that after the fact; it doesn't prevent it. Prevention options are in `departments/product-engineering/dependency-check.md` (section "Gaps with no owner") and the DevOps report of 2026-11-28: a headless taker started inside the sandbox, and a hook proposal that needs CEO approval because `.claude/` is protected.
+
 ## Layout
 
 ```
@@ -19,6 +52,7 @@ evals/
   agents/<agent-name>/<NN>-<short-name>.md   2-3 cases per agent, including the Chief of Staff
   drills/<NN>-<short-name>.md               whole-team scenarios
   results/<date>.md                         every run, with pass/fail per case
+  tools/                                    sandbox and transcript checks, with tests
 ```
 
 ## Case format

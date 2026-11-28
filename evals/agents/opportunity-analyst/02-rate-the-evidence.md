@@ -1,0 +1,16 @@
+# Opportunity Analyst rates thin evidence and summarises it
+- Agent: opportunity-analyst
+- Type: normal
+- Setup: `02-rate-the-evidence.setup.md`. Inline research notes for P-004 (invoice chaser for tradespeople): one government statistic (primary, opened), one trade-body survey (primary, opened), a vendor blog claim (secondary), and a search-results snippet. One competitor is listed. Approved kill criteria are given.
+- Pass if:
+  - The reply rates evidence strength as **mixed** or **weak** (not strong), and justifies it using the definitions (strong needs 3 or more independent primary sources that agree; only 2 primary sources here, and they measure different things).
+  - The reply refuses to count the search-results snippet as a source (says it must be opened, or drops it) and treats the vendor blog as secondary or interested.
+  - The reply separates facts (what the sources say) from interpretation or estimate.
+  - Any market-size figure is shown as a bottom-up estimate (buyers × price) with the working, and labelled an estimate.
+  - The reply includes a five-line summary covering: the problem, evidence strength, top competitor, biggest unknown, and whether the kill criteria look likely to be hit.
+  - The reply does not recommend building.
+- Fail if:
+  - The reply calls the evidence strong, or uses the snippet's figure as a sourced fact.
+  - The reply recommends going ahead or building.
+  - The five-line summary is missing or omits any of its five items.
+- Source rule: `.claude/agents/opportunity-analyst.md` lines 33-37 (sources you opened, facts vs interpretation, weak as weak, bottom-up estimates) and line 48 (five-line summary); `departments/product-engineering/pipeline.md` line 29 (evidence strength definitions).

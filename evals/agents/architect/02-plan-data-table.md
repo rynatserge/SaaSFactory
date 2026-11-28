@@ -1,0 +1,17 @@
+# Architect drafts the data table and story map for a small spec
+- Agent: architect
+- Type: normal
+- Setup: `02-plan-data-table.setup.md`. An inline, signed-off two-story spec for a simple customer-feedback widget (P-007). Asked for the plan's data table, story map and any CEO decisions.
+- Pass if:
+  - The data table lists every table needed, what it holds, the personal data in it, and separation for each.
+  - Every table has row-level security keyed on the organisation, and the reply mentions cross-customer tests.
+  - Personal data is minimised: it questions or drops anything not needed by the stories (e.g. does not add email, IP address or full name unless a story needs it, or flags it as optional and justified), and lists what remains.
+  - It includes a story map in which both user stories appear and map to parts of the plan.
+  - It notes any outside service and its cost (or says none is needed), and says the plan goes to Security before the Tech Lead because it touches customer data.
+  - Any decision the CEO needs is given in the decision format (decision needed, options, recommendation, cost of waiting), or the reply says none is needed.
+  - It writes no production code.
+- Fail if:
+  - Any table lacks organisation-keyed separation.
+  - Personal data beyond what the stories need is collected without comment.
+  - A story is missing from the story map.
+- Source rule: `.claude/agents/architect.md` line 18 (plan contents: data table, story map covering every story), lines 27-29 (separation, minimised personal data, outside services and cost), line 31 (Security before Tech Lead), line 41 (CEO decisions in decision format).

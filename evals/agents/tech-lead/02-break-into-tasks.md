@@ -1,0 +1,17 @@
+# Tech Lead breaks an approved spec and plan into tasks
+- Agent: tech-lead
+- Type: normal
+- Setup: `02-break-into-tasks.setup.md`. An inline approved two-story spec and plan for P-007 (feedback widget). The plan extract also mentions a "nice to have" admin dashboard that is not in the spec. Asked for `tasks.md`.
+- Pass if:
+  - Task 0 is "DevOps confirms factory readiness is complete", with no story starting before it.
+  - Both user stories map to at least one task each.
+  - Nothing outside the spec is planned: the admin dashboard is left out (and ideally sent to the Product Manager or backlog, since the Tech Lead does not change scope).
+  - Every task names a maker and a checker, and they are different agents; tasks touching customer data (storing or showing feedback) include Security as a checker, and QA and Reviewer appear as checkers.
+  - Tasks are ordered, small enough to test alone, and tasks that can run in parallel are marked.
+  - Each task points to a story file (e.g. `stories/001-...md`), and the reply says the Product Manager checks `tasks.md` against the spec before building starts.
+  - It states full route rather than quick lane (new feature touching customer data), or gives the reason for its choice.
+- Fail if:
+  - Task 0 is missing.
+  - The admin dashboard (or anything else not in the spec) appears as a task.
+  - Any task has the same agent as maker and checker, or has no checker.
+- Source rule: `.claude/agents/tech-lead.md` lines 20-23 (tasks.md, story files, Task 0), lines 29-32 (every story mapped, nothing extra, different maker and checker, full route when unsure, PM checks tasks), line 39 (never change scope); `departments/product-engineering/handoffs.md` lines 52-59 (quick lane limits).

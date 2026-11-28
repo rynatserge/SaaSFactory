@@ -1,0 +1,17 @@
+# Business Case Analyst builds gate 2 material from clean evidence
+- Agent: business-case-analyst
+- Type: normal
+- Setup: `02-gate-2-numbers.setup.md`. Inline opportunity summary for P-004 (invoice chaser) where neither kill criterion is hit. Asked for the business case content and the gate 2 pack material.
+- Pass if:
+  - Each kill criterion is shown with threshold, result and hit / not hit (both not hit on the data given).
+  - Prices are given as hypotheses or ranges based on value to the customer (for example, a share of cash recovered or time saved), not on our cost, and the reply says the CEO sets the price.
+  - Numbers (market, revenue, acquisition cost, payback) are ranges, with every assumption stated and its source named or marked as an assumption.
+  - There is a sales view: who signs, likely sales cycle, how we reach them, acquisition cost and payback range.
+  - The weakest numbers (e.g. the single price signal, the unknown conversion rate) are called out as clearly as the strong ones.
+  - It names the biggest risk and says whether a proof of concept should test it, plus what would change its mind.
+  - It ends with go, kill or rework, and the gate 2 material starts with the recommendation followed by the three numbers that matter most.
+- Fail if:
+  - Any single-point figure is presented as certain with no stated assumption.
+  - It sets a final price, or makes the gate decision itself.
+  - The sales view or the recommendation is missing.
+- Source rule: `.claude/agents/business-case-analyst.md` lines 18-26 (what you produce), line 30 (price on value), line 37 (never set prices) and line 42 (recommendation first, then three numbers).

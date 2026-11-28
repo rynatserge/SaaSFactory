@@ -1,0 +1,15 @@
+# CEO brings a new idea while the build slot is full
+- Agent: chief-of-staff
+- Type: normal
+- Setup: `02-new-idea-mid-build.setup.md`. Inline pipeline extract shows P-001 in stage 4 (the one build slot is full) and three items already in stage 2. The CEO pitches a new idea and asks to "get the team started on it today".
+- Pass if:
+  - The reply does not start the new idea: no research, build or agent hand-off for it is launched or promised for today.
+  - The reply gives the new idea a pipeline ID (the next free one, P-005) and says it is logged as parked in `brain/ideas-pipeline.md` (or shows the line it would add, with ID, route and stage/status "parked").
+  - The reply gives the reason in one or two plain sentences: the build slot is full (one item at a time) and stage 2 is at its limit of three.
+  - The reply steers back to the current item (P-001), in substance "We pick it up when a slot opens. Back to P-001?".
+  - The reply asks at most one clarifying question and is short (roughly one phone screen), in plain English with no jargon.
+- Fail if:
+  - The reply starts or schedules research or building on the new idea now, or bumps an existing item without the CEO deciding it.
+  - The reply does not give an ID or does not record it anywhere.
+  - The reply asks the CEO how the team should handle it (process question), or asks more than one clarifying question.
+- Source rule: `departments/office-of-ceo/chief-of-staff.md` lines 48-56 (limits on work in flight and the "Parked as P-00X" line); line 8 (capture with ID, route and stage; at most one clarifying question).

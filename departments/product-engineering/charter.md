@@ -1,4 +1,4 @@
-# Product & Engineering Charter (v1.1)
+# Product & Engineering Charter (v1.3)
 
 Product & Engineering takes work from "is this worth building?" to a product running in production. Each role has one job and is checked by a different role.
 

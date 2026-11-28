@@ -12,6 +12,7 @@ The shared memory of SaaSFactory. Every department reads these files before it w
 | `roadmap.md` | Now, next, later | Product Manager |
 | `backlog.md` | Ideas and features parked for later phases | Chief of Staff |
 | `research/` | Research notes, e.g. the frameworks review | Chief of Staff |
+| `risk-register.md` | Accepted risks and their expiry | Security |
 | `decisions-waiting.md` | Asks waiting for the CEO, with defaults | Chief of Staff |
 | `running-costs.md` | Services, free limits, current use | DevOps & Release |
 | `access-register.md` | Access names and expiry dates (never secrets) | DevOps & Release |

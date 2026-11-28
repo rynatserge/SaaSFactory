@@ -9,7 +9,7 @@ Every SaaS product needs accounts. Build them once, properly, and let every futu
 
 ## Kill criteria (for CEO approval)
 
-The CEO chose this pilot by decision 0004 before gate 1 kill criteria existed. Proposed, to confirm at gate 2:
+The CEO chose this pilot by decision 0004 before gate 1 kill criteria existed. Proposed, for the CEO to confirm before stage 2 research starts:
 
 | Criterion | Threshold |
 | --- | --- |

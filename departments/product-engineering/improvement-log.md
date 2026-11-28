@@ -9,3 +9,4 @@ How it works: `improvement-loop.md`. Newest at the bottom; archived monthly to `
 | 2026-11-28 | 31 operational misses found by pre-mortem | `decisions/reviews/2026-11-28-pre-mortem.md` | Chief of Staff | Fixed in v1.3 (0016); quarterly pre-mortem added |
 | 2026-11-28 | Chief of Staff asked the CEO to decide process ("how") questions | CEO feedback, setup chat | Chief of Staff | Fixed in v1.3 (0016): team owns how; eval case needed |
 | 2026-11-28 | Superpowers not yet pinned to the reviewed version | Pre-mortem D5 | DevOps & Release | Open: pin method to be verified on the laptop |
+| 2026-11-28 | Chief of Staff again wrote a progress-update time (13:37) before reading the clock (it was 13:33), by checking the time in the same step as writing the update | Setup chat, final checks | Chief of Staff | Rule tightened: read the time first, in its own step, then write. Needs an eval case |

@@ -1,5 +1,7 @@
 # Pricing
 
+Last reviewed: 2026-11-28
+
 Only the CEO sets prices. Each new venture's pricing hypothesis comes from the gate 2 business case.
 
 ## Principles (draft, for the CEO to confirm)

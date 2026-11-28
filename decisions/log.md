@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0017 | Windows readiness (CEO request to button up): Git Bash as the shell, PowerShell tool off, hook covers both, line endings fixed; shell edits to the constitution and `.claude/` blocked; final audit fixes | CEO | `brain/sessions/2026-11-28-1311-setup-company.md` |
 | 2026-11-28 | 0016 | v1.3: CEO decides what and whether, team owns how to a named best-practice baseline; pre-mortem fixes applied | CEO | `0016-v1-3-team-owns-how.md` |
 | 2026-11-28 | 0015 | Ownership: Recite Me work belongs to Recite Me; side ventures belong to the CEO (his contract allows it). No legal gate on that point. | CEO | `brain/clients/recite-me.md` |
 | 2026-11-28 | 0014 | v1.2: lead and workstream sessions, handover notes, concurrent-session rules (CEO request) | CEO | `departments/office-of-ceo/sessions.md` |

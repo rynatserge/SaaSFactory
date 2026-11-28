@@ -1,5 +1,7 @@
 # Backlog
 
+Last reviewed: 2026-11-28
+
 Ideas and features raised mid-build, parked for a later phase. The Chief of Staff logs them; the Product Manager reviews them when planning the next phase.
 
 | Date | Item | For | Raised by |

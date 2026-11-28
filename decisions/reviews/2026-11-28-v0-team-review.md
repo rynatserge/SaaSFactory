@@ -2,7 +2,7 @@
 
 Eight reviewers (Opportunity Analyst, Product Manager, Architect, Tech Lead, Security, DevOps & Release, QA covering Builder and Reviewer, Auditor covering Business Case and Chief of Staff) each reviewed v0 from their role, read-only. 62 findings in total. Auditor verdict: **concerns** — nothing yet enforces or checks P-001, and four gaps would stall the pilot.
 
-Findings raised by several reviewers are merged below. Status: **awaiting CEO approval** to become v1.
+Findings raised by several reviewers are merged below. Status: **approved and applied** as v1 (decision 0008).
 
 ## A. Pilot blockers
 

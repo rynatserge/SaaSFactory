@@ -1,7 +1,7 @@
 # 0013: v1.1 — help requests, agent test suite, improvement loop
 
 - **Date:** 2026-11-28
-- **Status:** accepted
+- **Status:** accepted; amended by 0016 (process fixes are checked by the Auditor and reported to the CEO, not approved by him)
 - **Decided by:** CEO
 
 ## Context

@@ -15,7 +15,7 @@ The factory proves itself with evidence and improves through approved changes. *
 
 ## Where improvements come from
 
-Anything that goes wrong or slows us down gets a line in the **improvement log** below:
+Anything that goes wrong or slows us down gets a line in the **improvement log** (`improvement-log.md`):
 
 - A failed check, eval or drill
 - A help request asked more than twice on the same topic

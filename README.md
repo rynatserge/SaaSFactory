@@ -2,7 +2,7 @@
 
 The company repo for an agentic SaaS business: the constitution, department charters, shared agents and skills, and the company brain. Products are built in their own repos and inherit the standards defined here.
 
-Status: **v1**, ratified 2026-11-28 (decision 0008).
+Status: **v1.3** (decisions 0008 to 0017).
 
 ## Map
 

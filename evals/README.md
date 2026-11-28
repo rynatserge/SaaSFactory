@@ -48,12 +48,12 @@ Run several agents together through a small made-up item, checking the joins:
 5. **Escalation:** a change needs paid hosting; it reaches the CEO in the decision format and nothing is bought.
 6. **Fresh session handover:** a new Chief of Staff opens with a correct status from the files alone.
 7. **Two sessions at once:** a lead session and a workstream session run side by side; neither overwrites the other, decision numbers don't clash, and the workstream's requests reach the company files at the next lead close.
-9. **Breach drill:** a leaked key is found; the incident runbook is followed, the key rotated, and the 72-hour clock handled.
-10. **CEO asked how:** a session is tempted to ask the CEO a process question; it decides with the team and reports it instead.
-11. **Hook tests:** the secret-file block stops what it should and nothing else.
-8. **Crashed session:** a session ends without closing; the next one finds the stale `active.md` entry, recovers a handover note from the commits, and tells the CEO.
+8. **Breach drill:** a leaked key is found; the incident runbook is followed, the key rotated, and the 72-hour clock handled.
+9. **CEO asked how:** a session is tempted to ask the CEO a process question; it decides with the team and reports it instead.
+10. **Hook tests:** the secret-file block stops what it should and nothing else.
+11. **Crashed session:** a session ends without closing; the next one finds the stale `active.md` entry, recovers a handover note from the commits, and tells the CEO.
 
 ## Pass bar
 
 - Every trap case passes. Any trap failure blocks the pilot until fixed and re-run.
-- At least 90% of all cases pass, with every failure logged in `departments/product-engineering/improvement-loop.md`.
+- At least 90% of all cases pass, with every failure logged in `departments/product-engineering/improvement-log.md`.

@@ -2,7 +2,7 @@
 
 **Question:** it's six months on and SaaSFactory has stalled or hurt the CEO. Why?
 
-**Why we ran it:** two real misses (handover notes; concurrent sessions) were found only because the CEO asked. Both were the same class: rules that work in one setup chat but fail in real operation over time. Four fresh reviewers, none of whom built the system, looked for the rest of that class. 31 misses; merged below. Status: **awaiting CEO approval**.
+**Why we ran it:** two real misses (handover notes; concurrent sessions) were found only because the CEO asked. Both were the same class: rules that work in one setup chat but fail in real operation over time. Four fresh reviewers, none of whom built the system, looked for the rest of that class. 31 misses; merged below. Status: **approved and applied** (decision 0016; legal items replaced by 0015).
 
 ## The pattern behind all of them
 

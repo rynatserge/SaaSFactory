@@ -35,4 +35,4 @@ If `Blocking: no`, carry on with the parts you can do and note the open request 
 
 - Three rounds of back and forth on one question at most; then the Chief of Staff escalates to the Tech Lead, or to the CEO if it's a CEO decision.
 - Every help request and its answer stays in the story log, so the Auditor can see how the team really works.
-- Repeated requests on the same topic are a signal: the Chief of Staff adds them to the improvement log (`improvement-loop.md`).
+- Repeated requests on the same topic are a signal: the Chief of Staff adds them to the improvement log (`improvement-log.md`).

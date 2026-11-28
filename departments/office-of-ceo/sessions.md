@@ -8,7 +8,6 @@ The repo is the company's memory. Every session starts from it and leaves it com
 | --- | --- | --- | --- |
 | **Lead session** (Chief of Staff) | "Start session" | The company files: `brain/ideas-pipeline.md`, `decisions/log.md`, `brain/backlog.md`, constitution changes, gate packs | Anything, following the rules |
 | **Workstream session** | "Work on P-001" (or any pipeline ID or Q-number) | One pipeline item only | That item's work folder and its product repo. Company-file changes go in its handover note as **requests** for the lead session to apply. |
-
 | **Report session** | A scheduled task (Monday brief, Friday wrap) | Nothing | Nothing: it reads files only, never registers or pushes, and delivers its brief as a push notification |
 
 Only one lead session at a time. Any number of workstream sessions, but **one per pipeline item**.
@@ -17,11 +16,11 @@ Only one lead session at a time. Any number of workstream sessions, but **one pe
 
 1. Bring the repo up to date from GitHub before reading anything (`git pull`).
 2. Run `date` and note the start time and timezone (cloud sessions may report UTC; the CEO is in the UK).
-2b. **Self-test:** try a harmless command that names `.env`; it must be blocked. Check the Superpowers skills are listed. If either fails, log it as a broken rule, tell the CEO, and work read-only.
-3. Read the constitution, the Chief of Staff guide and this file.
-4. Read the latest lead handover note and the latest note for your item in `brain/sessions/`, and `brain/sessions/active.md`.
-5. Add this session to `active.md` (kind, item, start time), commit and push straight away. If another session already holds the same item, or another lead session is active, stop and tell the CEO.
-6. Open with the one-screen status (Chief of Staff guide).
+3. **Self-test:** try a harmless command that names `.env`; it must be blocked. Check the Superpowers skills are listed. On Windows, Git for Windows must be installed and `bash` must be Git Bash. If anything fails, log it as a broken rule, tell the CEO, and work read-only.
+4. Read the constitution, the Chief of Staff guide and this file.
+5. Read the latest lead handover note and the latest note for your item in `brain/sessions/`, `brain/sessions/active.md`, `brain/ideas-pipeline.md`, `brain/decisions-waiting.md` and the last 5 entries in `decisions/log.md`.
+6. Add this session to `active.md` (kind, item, start time), commit and push straight away. If another session already holds the same item, or another lead session is active, stop and tell the CEO.
+7. Open with the one-screen status (Chief of Staff guide).
 
 ## While working
 

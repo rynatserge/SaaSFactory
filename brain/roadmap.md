@@ -1,14 +1,16 @@
 # Roadmap
 
+Last reviewed: 2026-11-28
+
 ## Now
 
-- Set up SaaSFactory: constitution, charters, Chief of Staff
-- Write the role agents and house-standard skills
-- Team review of v0, then CEO ratifies v1
+- Build and run the agent test suite and team drills (`evals/`)
+- CEO confirms P-001 kill criteria; P-001 stage 2 (reuse case)
 
 ## Next
 
-- Pilot: Foundation Kit phase 1 (accounts), through every gate
+- Factory readiness for `foundation-kit`
+- Pilot: Foundation Kit phase 1 (accounts) with its first product, through every gate
 
 ## Later
 

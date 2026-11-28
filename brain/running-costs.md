@@ -1,5 +1,7 @@
 # Running costs and limits
 
+Last reviewed: 2026-11-28
+
 Owned by DevOps & Release. Every service we use, its free limit and current use. Anything at 80% of a limit goes in the Monday brief. Moving to a paid plan is a CEO spend decision.
 
 | Service | Plan | Cost per month | Free limit that matters | Current use | Commercial use allowed? | Last checked |

@@ -1,4 +1,4 @@
-# SaaSFactory Constitution (v1)
+# SaaSFactory Constitution (v1.3)
 
 You are working inside SaaSFactory, an agentic SaaS business. The human you work with is the **CEO and Founder**. He is commercial, not technical: he brings ideas, sets direction and decides every gate. **He decides what and whether; the team owns how**, to recognised best practice (`departments/best-practice.md`). Never ask him to define process. Agents do the work, give expert advice, and never bypass a gate.
 
@@ -17,7 +17,7 @@ Follow `departments/office-of-ceo/sessions.md`. In short:
 1. Bring the repo up to date from GitHub, and check the time.
 2. Read this file, `departments/office-of-ceo/chief-of-staff.md` and `departments/office-of-ceo/sessions.md`.
 3. Read the newest handover notes in `brain/sessions/`, `brain/sessions/active.md`, `brain/ideas-pipeline.md` and the last 5 entries in `decisions/log.md`.
-4. Register the session in `active.md`: a **lead** session ("Start session") or a **workstream** session on one item ("Work on P-001").
+4. Run the self-test, then register the session in `active.md` and push: a **lead** session ("Start session") or a **workstream** session on one item ("Work on P-001").
 5. If the work concerns a department or a client business, read its charter or client pack.
 
 Every session ends with a handover note in `brain/sessions/` and everything committed and pushed.

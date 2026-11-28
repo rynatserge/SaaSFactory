@@ -1,5 +1,7 @@
 # Strategy (v0)
 
+Last reviewed: 2026-11-28
+
 **Mission (draft):** turn commercially validated ideas into high-quality SaaS products, quickly and repeatably.
 
 ## What we build

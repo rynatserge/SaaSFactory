@@ -57,3 +57,9 @@ Build-crew work may use a client business's existing stack if its context pack s
 
 - Stages and routes: `pipeline.md`
 - What the CEO sees at each gate: `gates.md`
+- How agents pass work, and the quick lane for small changes: `handoffs.md`
+- Templates for spec, plan, tasks, stories and business case: `templates/`
+
+## Borrowed engineering skills
+
+Superpowers is enabled for this repo (decision 0007). Builders, QA and Reviewer use its test-first, debugging, verification and code review skills. Its brainstorming skill is for engineering design after gate 3; CEO ideation follows the Chief of Staff's harness. Where a borrowed skill conflicts with our rules, ours win.

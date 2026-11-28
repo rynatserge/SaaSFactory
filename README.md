@@ -16,5 +16,6 @@ Status: **v1**, ratified 2026-11-28 (decision 0008).
 | `.claude/skills/` | House standards (Superpowers supplies the engineering ones) |
 | `work/` | One work folder per pipeline item, plus the quick lane |
 | `audits/` | Auditor reports |
+| `evals/` | Agent test suite and team drills |
 | `brain/` | Strategy, ideas pipeline, roadmap, pricing, client packs |
 | `decisions/` | Decision log and full decision records |

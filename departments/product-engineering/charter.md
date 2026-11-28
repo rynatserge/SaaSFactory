@@ -63,8 +63,6 @@ Build-crew work may use a client business's existing stack if its context pack s
 - What must exist before any story starts: `factory-readiness.md`
 - How agents get help from each other: `help-requests.md`
 - How the factory proves and improves itself: `improvement-loop.md` and `evals/`
-- How agents get help from each other: `help-requests.md`
-- How the factory proves and improves itself: `improvement-loop.md` and `evals/`
 
 ## Borrowed engineering skills
 

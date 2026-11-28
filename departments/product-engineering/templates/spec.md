@@ -26,14 +26,39 @@ Acceptance criteria:
 - Given <situation>, when <action>, then <result>
 - ...
 
+## Non-functional needs
+
+- Accessibility: WCAG 2.2 AA
+- Mobile and browsers: see `test-strategy.md`
+- Performance: Core Web Vitals "good"
+
+## Analytics events
+
+| Event | When it fires |
+| --- | --- |
+| | |
+
+## Data and privacy
+
+Personal data collected, why, and how each organisation's data is kept separate.
+
 ## Out of scope
+
+- ...
+
+## Later phases
 
 - ...
 
 ## Success measures
 
-What we will measure after launch, and the target.
+What we will measure after launch, and the target. Platform work: which products inherit it, and the build time saved.
 
 ## Open questions
 
 Each marked **[needs CEO]** or **[team to resolve]**. No spec is approved with a [needs CEO] question open.
+
+## Change log
+
+| Date | Change | Agreed by |
+| --- | --- | --- |

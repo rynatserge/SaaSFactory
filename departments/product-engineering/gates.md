@@ -1,53 +1,54 @@
-# Gate Packs (v0)
+# Gate Packs (v1)
 
-What the Chief of Staff puts in front of the CEO at each gate. Every pack is plain English, fits on one screen, and ends with a recommendation and the three choices: **go, kill or rework**.
+What the Chief of Staff puts in front of the CEO at each gate, from `templates/gate-pack.md`. Every pack is plain English, fits on one screen (details linked, not pasted), and ends with a recommendation and three choices: **go, kill or rework**.
+
+**Every pack includes:** the recommendation first, **the cost and time to reach the next gate**, and any CEO choices batched in the decision format, each with a recommended default.
 
 ## Gate 1: Worth investigating?
 
-- The idea in one paragraph
-- Route: new venture, build crew or platform
-- What we would research, and how long it takes
-- Recommendation
+- The idea in one paragraph, and its route
+- **Proposed kill criteria** (3 to 5, each measurable) for the CEO to approve. Once approved they are logged and can't change.
+- What we would research, and the time limit (see `pipeline.md`)
 
-## Gate 2: Is there a real business?
+## Gate 2: Is there a real business (or value, or reuse)?
 
-- Who it is for and the problem, with evidence
+- Who it is for and the problem, with evidence strength (strong, mixed, weak)
+- **The sales view:** who signs, likely sales cycle, how we reach them, acquisition cost and payback range
 - Competitors and how we would be different
 - Pricing hypothesis and rough economics (or value or reuse case)
-- The kill criteria set before research, and whether they were hit
-- Biggest risk, and whether a proof of concept is needed to test it
-- Recommendation
+- Each kill criterion: hit or not
+- Biggest risk, and whether a proof of concept is needed (Tech Lead's view)
 
 ## Gate 3: MVP spec sign-off
 
-- What we are building, in user stories ("As a ..., I can ..., so that ...")
-- What "done" looks like for each story
+- Each user story in one line, with a link to the full spec
 - What is out of scope
-- What the proof of concept showed
-- Estimated effort and any spend needed
-- Recommendation
+- Spec checked by QA (every criterion testable) and Tech Lead (feasible), with their verdicts
+- What the proof of concept showed, or why it was skipped
+- Rough effort range (Tech Lead)
+- **Personal data:** what we collect, why we're allowed to, which services process it and where, how long we keep it, and who handles a data breach
+- **Running costs:** free tiers in use now, and the monthly cost of paid plans at launch
+- **Your setup tasks:** the click-by-click checklist from DevOps for any accounts only you can create
 
 ## Gate 4: Demo and go-live sign-off
 
-- Preview link to click through, with a short script of what to try
-- Definition of Done: confirmed for every feature, or the exceptions listed
-- Risks still open
+- Preview link, with a short script of what to try
+- Definition of Done confirmed for every story, or exceptions listed
+- Auditor's verdict
+- Open risks, and any risk acceptance needed (constitution standard 9)
 - Running costs per month
 - How we roll back if something goes wrong
-- Recommendation
 
 ## Release checklist (before stage 5 launch)
 
 - [ ] Monitoring and alerts live
 - [ ] Rollback tested
 - [ ] Privacy notice, terms and cookie consent live (UK GDPR)
+- [ ] Paid plans in place where free plans don't allow commercial use (CEO spend decision)
 - [ ] Uptime target agreed
-- [ ] Support route for customers in place
+- [ ] Support route for users in place
 - [ ] Launch brief written (for Marketing and Sales when they exist)
 
-## Gate 5: Scale?
+## Gate 5
 
-- Usage and revenue against the targets set at gate 2
-- What customers say
-- What scaling would need: people, spend, departments
-- Recommendation
+Depends on the route (see `pipeline.md`): scale on usage and revenue, adoption check with the client, or reuse check for platform work.

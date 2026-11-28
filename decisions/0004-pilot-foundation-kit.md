@@ -19,7 +19,9 @@ The factory needs a first project to test every role and gate end to end, before
 
 Build the Foundation Kit, phase 1: sign-up, login, password reset, email verification, Google and Microsoft sign-in, and organisations with invites and roles. In its own repo, `foundation-kit`.
 
-Billing, admin panel, settings, transactional email and enterprise single sign-on (SAML) are later phases.
+Phase 1 also includes the basic email needed for sign-up, password reset and invites (amended by v1; see 0010).
+
+Billing, admin panel, settings, branded and other transactional email, and enterprise single sign-on (SAML) are later phases.
 
 ## Consequences
 

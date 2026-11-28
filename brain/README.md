@@ -10,6 +10,8 @@ The shared memory of SaaSFactory. Every department reads these files before it w
 | `positioning.md` | How we describe what we do (filled in per venture) | CEO |
 | `pricing.md` | Pricing principles and per-product prices | CEO |
 | `roadmap.md` | Now, next, later | Product Manager |
+| `backlog.md` | Ideas and features parked for later phases | Chief of Staff |
+| `research/` | Research notes, e.g. the frameworks review | Chief of Staff |
 | `clients/` | One context pack per CEO business we build for | Chief of Staff |
 
 Only the CEO changes strategy, positioning and pricing. Agents may propose changes through the Chief of Staff.

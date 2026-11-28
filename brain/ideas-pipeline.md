@@ -6,14 +6,14 @@ Every idea, its route and its stage. The Chief of Staff keeps this current; newe
 
 | ID | Idea | Route | Stage | Next gate | Status |
 | --- | --- | --- | --- | --- | --- |
-| P-001 | Foundation Kit, phase 1: accounts (sign-up, login, password reset, email verification, Google and Microsoft sign-in, organisations with invites and roles) | Platform | 2 Opportunity | Gate 2: go or kill | Pilot. Reuse case being written. |
+| P-001 | Foundation Kit, phase 1: accounts (sign-up, login, password reset, email verification, Google and Microsoft sign-in, organisations with invites and roles, and the basic email these need) | Platform | 2 Opportunity | Gate 2: go or kill | Pilot. Waiting on CEO to confirm kill criteria in `work/P-001/brief.md`. |
 
 ## Later Foundation Kit phases (not yet in the pipeline)
 
 - Stripe billing and plans
 - Admin panel
 - User settings
-- Transactional email
+- Branded and other transactional email (basic sign-up email is in phase 1)
 - Enterprise single sign-on (SAML)
 
 ## Parked ideas
@@ -26,8 +26,9 @@ None yet. The CEO has many ideas to add.
 
 | Date | ID | Change |
 | --- | --- | --- |
+| 2026-11-28 | P-001 | v1 ratified; phase 1 scope adds basic email (0010) |
 | 2026-11-28 | P-001 | Entered pipeline as the pilot; passed gate 1 (CEO decision) |
 
 ## Pilot success criteria
 
-Phase 1 goes from idea to live, passes every gate, and the CEO signs off without touching code.
+Phase 1 goes from idea to live (for platform work: used in production by one product), passes every gate, and the CEO signs off without touching code.

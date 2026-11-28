@@ -4,6 +4,11 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0012 | Recite Me build-crew work runs in Recite Me's own repos and accounts; no client data in SaaSFactory | CEO (v1) | `brain/clients/recite-me.md` |
+| 2026-11-28 | 0011 | P-001 passed gate 1 (worth investigating) | CEO | `brain/ideas-pipeline.md` |
+| 2026-11-28 | 0010 | Foundation Kit: Supabase Auth, own organisation tables, row-level security with cross-customer tests; basic email in phase 1; free tiers until gate 4 | CEO (v1) | `0010-foundation-kit-auth-and-data-separation.md` |
+| 2026-11-28 | 0009 | Buy GitHub Pro (about $4/month): first exception to the £0 limit | CEO | `0009-github-pro.md` |
+| 2026-11-28 | 0008 | Ratify v1: all 28 team-review changes approved | CEO | `0008-ratify-v1.md` |
 | 2026-11-28 | 0007 | Borrow proven engineering parts (Superpowers installed; Spec Kit, BMAD, wshobson adapted); keep governance our own | CEO | `0007-borrow-engineering-keep-governance.md` |
 | 2026-11-28 | 0006 | Recite Me is the first build-crew client | CEO | `brain/clients/recite-me.md` |
 | 2026-11-28 | 0005 | Pilot succeeds if phase 1 goes idea to live through every gate, signed off without the CEO touching code | CEO | — |

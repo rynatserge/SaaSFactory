@@ -23,6 +23,7 @@ Next.js with TypeScript, Postgres via Supabase, Stripe for billing, Vercel for h
 
 - The Foundation Kit can be reused across every product.
 - A product may leave the stack only with a new decision record, e.g. build-crew work on a client's existing systems.
+- Free tiers are allowed up to gate 4. The gate 3 pack states the monthly cost of paid plans at launch (amended by v1).
 - Revisit if a service's pricing or terms become a problem, or after the pilot retro.
 
 ## Plain-English summary for the CEO

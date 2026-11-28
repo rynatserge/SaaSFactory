@@ -1,6 +1,12 @@
 # Client Context Pack: Recite Me
 
-Build-crew client. The CEO is Chief Revenue Officer at Recite Me.
+Build-crew client. The CEO is Chief Revenue Officer at Recite Me. Owner of this pack: Chief of Staff.
+
+## Separation rules (constitution standard 10, decision 0012)
+
+- Build-crew work runs in Recite Me's own repos and accounts, never in SaaSFactory.
+- No Recite Me data, credentials or customer lists enter SaaSFactory.
+- A named Recite Me signatory other than the CEO approves any data access.
 
 ## What the business does
 
@@ -21,7 +27,7 @@ Accessibility software and services that help organisations make websites, docum
 
 - [ ] What the product itself is built on (stack, hosting)
 - [ ] CRM and other internal systems (e.g. HubSpot, Salesforce)
-- [ ] Who signs off on Recite Me's side, other than the CEO
+- [ ] Named Recite Me signatory, other than the CEO, for sign-off and data access
 - [ ] Data we may and may not touch
 - [ ] Any rules on code ownership and where the code lives
 

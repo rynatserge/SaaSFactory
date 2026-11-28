@@ -1,4 +1,4 @@
-# Product & Engineering Charter (v0)
+# Product & Engineering Charter (v1)
 
 Product & Engineering takes work from "is this worth building?" to a product running in production. Each role has one job and is checked by a different role.
 
@@ -7,16 +7,16 @@ Product & Engineering takes work from "is this worth building?" to a product run
 | Role | Agent file | Owns | Never does | Checked by |
 | --- | --- | --- | --- | --- |
 | Opportunity Analyst | `opportunity-analyst` | Market size, competitors, evidence of demand | Recommend building without evidence | Business Case Analyst |
-| Business Case Analyst | `business-case-analyst` | Pricing hypotheses, unit economics, the go/kill case | Hide weak numbers | CEO |
-| Product Manager | `product-manager` | Spec, user stories, acceptance criteria, scope | Write code | CEO at spec gate |
-| Tech Lead | `tech-lead` | Task breakdown, Definition of Done, coordination, retros | Approve its own code | Reviewer, Auditor |
-| Architect | `architect` | System design, data model, decision records | Change the stack without a decision record | Security, Tech Lead |
-| Builder | `builder` | Code, written test-first | Merge without passing checks | QA, Reviewer |
-| QA Engineer | `qa-engineer` | Tests from acceptance criteria, end-to-end tests | Read the code before writing tests | Tech Lead |
+| Business Case Analyst | `business-case-analyst` | Pricing hypotheses, unit economics, the go/kill case; checks the Architect's reuse case on platform work | Hide weak numbers | CEO |
+| Product Manager | `product-manager` | Spec, user stories, acceptance criteria, scope; checks `tasks.md` covers the spec | Write code | QA (testable) and Tech Lead (feasible), then CEO |
+| Tech Lead | `tech-lead` | Task breakdown, Definition of Done, stage 3 skip call, effort estimates, retros | Approve its own code | Product Manager (tasks), Auditor |
+| Architect | `architect` | System design, data model, decision records, platform reuse cases | Change the stack without a decision record | Security, Tech Lead |
+| Builder | `builder` | Code, test-first; owns unit and integration tests | Merge without passing checks | QA, Reviewer |
+| QA Engineer | `qa-engineer` | Acceptance and end-to-end tests, manual accessibility checks, spec testability | Read the code before writing tests | Reviewer, Tech Lead |
 | Reviewer | `reviewer` | Independent code review with a fresh context | Review code it wrote | Auditor |
-| Security | `security` | Threat model, auth, secrets, dependency scans | Waive a critical finding | CEO (exceptions only) |
-| DevOps & Release | `devops-release` | Automated checks, deploys, monitoring, rollback | Deploy without go-live sign-off | Tech Lead |
-| Auditor | `auditor` | Periodic check of everything against the constitution and this charter | Build anything | CEO |
+| Security | `security` | Threat models, sign-in security, secrets, third-party vetting; reviews plans and changes touching accounts, payments or data | Waive a critical or high finding | CEO (risk acceptance only) |
+| DevOps & Release | `devops-release` | Factory readiness, automated checks, deploys, monitoring, rollback, CEO setup checklists | Deploy without go-live sign-off | Tech Lead, Auditor |
+| Auditor | `auditor` | Independent check against the constitution and this charter, before gates 4 and 5 and on request | Build anything | CEO |
 
 Agent files live in `.claude/agents/`. Later additions: UX/Design, Docs, SRE.
 
@@ -58,8 +58,16 @@ Build-crew work may use a client business's existing stack if its context pack s
 - Stages and routes: `pipeline.md`
 - What the CEO sees at each gate: `gates.md`
 - How agents pass work, and the quick lane for small changes: `handoffs.md`
-- Templates for spec, plan, tasks, stories and business case: `templates/`
+- Templates for every work-folder file: `templates/`
+- Test strategy: `test-strategy.md`
+- What must exist before any story starts: `factory-readiness.md`
 
 ## Borrowed engineering skills
 
-Superpowers is enabled for this repo (decision 0007). Builders, QA and Reviewer use its test-first, debugging, verification and code review skills. Its brainstorming skill is for engineering design after gate 3; CEO ideation follows the Chief of Staff's harness. Where a borrowed skill conflicts with our rules, ours win.
+Superpowers is enabled for this repo (decision 0007). Builders, QA and Reviewer use its test-first, debugging, verification and code review skills. Rules:
+
+- Our `tasks.md` and story files replace Superpowers' plan files.
+- Only the main session (Chief of Staff) may run its multi-agent workflows (`subagent-driven-development`, `executing-plans`), and only by sending work to our role agents.
+- Merges happen only through a pull request, never a local merge.
+- Its brainstorming skill is for engineering design after gate 3; CEO ideation follows the Chief of Staff's harness.
+- Where a borrowed skill conflicts with our rules, ours win.

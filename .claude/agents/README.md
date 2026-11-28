@@ -12,7 +12,7 @@ One file per role. Each states the role's job, its limits, and only the tools it
 | `builder` | 3 to 5 | Yes (code) |
 | `qa-engineer` | 4 to 5 | Yes (tests only) |
 | `reviewer` | 4 to 5 | **No**, by design |
-| `security` | 2 to 5 | **No**, by design |
+| `security` | 2 to 5 | **No**, and no shell, by design |
 | `devops-release` | 4 to 6 | Yes (checks, deploys) |
 | `auditor` | Any | **No**, by design |
 

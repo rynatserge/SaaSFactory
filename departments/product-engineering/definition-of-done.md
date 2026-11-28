@@ -1,4 +1,4 @@
-# Definition of Done (v1)
+# Definition of Done (v1.3)
 
 Applies to every feature from the MVP stage onward. A feature is done only when every box is true **with evidence in the story log**. The Tech Lead owns this list; the Reviewer and Auditor check it.
 
@@ -8,7 +8,7 @@ Applies to every feature from the MVP stage onward. A feature is done only when 
 - [ ] Builder's unit and integration tests written before the code; all pass
 - [ ] QA's acceptance and end-to-end tests pass against the change
 - [ ] Test coverage at or above the threshold in the product's `CLAUDE.md` (set by the Tech Lead at plan approval, enforced by the checks)
-- [ ] Lint, type checks, dependency scan and secret scan pass in GitHub Actions
+- [ ] Lint, type checks, dependency scan, licence scan and secret scan pass in GitHub Actions
 - [ ] Approved by the reviewer identity (an agent that did not write it)
 - [ ] No secrets in the code; keys only in the named secret stores (constitution standard 7)
 - [ ] Each organisation can only see its own data, proved by automated cross-customer tests

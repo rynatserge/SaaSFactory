@@ -2,6 +2,10 @@
 
 Build-crew client. The CEO is Chief Revenue Officer at Recite Me. Owner of this pack: Chief of Staff.
 
+## Ownership (CEO, 2026-11-28, decision 0015)
+
+What SaaSFactory builds for Recite Me belongs to Recite Me. What the CEO builds on the side belongs to him: his contract was written with his consulting background in mind.
+
 ## Separation rules (constitution standard 10, decision 0012)
 
 - Build-crew work runs in Recite Me's own repos and accounts, never in SaaSFactory.

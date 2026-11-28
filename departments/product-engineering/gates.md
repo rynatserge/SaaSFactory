@@ -1,6 +1,6 @@
-# Gate Packs (v1)
+# Gate Packs (v1.3)
 
-What the Chief of Staff puts in front of the CEO at each gate, from `templates/gate-pack.md`. Every pack is plain English, fits on one screen (details linked, not pasted), and ends with a recommendation and three choices: **go, kill or rework**.
+What the Chief of Staff puts in front of the CEO at each gate, from `templates/gate-pack.md`. Every pack is plain English, **readable on its own on a phone** (details linked for those who want them, never needed to decide), every CEO task in it tagged Phone or Laptop with laptop tasks batched into one sitting, and ends with a recommendation and three choices: **go, kill or rework**.
 
 **Every pack includes:** the recommendation first, **the cost and time to reach the next gate**, and any CEO choices batched in the decision format, each with a recommended default.
 
@@ -44,6 +44,9 @@ What the Chief of Staff puts in front of the CEO at each gate, from `templates/g
 - [ ] Monitoring and alerts live
 - [ ] Rollback tested
 - [ ] Privacy notice, terms and cookie consent live (UK GDPR)
+- [ ] **Before taking any money:** SaaSFactory trading through a company, terms and privacy notice reviewed by a solicitor, ICO fee paid, supplier data processing terms listed, VAT set up with an accountant (UK VAT, EU One Stop Shop, Stripe Tax). The team prepares all of it; the CEO signs.
+- [ ] Incident runbook (`incidents.md`) walked through and alerts tested
+- [ ] Support mailbox live, named responder (the CEO until a hire), response target set, daily triage scheduled
 - [ ] Paid plans in place where free plans don't allow commercial use (CEO spend decision)
 - [ ] Uptime target agreed
 - [ ] Support route for users in place

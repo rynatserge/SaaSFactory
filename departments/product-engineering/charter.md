@@ -53,6 +53,10 @@ Build-crew work may use a client business's existing stack if its context pack s
 | 4 MVP onward | Full Definition of Done (`definition-of-done.md`) |
 | 5 Commercial release | Definition of Done plus the release checklist in `gates.md` |
 
+## Best practice
+
+Every role works to `departments/best-practice.md`. The team owns how; the CEO decides what and whether.
+
 ## Pipeline and gates
 
 - Stages and routes: `pipeline.md`
@@ -62,7 +66,8 @@ Build-crew work may use a client business's existing stack if its context pack s
 - Test strategy: `test-strategy.md`
 - What must exist before any story starts: `factory-readiness.md`
 - How agents get help from each other: `help-requests.md`
-- How the factory proves and improves itself: `improvement-loop.md` and `evals/`
+- How the factory proves and improves itself: `improvement-loop.md`, `improvement-log.md` and `evals/`
+- Incidents and breaches: `incidents.md`
 
 ## Borrowed engineering skills
 

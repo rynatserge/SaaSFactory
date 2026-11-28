@@ -1,4 +1,6 @@
-# Venture Pipeline (v1)
+# Venture Pipeline (v1.3)
+
+Stages follow `departments/best-practice.md` (Lean Startup, continuous discovery, Stage-Gate, Shape Up).
 
 Every piece of work moves through six stages. The CEO decides each gate: **go, kill or rework**. Most new-venture ideas should die at gate 2; a cheap kill before any code is the pipeline working.
 
@@ -23,7 +25,7 @@ Every piece of work moves through six stages. The CEO decides each gate: **go, k
 
 ## Stage 2 rules
 
-- **Time limit:** new venture 2 sessions; build crew and platform 1 session. When time runs out, it goes to gate 2 with what we have, marked as weak evidence.
+- **Time limit:** new venture 2 sessions and 14 days; build crew and platform 1 session and 7 days. When time runs out, it goes to gate 2 with what we have, marked as weak evidence.
 - **Evidence strength:** *strong* = 3 or more independent primary sources agree; *mixed* = sources conflict or only secondary sources; *weak* = fewer than 2 sources, or our own inference only.
 - **No paid data:** if no free primary source exists, estimate from the bottom up (buyers × price), show the working, and label it as an estimate.
 - **Build crew:** the Opportunity Analyst sends the CEO a short written question list (10 minutes at most to answer). His answers count as evidence, labelled as such.

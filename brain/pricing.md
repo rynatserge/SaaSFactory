@@ -7,6 +7,10 @@ Only the CEO sets prices. Each new venture's pricing hypothesis comes from the g
 - Price on value to the customer, not on our cost
 - Plans built on Stripe from the Foundation Kit
 
+## Tax
+
+Before the first paid plan, an accountant confirms UK VAT, EU One Stop Shop and Stripe Tax setup. Prices state whether VAT is included.
+
 ## Products
 
 None priced yet.

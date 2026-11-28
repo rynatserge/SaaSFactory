@@ -4,6 +4,8 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0016 | v1.3: CEO decides what and whether, team owns how to a named best-practice baseline; pre-mortem fixes applied | CEO | `0016-v1-3-team-owns-how.md` |
+| 2026-11-28 | 0015 | Ownership: Recite Me work belongs to Recite Me; side ventures belong to the CEO (his contract allows it). No legal gate on that point. | CEO | `brain/clients/recite-me.md` |
 | 2026-11-28 | 0014 | v1.2: lead and workstream sessions, handover notes, concurrent-session rules (CEO request) | CEO | `departments/office-of-ceo/sessions.md` |
 | 2026-11-28 | 0013 | v1.1: help requests between agents, agent test suite and team drills (built independently, run before the pilot), improvement loop | CEO | `0013-v1-1-help-tests-improvement.md` |
 | 2026-11-28 | 0012 | Recite Me build-crew work runs in Recite Me's own repos and accounts; no client data in SaaSFactory | CEO (v1) | `brain/clients/recite-me.md` |

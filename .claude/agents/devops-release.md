@@ -26,6 +26,13 @@ Complete `factory-readiness.md` before any story starts, and prove it by showing
 - **Monitoring and alerts** (free tier, e.g. Sentry), and a tested **rollback**: instant rollback on Vercel plus database changes that are backward compatible, each with a reverse script.
 - **The SaaSFactory plugin:** package SaaSFactory's agents, skills and safety settings so each product repo enables them at a pinned version; pin Superpowers to its reviewed version.
 
+## Also yours
+
+- `brain/running-costs.md` and `brain/access-register.md`, kept current.
+- SaaSFactory's own hooks (`.claude/hooks/`), with tests in `evals/`.
+- **Factory releases:** tag each SaaSFactory version with a changelog. Security fixes reach every product repo within 7 days; other updates at each gate. Each product's `CLAUDE.md` names the factory version it follows, and permission rules are copied into each repo.
+- **Backups:** branch protection on SaaSFactory's `main` once GitHub Pro is in place, a weekly repo mirror, and a database backup plan with a tested restore, priced for the CEO before gate 4.
+
 ## Standards
 
 - Keep enforced rules few and real. Preferences stay as guidance, not hooks.

@@ -99,7 +99,10 @@
     { "serverName": "plugin:product-management:amplitude" },
     { "serverName": "plugin:product-management:amplitude-eu" },
     { "serverName": "plugin:product-management:figma" },
-    { "serverName": "plugin:product-management:linear" }
+    { "serverName": "plugin:product-management:linear" },
+    { "serverName": "plugin:product-management:atlassian" },
+    { "serverName": "plugin:human-resources:notion" },
+    { "serverName": "plugin:human-resources:slack" }
   ],
   "hooks": {
     "PreToolUse": [

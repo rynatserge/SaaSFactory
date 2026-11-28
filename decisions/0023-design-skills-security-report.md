@@ -1,7 +1,7 @@
 # 0023: Security report on the design plugin, design connectors, artifact-design and private Artifact links
 
 - **Date:** 2026-11-28
-- **Status:** Security verdict filed. CEO decisions pending on: protected-settings changes (deny design connectors, confirm every Artifact publish, add the Product Designer agent), switching off live claude.ai connectors (finding 2), and the second Claude account on the laptop (finding 10). See `brain/decisions-waiting.md`.
+- **Status:** Security verdict filed. CEO decisions made: 0024 (settings changes, connectors off, accounts confirmed), 0025 and 0029 (wider connector block). Extra conditions for the Design canvas and Design System: `decisions/reviews/2026-11-28-security-recite-account-and-design-types.md` Part 2.
 - **Asked by:** Chief of Staff, for the UX/UI design role (proposal: `work/quick/2026-11-28-design-role-proposal.md`)
 - **Report below:** filed word for word by the Chief of Staff (Security cannot write files).
 

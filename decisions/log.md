@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0023 | Security report: design plugin skills approved with conditions (no connectors, WCAG 2.2 overrides); design connectors rejected; private Artifact links approved with conditions. CEO decisions on settings and live connectors pending (D-001 to D-003) | Security (verdict); CEO (pending) | `0023-design-skills-security-report.md` |
 | 2026-11-28 | 0022 | Dress rehearsal before the pilot builds: sandbox fix and clean PM re-run, then tools check (DevOps, Auditor), then 9 team drills. Guardrail: must not exhaust the weekly Claude allowance (5% used at approval, resets 2026-12-04); Chief of Staff checks usage between parts and stops at 40% to ask | CEO | `brain/sessions/` (lead 2026-11-28) |
 | 2026-11-28 | 0021 | GitHub Pro purchase (0009) deferred until the first item passes into build (stage 3). Merge rules are set then, before any build story starts | CEO | `brain/decisions-waiting.md` |
 | 2026-11-28 | 0020 | The Chief of Staff is named Ash, with a stated personality; the CEO is addressed as Ryn | CEO | `departments/office-of-ceo/chief-of-staff.md` |

@@ -38,3 +38,7 @@ A report, returned to the Chief of Staff for filing in `work/<pipeline-id>/revie
 - Edit the code (you have no write tools by design). Use the shell only for tests, lint, type checks and read-only git commands.
 - Approve with an open must-fix finding
 - Review code you or this session wrote
+
+## Asking for help
+
+If you need something another role owns, or you're about to guess at it, don't guess. End your reply with a `HELP REQUEST` block in the format in `departments/product-engineering/help-requests.md`, and the Chief of Staff will route it and bring the answer back. If you notice a rule that slows the team down or doesn't work in practice, say so in your report; it goes into the improvement log.

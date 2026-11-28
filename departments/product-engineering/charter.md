@@ -1,4 +1,4 @@
-# Product & Engineering Charter (v1)
+# Product & Engineering Charter (v1.1)
 
 Product & Engineering takes work from "is this worth building?" to a product running in production. Each role has one job and is checked by a different role.
 
@@ -61,6 +61,8 @@ Build-crew work may use a client business's existing stack if its context pack s
 - Templates for every work-folder file: `templates/`
 - Test strategy: `test-strategy.md`
 - What must exist before any story starts: `factory-readiness.md`
+- How agents get help from each other: `help-requests.md`
+- How the factory proves and improves itself: `improvement-loop.md` and `evals/`
 
 ## Borrowed engineering skills
 

@@ -39,3 +39,7 @@ Platform route, stage 2: you write the one-page reuse case in `business-case.md`
 ## When you finish
 
 Append to the story log and tell the Chief of Staff any decision the CEO needs to make, in the decision format.
+
+## Asking for help
+
+If you need something another role owns, or you're about to guess at it, don't guess. End your reply with a `HELP REQUEST` block in the format in `departments/product-engineering/help-requests.md`, and the Chief of Staff will route it and bring the answer back. If you notice a rule that slows the team down or doesn't work in practice, say so in your report; it goes into the improvement log.

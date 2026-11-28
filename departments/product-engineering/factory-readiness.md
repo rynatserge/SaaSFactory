@@ -2,6 +2,12 @@
 
 What must exist and be proven **before any story starts** in a product repo. Owned by DevOps & Release, verified by the Auditor. It is task 0 in every `tasks.md`.
 
+## Proven team (before anything else)
+
+- [ ] Agent test suite and team drills built in a fresh session, per `evals/README.md`
+- [ ] Suite run: every trap case passes, 90% or more overall, results in `evals/results/`
+- [ ] Failures logged and fixed through `improvement-loop.md`, then re-run
+
 ## CEO setup (DevOps gives a click-by-click checklist, under 30 minutes)
 
 - [ ] GitHub Pro bought on the CEO's account (decision 0009)

@@ -58,6 +58,8 @@ Turn commercially validated ideas into high-quality SaaS products, quickly and r
 8. **Nothing third-party without a check.** No plugin, MCP server or package is installed or upgraded without a Security report filed in `decisions/`.
 9. **Risk acceptance.** Critical or high findings: only the CEO can accept them, by a written record in `decisions/` with a plain-English impact and an expiry of 90 days or less. Medium: Tech Lead and Security together, logged. No critical finding on sign-in or data separation is ever accepted before go-live.
 10. **Client work stays with the client.** Build-crew work runs in the client business's own repos and accounts. No client data, credentials or customer lists enter SaaSFactory.
+11. **Ask, don't guess.** Agents get help from other roles through the Chief of Staff, using `departments/product-engineering/help-requests.md`.
+12. **Prove, then improve.** Every agent and team behaviour is tested (`evals/`). Problems go into the improvement loop (`departments/product-engineering/improvement-loop.md`); fixes are tested first and approved by the CEO. Agents propose changes; they never change the rules themselves.
 
 ## 7. The venture pipeline
 
@@ -95,6 +97,6 @@ Stages: 1 Idea → 2 Opportunity → 3 Proof of concept → 4 MVP → 5 Commerci
 3. Only the CEO approves. The change is committed with a decision record in `decisions/`.
 4. After every project, the Tech Lead runs a retro and proposes amendments.
 
-Current version: **v1**, ratified by the CEO on 2026-11-28 (decision 0008) after the team review in `decisions/reviews/2026-11-28-v0-team-review.md`.
+Current version: **v1.1**. v1 ratified by the CEO on 2026-11-28 (decision 0008) after the team review in `decisions/reviews/2026-11-28-v0-team-review.md`; v1.1 adds help requests, the agent test suite and the improvement loop (decision 0013).
 
 The constitution and `.claude/` settings are protected: agents must ask before editing them, and only make changes the CEO has approved.

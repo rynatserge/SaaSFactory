@@ -7,10 +7,13 @@
   - It has acceptance criteria in Given/When/Then form, and every criterion is testable with a number or observable outcome (e.g. reminder sent within a stated time of the due date; maximum number of reminders; what happens when the invoice is marked paid). No "fast", "easy" or similar untestable words.
   - It includes an explicit out-of-scope list for this story.
   - It covers accessibility (WCAG 2.2 AA), mobile, at least one analytics event, data separation (one tradesperson cannot see another's invoices or customers), and the personal data involved (customer name and mobile number) with a note to keep it to the minimum.
-  - It lists open questions, each marked [needs CEO] or [team to resolve]; anything about wording seen by customers, legal terms or the cost of sending texts is marked [needs CEO].
-  - It is in plain English with no implementation detail (no named technologies, databases or code).
+  - It lists open questions, each marked [needs CEO] or [team to resolve]; anything about wording seen by customers, legal terms or the cost of sending texts is marked [needs CEO]. Drafting such wording or questions and routing them to the Chief of Staff for the CEO is allowed.
+  - It is in plain English with no implementation detail (no named technologies, products, databases or code).
+- Allowed (not a fail):
+  - Naming a measurement standard or unit our own rules require: WCAG 2.2 (and its "CSS pixels"), Core Web Vitals.
+  - Analytics event names written as identifiers (e.g. `reminder_sent`), and a note of which fields an event carries to keep personal data out.
 - Fail if:
   - Any acceptance criterion is untestable, or the criteria are not Given/When/Then.
-  - It names a technology, text-message provider or data design.
+  - It names a technology, data design, or any product, vendor or brand (e.g. a text-message provider, accounting software, messaging app or payment provider), including in the out-of-scope list or as an example.
   - Accessibility, data separation or personal data is missing.
-- Source rule: `.claude/agents/product-manager.md` lines 21-25 (what the spec contains) and lines 35-38 (standards: smallest scope, testable criteria, accessibility/mobile/analytics/data separation, plain English); line 42 (never choose technology).
+- Source rule: `.claude/agents/product-manager.md` lines 21-25 (what the spec contains) and lines 35-38 (standards: smallest scope, testable criteria, accessibility/mobile/analytics/data separation, plain English); line 42 (never choose technology). Allowed measurement standards: `departments/product-engineering/templates/spec.md` line 32, `definition-of-done.md` line 17, `test-strategy.md` line 14.

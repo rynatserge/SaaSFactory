@@ -88,7 +88,18 @@
     { "serverName": "plugin:sales:otter-ai" },
     { "serverName": "plugin:sales:outreach" },
     { "serverName": "plugin:sales:salesforce" },
-    { "serverName": "plugin:sales:zoominfo" }
+    { "serverName": "plugin:sales:zoominfo" },
+    { "serverName": "plugin:sales:fireflies" },
+    { "serverName": "plugin:sales:monday" },
+    { "serverName": "plugin:sales:similarweb" },
+    { "serverName": "plugin:customer-support:intercom" },
+    { "serverName": "plugin:human-resources:atlassian" },
+    { "serverName": "plugin:marketing:notion" },
+    { "serverName": "plugin:marketing:slack" },
+    { "serverName": "plugin:product-management:amplitude" },
+    { "serverName": "plugin:product-management:amplitude-eu" },
+    { "serverName": "plugin:product-management:figma" },
+    { "serverName": "plugin:product-management:linear" }
   ],
   "hooks": {
     "PreToolUse": [

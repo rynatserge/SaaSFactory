@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0022 | Dress rehearsal before the pilot builds: sandbox fix and clean PM re-run, then tools check (DevOps, Auditor), then 9 team drills. Guardrail: must not exhaust the weekly Claude allowance (5% used at approval, resets 2026-12-04); Chief of Staff checks usage between parts and stops at 40% to ask | CEO | `brain/sessions/` (lead 2026-11-28) |
 | 2026-11-28 | 0021 | GitHub Pro purchase (0009) deferred until the first item passes into build (stage 3). Merge rules are set then, before any build story starts | CEO | `brain/decisions-waiting.md` |
 | 2026-11-28 | 0020 | The Chief of Staff is named Ash, with a stated personality; the CEO is addressed as Ryn | CEO | `departments/office-of-ceo/chief-of-staff.md` |
 | 2026-11-28 | 0019 | P-001 kill criteria confirmed as proposed: reuse under 2 → kill; any paid service before gate 4 → rework; phase 1 over 3 weeks of agent work → rework scope. Stage 2 research resumes | CEO | `work/P-001/brief.md` |

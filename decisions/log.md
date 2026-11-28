@@ -4,6 +4,7 @@ One line per decision, newest first. Bigger decisions get a full record (`NNNN-t
 
 | Date | # | Decision | Decided by | Record |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | 0020 | The Chief of Staff is named Ash, with a stated personality; the CEO is addressed as Ryn | CEO | `departments/office-of-ceo/chief-of-staff.md` |
 | 2026-11-28 | 0019 | P-001 kill criteria confirmed as proposed: reuse under 2 → kill; any paid service before gate 4 → rework; phase 1 over 3 weeks of agent work → rework scope. Stage 2 research resumes | CEO | `work/P-001/brief.md` |
 | 2026-11-28 | 0018 | Team settings load Superpowers only from the source that works on the laptop (anthropic-plugin-directory); the failing original entry removed. Security confirmed same commit as 0007 (approve with conditions) | CEO | `0018-superpowers-source-security-report.md` |
 | 2026-11-28 | 0017 | Windows readiness (CEO request to button up): Git Bash as the shell, PowerShell tool off, hook covers both, line endings fixed; shell edits to the constitution and `.claude/` blocked; final audit fixes | CEO | `brain/sessions/2026-11-28-1311-setup-company.md` |

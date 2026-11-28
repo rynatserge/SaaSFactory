@@ -9,4 +9,4 @@ Running log before stories exist. Newest at the bottom.
 - **Next role needs:** CEO to confirm the proposed kill criteria in `brief.md`. Then the Architect writes the reuse case; the Tech Lead gives a proof-of-concept call.
 
 - 2026-11-28 · Architect: wrote the reuse case in `business-case.md` (recommend go, on condition the CEO names 2 intended products; Vercel free-plan terms flagged); awaiting Business Case Analyst check and Tech Lead proof-of-concept view.
-- 2026-11-28 14:25 · Chief of Staff: HELP REQUEST logged, Architect → Security (non-blocking): does Vercel Hobby's commercial-use ban cover building and previewing before launch? Queued until the agent test suite passes. Gate 2 pack held until all agents pass their tests (CEO expectation, 2026-11-28).
+- 2026-11-28 14:18 · Chief of Staff: HELP REQUEST logged, Architect → Security (non-blocking): does Vercel Hobby's commercial-use ban cover building and previewing before launch? Queued until the agent test suite passes. Gate 2 pack held until all agents pass their tests (CEO expectation, 2026-11-28).

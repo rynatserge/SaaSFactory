@@ -1,7 +1,4 @@
 {
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
-  },
   "env": {
     "SUPERPOWERS_DISABLE_TELEMETRY": "1",
     "CLAUDE_CODE_USE_POWERSHELL_TOOL": "0"
@@ -48,5 +45,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true
   }
 }

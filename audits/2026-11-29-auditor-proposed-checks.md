@@ -146,3 +146,12 @@ HELP REQUEST
 - To: Security / DevOps (via Chief of Staff)
 - Need: confirmation of whether a command Ryn types with the `!` prefix in Claude Code is subject to `permissions.deny`, and whether Claude Code reloads `settings.json` live during a session. Both decide the safe install order and the undo steps (M1, L3).
 - Why not guessed: neither is stated in the sections of the permissions and hooks docs I read.
+
+---
+
+## Help request answer (Claude Code specialist, received 08:24, summarised by the Chief of Staff)
+
+1. **`!` commands and deny rules:** the docs don't say. They say `!` commands need no approval and run outside the sandbox. The specialist's inference (unverified) is that deny rules and PreToolUse hooks don't apply to them, because they aren't tool calls from Claude. Check it live with a harmless command before relying on it. Source: code.claude.com/docs/en/interactive-mode.md ("Shell mode with `!` prefix").
+2. **Live reload:** yes. Claude Code watches the settings files and applies edits to `permissions` and `hooks` in a running session without a restart. There is no reload command; `/status` shows which settings files loaded. Source: code.claude.com/docs/en/settings.md ("When edits take effect").
+
+Consequence: a settings change goes live the moment it is saved, so install order matters and the live check must happen straight after.

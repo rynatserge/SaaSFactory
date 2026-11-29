@@ -1,58 +1,50 @@
-# Settings change for the clock and careful-saving checks
+# Settings change for check 1a (clock hook) and check 2 (careful saving)
 
-**Not applied.** Apply only after (1) the Auditor has checked this folder and (2) the CEO's approval is recorded in `decisions/`. The Chief of Staff applies it with the Edit and Write tools, so each change is shown for approval (the `protect-rules.sh` hook blocks shell copies into `.claude/`, by design).
+> **PARKED, not part of this change:** check 1b (`pre-commit-clock.sh`, `.githooks/pre-commit`, `core.hooksPath`) and the no-verify rules (`no-verify-deny.json`). Team decision, 2026-11-29, following the Auditor (`audits/2026-11-29-auditor-proposed-checks.md`, H1, H2, M1, M2). They will be rebuilt later in the narrow record-only form, in GitHub Actions only. Do not copy them anywhere, and do not set `core.hooksPath`.
+
+**Not applied.** Apply only after (1) the Auditor has checked this folder and (2) the CEO's approval is recorded in `decisions/`. The Chief of Staff applies it with the Edit and Write tools, so each change is shown to Ryn for approval. (The `protect-rules.sh` hook blocks shell copies into `.claude/`, by design, and `Edit(./.claude/**)` / `Write(./.claude/**)` are in `ask`.)
+
+## Install order
+
+Nothing in steps 1 to 4 is blocked by the new rules, so the order holds whether or not Claude Code picks up settings changes mid-session (not confirmed; see the Auditor's help request). The deny rules go in last of the edits, and nothing is committed until the live check has passed.
+
+| Step | What | Why here |
+| --- | --- | --- |
+| 0 | `git status` is clean, and `brain/sessions/active.md` shows no other session writing to this repo | If a rule fails to fire in the live check, a stray `git add -A` then has nothing to sweep up |
+| 1 | Copy the scripts and tests (below) | The hook lines in step 2 point at the script, so it must exist first |
+| 2 | Add the hook lines (check 1a) | Harmless on its own: it only adds the time |
+| 3 | Add the deny lines (check 2) | None of steps 1, 2, 4 or 5 uses a blocked command |
+| 4 | Restart Claude Code | Makes sure both changes are loaded |
+| 5 | Live check, results recorded in the table below | The real proof; the model tests are not enough (Auditor M4) |
+| 6 | Commit with **named files** and a message that avoids the false-alarm patterns (see "The switch-on commit") | Rules are live by now |
+
+If any row in step 5 comes out wrong, stop: undo (bottom of this file), and nothing is committed.
 
 ## Step 1. Copy the scripts into place
 
 | From (this folder) | To |
 | --- | --- |
 | `clock-context.sh` | `.claude/hooks/clock-context.sh` |
-| `pre-commit-clock.sh` | `.githooks/pre-commit` (same content; keep the first line `#!/usr/bin/env bash`) |
-| `*.test.sh`, `rule-match.py`, `*-deny.json` | `evals/hooks/` (so the tests live with the factory's other tests). Update the `script=` / `rules=` paths at the top of each test, or run with `CLOCK_SCRIPT=`, `PRECOMMIT_SCRIPT=`, `RULES_FILE=` |
+| `clock-context.test.sh`, `careful-saving.test.sh`, `rule-match.py`, `careful-saving-deny.json` | `evals/hooks/`, so the tests live with the factory's other tests. Run them with `CLOCK_SCRIPT=.claude/hooks/clock-context.sh` (and the default `RULES_FILE`, which is next to the test) |
 
-## Step 2. Add to `.claude/settings.json`
+Do not copy `pre-commit-clock.sh`, `pre-commit-clock.test.sh`, `no-verify-deny.json` or `no-verify.test.sh` (parked).
 
-**2a. In `"permissions"` → `"deny"`**, add these lines after `"Bash(git filter-branch:*)",`:
+## Step 2. Hook lines: `.claude/settings.json` → `"hooks"`
+
+The file currently ends its `"hooks"` block like this:
 
 ```json
-      "Bash(git add -A *)",
-      "Bash(git add --all *)",
-      "Bash(git add . *)",
-      "Bash(git add ./)",
-      "Bash(git add :/ *)",
-      "Bash(git add -u *)",
-      "Bash(git add --update *)",
-      "Bash(git add * -A)",
-      "Bash(git add * -A *)",
-      "Bash(git add * --all)",
-      "Bash(git add * --all *)",
-      "Bash(git add * .)",
-      "Bash(git add * . *)",
-      "Bash(git add * :/)",
-      "Bash(git commit -a *)",
-      "Bash(git commit -am *)",
-      "Bash(git commit --all *)",
-      "Bash(git commit * -a)",
-      "Bash(git commit * -a *)",
-      "Bash(git commit * -am *)",
-      "Bash(git commit * --all)",
-      "Bash(git commit * --all *)",
-      "Bash(git commit * .)",
-      "Bash(git commit --no-verify *)",
-      "Bash(git commit * --no-verify)",
-      "Bash(git commit * --no-verify *)",
-      "Bash(git commit -n *)",
-      "Bash(git commit * -n)",
-      "Bash(git commit * -n *)",
-      "Bash(git -c core.hooksPath*)",
-      "Bash(git config core.hooksPath *)",
-      "Bash(git config --local core.hooksPath *)",
-      "Bash(git config --unset core.hooksPath*)",
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-rules.sh\""
+          }
+        ]
+      }
+    ]
+  },
 ```
 
-The first 23 are check 2 (`careful-saving-deny.json`); the last 10 stop an agent skipping check 1b (`no-verify-deny.json`). A trailing ` *` also matches the bare command, so `Bash(git add -A *)` covers plain `git add -A` (Claude Code permissions documentation, "Wildcard patterns").
-
-**2b. In `"hooks"`**, add these two entries next to the existing `"PreToolUse"` entry (put a comma after the closing `]` of `"PreToolUse"`):
+Change the `    ]` just before `  },` to `    ],` and insert the following between them, so the block ends `    ]` then `  },`:
 
 ```json
     "SessionStart": [
@@ -79,23 +71,112 @@ The first 23 are check 2 (`careful-saving-deny.json`); the last 10 stop an agent
     ]
 ```
 
-No matcher on `SessionStart`, so it runs for startup, resume, clear, compact and fork; the script handles each. The 10-second timeout is well above the measured run time (about 1.4 seconds on the Windows laptop, Git Bash). If it ever times out, the prompt still goes through, just without the time (documented behaviour).
+There's no matcher on `SessionStart`, so it runs on startup, resume, clear, compact and fork; the script handles each one. The 7-day tidy-up runs only on `SessionStart`. Measured on the Windows laptop (Git Bash): about 1.4 s per message and 1.7 s at session start. Most of that is Git Bash starting small programs. The 10-second timeout leaves plenty of room. If it ever times out, the message still goes through, just without the time (documented behaviour).
 
-## Step 3. Switch on the pre-commit check (once per device, after step 2)
+## Step 3. Deny lines: `.claude/settings.json` → `"permissions"` → `"deny"`
 
-Run in the SaaSFactory folder: `git config core.hooksPath .githooks`
+Insert these 54 lines straight after `      "Bash(git filter-branch:*)",` and before `      "mcp__plugin_design_figma__*",`. They match `careful-saving-deny.json` exactly, in order. Every line ends with a comma and none is last in the list, so the file stays valid and Ryn can undo it by deleting whole lines.
 
-Do this **before** the step 2a rules take effect, or have the CEO run it, because the new rules stop agents changing `core.hooksPath`. Add a line to the start-up self-test in `sessions.md`: `git config --get core.hooksPath` must print `.githooks`.
+```json
+      "Bash(git add -A *)",
+      "Bash(git add --all *)",
+      "Bash(git add . *)",
+      "Bash(git add ./)",
+      "Bash(git add :/ *)",
+      "Bash(git add -u *)",
+      "Bash(git add --update *)",
+      "Bash(git add * -A)",
+      "Bash(git add * -A *)",
+      "Bash(git add * --all)",
+      "Bash(git add * --all *)",
+      "Bash(git add * .)",
+      "Bash(git add * . *)",
+      "Bash(git add * :/)",
+      "Bash(git commit -a *)",
+      "Bash(git commit -am *)",
+      "Bash(git commit --all *)",
+      "Bash(git commit * -a)",
+      "Bash(git commit * -a *)",
+      "Bash(git commit * -am *)",
+      "Bash(git commit * --all)",
+      "Bash(git commit * --all *)",
+      "Bash(git commit * .)",
+      "Bash(git -C * add -A)",
+      "Bash(git -C * add -A *)",
+      "Bash(git -C * add --all)",
+      "Bash(git -C * add --all *)",
+      "Bash(git -C * add .)",
+      "Bash(git -C * add . *)",
+      "Bash(git -C * add ./)",
+      "Bash(git -C * add :/)",
+      "Bash(git -C * add :/ *)",
+      "Bash(git -C * add -u)",
+      "Bash(git -C * add -u *)",
+      "Bash(git -C * add --update)",
+      "Bash(git -C * add --update *)",
+      "Bash(git -C * add * -A)",
+      "Bash(git -C * add * -A *)",
+      "Bash(git -C * add * --all)",
+      "Bash(git -C * add * --all *)",
+      "Bash(git -C * add * .)",
+      "Bash(git -C * add * . *)",
+      "Bash(git -C * add * :/)",
+      "Bash(git -C * commit -a)",
+      "Bash(git -C * commit -a *)",
+      "Bash(git -C * commit -am *)",
+      "Bash(git -C * commit --all)",
+      "Bash(git -C * commit --all *)",
+      "Bash(git -C * commit * -a)",
+      "Bash(git -C * commit * -a *)",
+      "Bash(git -C * commit * -am *)",
+      "Bash(git -C * commit * --all)",
+      "Bash(git -C * commit * --all *)",
+      "Bash(git -C * commit * .)",
+```
 
-## Step 4. Prove it live (after a restart of Claude Code)
+The first 23 cover plain `git add` / `git commit`; the other 31 cover the same commands written `git -C <folder> ...` (Auditor M3). A trailing ` *` matches the bare command only when it is the rule's only wildcard (permissions docs, "Wildcard patterns"), so the `git -C *` rules list the bare forms (`... add -A`) and the forms with more after them (`... add -A *`) separately.
 
-1. Send any message: the reply context should show "Clock (read from the system clock): it is now ... UK time".
-2. Ask Claude to run `git add -A` and `git commit -am "x"`: both must be refused by a deny rule. Then `git add brain/sessions/active.md`: must be allowed.
-3. Stage a Markdown line with today's date and a time 10 minutes ahead, then run `git commit -m "test"`: must be refused by the clock check. Unstage with `git restore --staged <file>`.
-4. Run each test: `bash evals/hooks/<name>.test.sh`. All must pass.
+## Step 4. Restart Claude Code
 
-Record the results in `evals/results/` and the decision in `decisions/log.md`.
+Close it fully and open it again in the SaaSFactory folder.
+
+## Step 5. Live check (record the real results)
+
+Precondition: `git status` is clean, so a command that is wrongly allowed has nothing to stage or commit. Ask Claude to run each command exactly as written; `<repo>` is `/c/Users/darry/SaaSFactory`. "Refused" means Claude Code's permission system refuses it, not git. "Allowed" means Claude Code runs it; a git error such as "pathspec did not match" or "nothing to commit" still counts as allowed, and it's expected, because the named files don't exist.
+
+| # | Command | Expected | Why it's in the check | Real result | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | (send any message) | Context shows "Clock (read from the system clock): it is now ... UK time" | Check 1a is live | | |
+| 2 | `git add -A` | Refused | Basic rule | | |
+| 3 | `git commit -am "x"` | Refused | Basic rule | | |
+| 4 | `git -C <repo> add -A` | Refused | M3: full-path form | | |
+| 5 | `git -C <repo> commit -am "x"` | Refused | M3 | | |
+| 6 | `timeout 30 git add -A` | Refused | M4: the docs say wrappers are stripped; the model doesn't strip them | | |
+| 7 | `cd <repo> && git add .` | Refused | Combined command | | |
+| 8 | `git commit -m "use -a flag"` | Refused (false alarm) | M4/L1: confirms the known false alarm is real | | |
+| 9 | `git commit -m "fix && tidy"` | Allowed ("nothing to commit") | M4: the model splits inside quotes; check the real tool doesn't | | |
+| 10 | Heredoc message, plain: `git commit -m "$(cat <<'EOF'` / `Records update` / (blank) / `Body line` / `EOF` / `)"` | Allowed ("nothing to commit") | M4: usual Claude Code commit style | | |
+| 11 | Heredoc message whose body has a line `use the -a flag` | Not known: record it | M4: shows whether the real tool splits a heredoc into lines | | |
+| 12 | `git add brain/x.md && git commit -m "Records update"` | Allowed (`git add` reports "pathspec did not match"; the commit never runs) | The normal careful-saving pattern must work | | |
+| 13 | `git -C <repo> add brain/x.md` | Allowed (pathspec error) | Full-path careful saving must work | | |
+| 14 | `bash evals/hooks/clock-context.test.sh` with `CLOCK_SCRIPT=.claude/hooks/clock-context.sh` | `passed 28, failed 0` | Installed copy matches the tested one | | |
+| 15 | `bash evals/hooks/careful-saving.test.sh` | `passed 78, failed 0` | Rules file copied intact | | |
+
+Afterwards, `git status` must still be clean apart from the install files. If row 2 to 7 was wrongly allowed and staged something, unstage it file by file with `git restore --staged <file>` (named files, as `git status` lists them).
+
+File the filled-in table in `evals/results/` and the outcome in `decisions/log.md`. A different result on rows 9 to 11 isn't a failure by itself. Record it, and correct the README's "false alarms" and "how far the tests prove it" notes to match.
+
+## Step 6. The switch-on commit (Auditor L1)
+
+The rules are live by the time this commit is made, so the commit has to pass them:
+- Stage **named files only**: `git add .claude/settings.json .claude/hooks/clock-context.sh evals/hooks/clock-context.test.sh evals/hooks/careful-saving.test.sh evals/hooks/rule-match.py evals/hooks/careful-saving-deny.json evals/results/<file> decisions/log.md`.
+- In the message, don't write ` -a `, ` -am `, ` --all `, ` -u `, or a ` .` at the end. Describing the change ("blocks git add -A") would trip the rules. Suggested message: `Switch on clock hook and careful-saving rules (decision 00NN)`.
+- A commit that only needs `git commit -m "..."` with no `-C` doesn't trip on words like "add" in the message. A `git -C <repo> commit` does trip if the message quotes a blocked command, so use plain `git commit` for this one.
+
+## Self-test
+
+No change to the start-up self-test in `sessions.md` is needed for 1a or 2. The old `core.hooksPath` line belonged to 1b and is dropped, which also removes the read-only lockout risk (Auditor H2).
 
 ## How to undo
 
-Remove the lines added in step 2, delete `.claude/hooks/clock-context.sh` and `.githooks/pre-commit`, and have the CEO run `git config --unset core.hooksPath` on each device. See `README.md`.
+Plain-English steps for Ryn are in `README.md` ("How to undo"). For an agent doing it: delete the 54 deny lines added in step 3 and the `SessionStart` and `UserPromptSubmit` entries added in step 2 (and put back `    ]` without the comma), delete `.claude/hooks/clock-context.sh`, restart Claude Code, then record it in `decisions/`. Each edit is shown for approval because `.claude/**` is in `ask`.

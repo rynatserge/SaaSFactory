@@ -29,7 +29,9 @@ stamp="$(uk "$now" '+%A %Y-%m-%d %H:%M %Z')"
 
 state_dir="${CLOCK_STATE_DIR:-$HOME/.cache/saasfactory-clock}"
 mkdir -p "$state_dir" 2>/dev/null
-find "$state_dir" -type f -mtime +7 -delete 2>/dev/null   # tidy old sessions
+# Tidy old sessions at session start only: find is slow on Windows, and every
+# prompt pays for it otherwise (Auditor L2).
+[ "$event" = "SessionStart" ] && find "$state_dir" -type f -mtime +7 -delete 2>/dev/null
 state=""
 [ -n "$sid" ] && state="$state_dir/$sid"
 

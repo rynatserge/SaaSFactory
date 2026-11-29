@@ -65,6 +65,14 @@ has   "Summer time shows BST, one hour ahead of UTC" "$out" "2026-07-01 13:00 BS
 out="$(run 1774745940 "$(ss s4 startup)")"; has "Just before spring change is GMT" "$out" "00:59 GMT"
 out="$(run 1774746000 "$(ss s5 startup)")"; has "Just after spring change is BST" "$out" "02:00 BST"
 
+# Tidy-up of old state files runs only at SessionStart, not on every prompt (Auditor L2)
+touch -d '10 days ago' "$state/old-session"
+run $t0 "$(ups s1)" >/dev/null
+[ -e "$state/old-session" ] && ok "Prompt does not run the 7-day tidy-up (keeps each prompt fast)" || bad "Prompt does not run the 7-day tidy-up"
+run $t0 "$(ss s6 startup)" >/dev/null
+[ ! -e "$state/old-session" ] && ok "SessionStart tidies state files older than 7 days" || bad "SessionStart tidies state files older than 7 days"
+[ -e "$state/s1" ] && ok "Tidy-up keeps recent session files" || bad "Tidy-up keeps recent session files"
+
 # Hostile session id cannot escape the state folder
 mkdir -p "$state/a/b"
 printf '%s' "$(ss '../../evil' startup)" | SF_NOW_EPOCH=$t0 CLOCK_STATE_DIR="$state/a/b" bash "$script" >/dev/null 2>&1

@@ -101,3 +101,35 @@ I scripted a check that the rule lines in `settings-change.md` match the two tes
 ### For the improvement log
 - `protect-rules.sh` blocked a read-only `head` of `.claude/hooks/protect-rules.sh`. It looks for words like `cp` anywhere in a command that mentions `.claude/`; here it was matching inside `$APPDATA` and `npm`. It's a false alarm on reads, and the Read tool works around it.
 - The pre-commit tests take about a minute on Windows because each case creates its own git repo. That's fine for now, but slow if it runs on every change.
+
+---
+
+## Follow-up report (filed by the Chief of Staff, 2026-11-29 08:32 UK, condensed from the DevOps report)
+
+All five items were done within the time box (08:23 to 08:32). Every test passes. Nothing under `.claude/` was edited, and nothing was committed, pushed or installed.
+
+**Test counts:** careful-saving 49 → 78; clock-context 25 → 28; no-verify (parked) 14; pre-commit-clock (parked) 29. Total 117 → 149. All exit 0, with 0 failures.
+
+1. **M3 (`git -C <path>`):** 28 tests first (21 that must be refused, 7 that must still be allowed). Before the rules existed the run was 55 passed, 21 failed. 31 `git -C * ...` rules added; `careful-saving-deny.json` now has 54. New false alarm: a `git -C <path> commit` whose message quotes a blocked command (e.g. `-m "stop git add -A here"`) is refused. Pinned as a test and documented.
+2. **L2:** the tidy-up runs only on SessionStart. Test first (27 passed, 1 failed). Saves about 0.3 s; about 1.4 s per message and 1.7 s at session start. Most of the cost is Git Bash starting programs.
+3. **`settings-change.md` rewritten for 1a and 2 only:**
+   - PARKED banner for 1b, the no-verify rules and `core.hooksPath`.
+   - Exact hook lines plus the 54 deny lines, generated from the tested JSON.
+   - Install order as a 0-6 table: clean `git status`, rules go in last, restart, and nothing committed until the live check passes.
+   - 15-row live check with Expected / Real result / Notes columns.
+   - L1 note on the switch-on commit message.
+   - No self-test change needed (H2 risk removed).
+   - Merge checked in scratch: valid JSON; deny goes from 23 to 77 entries. The Notepad undo gives back the original list exactly.
+4. **Undo for Ryn in the README:**
+   - Easy way: ask Ash.
+   - Clock reminder by hand: delete the clock hook script in File Explorer and reopen Claude Code.
+   - Careful-saving rules by hand: delete in Notepad the lines starting `"Bash(git add`, `"Bash(git commit` or `"Bash(git -C`.
+   - No git commands anywhere.
+
+**Not done:**
+- The live check (it needs the change applied).
+- Copying files into the protected folder.
+- Not confirmed live: that a deleted hook script is harmless (it comes from the docs; add a live-check row).
+- The `git add ./` and `git add -- :/` tests each run twice (count would be 76 without the duplicates).
+
+**Rule friction:** the middle `*` in the `-C` rules causes the false alarm above. If that happens often, use a small hook that reads the command properly.

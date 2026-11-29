@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit * --no-verify)",
+      "Bash(git commit * --no-verify *)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n)",
+      "Bash(git commit * -n *)",
+      "Bash(git -c core.hooksPath*)",
+      "Bash(git config core.hooksPath *)",
+      "Bash(git config --local core.hooksPath *)",
+      "Bash(git config --unset core.hooksPath*)"
+    ]
+  }
+}

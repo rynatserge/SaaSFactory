@@ -9,7 +9,6 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
 | D-011 | Pilot: A) keep P-001 as is; B) build accounts inside a first real product or Recite Me tool; C) run one real new-venture idea through stage 2 first (review H3) | 2026-11-28 23:06 | Phone | Yes | Wait: it needs Ryn's choice of product or idea | — |
-| D-012 | Approve in principle the automatic checks in protected settings (clock, start-up self-test, block bulk commits, narrow the approval prompts). Each is built and tested first and shown to Ryn before it goes live (review action 1, M4) | 2026-11-28 23:06 | Phone | Yes | None: settings are Ryn's | — |
 
 ## CEO tasks (already decided, just to do)
 

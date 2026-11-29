@@ -83,7 +83,7 @@ If these gaps matter in practice, the stronger fix is a small `PreToolUse` hook 
 *To switch off the careful-saving rules (check 2):*
 1. Open File Explorer and go to `C:\Users\darry\SaaSFactory\.claude`.
 2. Right-click `settings.json`, choose **Open with**, then **Notepad**.
-3. Delete every whole line that starts with `"Bash(git add`, `"Bash(git commit` or `"Bash(git -C`. There are 54 of them. No other line starts that way, and each one ends with its own comma, so deleting whole lines leaves the file working.
+3. Delete every whole line that starts (after the spaces) with `"Bash(git add`, `"Bash(git commit` or `"Bash(git -C`. There are 54 of them. No other line starts that way, and each one ends with its own comma, so deleting whole lines leaves the file working.
 4. Save (Ctrl+S) and close Notepad.
 5. Open Claude Code again.
 

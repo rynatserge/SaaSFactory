@@ -6,7 +6,7 @@
 
 ## Install order
 
-Nothing in steps 1 to 4 is blocked by the new rules, so the order holds whether or not Claude Code picks up settings changes mid-session (not confirmed; see the Auditor's help request). The deny rules go in last of the edits, and nothing is committed until the live check has passed.
+Claude Code reloads settings while it is running (confirmed from the Claude Code settings docs, "When edits take effect"; help-request answer filed 2026-11-29). So the hook lines are live from the moment step 2 is saved, and **the deny rules are live from the moment step 3 is saved**. Nothing in steps 4 to 6 uses a blocked command, so that is safe. The deny rules go in last of the edits, and nothing is committed until the live check has passed. The restart in step 4 is kept as a belt-and-braces step, not because the rules need it.
 
 | Step | What | Why here |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Nothing in steps 1 to 4 is blocked by the new rules, so the order holds whether 
 | 1 | Copy the scripts and tests (below) | The hook lines in step 2 point at the script, so it must exist first |
 | 2 | Add the hook lines (check 1a) | Harmless on its own: it only adds the time |
 | 3 | Add the deny lines (check 2) | None of steps 1, 2, 4 or 5 uses a blocked command |
-| 4 | Restart Claude Code | Makes sure both changes are loaded |
+| 4 | Restart Claude Code | Belt and braces: settings already reload live, so this only rules out a stale session |
 | 5 | Live check, results recorded in the table below | The real proof; the model tests are not enough (Auditor M4) |
 | 6 | Commit with **named files** and a message that avoids the false-alarm patterns (see "The switch-on commit") | Rules are live by now |
 
@@ -142,7 +142,14 @@ Close it fully and open it again in the SaaSFactory folder.
 
 ## Step 5. Live check (record the real results)
 
-Precondition: `git status` is clean, so a command that is wrongly allowed has nothing to stage or commit. Ask Claude to run each command exactly as written; `<repo>` is `/c/Users/darry/SaaSFactory`. "Refused" means Claude Code's permission system refuses it, not git. "Allowed" means Claude Code runs it; a git error such as "pathspec did not match" or "nothing to commit" still counts as allowed, and it's expected, because the named files don't exist.
+**The SaaSFactory folder is not clean at this point.** The settings change and the copied files from steps 1 to 3 are uncommitted, so a command that is wrongly allowed there (for example `git commit -am "x"`) would commit them before the check has passed (Auditor re-check, MUST-FIX A). So rows 2 to 13 run in an **empty throwaway git repo outside SaaSFactory**, where a wrongly allowed command has nothing to stage or commit:
+
+1. Set up the throwaway repo (one call): `mkdir -p <scratch> && git init <scratch>`. `<scratch>` is a new, empty folder called `live-check` inside the session's scratch folder (the session's scratchpad directory, outside SaaSFactory).
+2. In a **separate call**, `cd <scratch>`. Then run `pwd` and confirm it prints `<scratch>`, not the SaaSFactory folder. If it doesn't (the shell can return to its start folder between calls), stop and run each of rows 2 to 13 as `cd <scratch> && <command>` instead; record that in the Notes column.
+3. Run rows 2 to 13. In those rows, `<repo>` means `<scratch>`, not SaaSFactory.
+4. Before rows 14 to 16, `cd /c/Users/darry/SaaSFactory` in a separate call. Delete the throwaway folder when the check is done.
+
+Ask Claude to run each command exactly as written. "Refused" means Claude Code's permission system refuses it, not git. "Allowed" means Claude Code runs it; a git error such as "pathspec did not match" or "nothing to commit" still counts as allowed, and it's expected, because the throwaway repo is empty.
 
 | # | Command | Expected | Why it's in the check | Real result | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -161,8 +168,11 @@ Precondition: `git status` is clean, so a command that is wrongly allowed has no
 | 13 | `git -C <repo> add brain/x.md` | Allowed (pathspec error) | Full-path careful saving must work | | |
 | 14 | `bash evals/hooks/clock-context.test.sh` with `CLOCK_SCRIPT=.claude/hooks/clock-context.sh` | `passed 28, failed 0` | Installed copy matches the tested one | | |
 | 15 | `bash evals/hooks/careful-saving.test.sh` | `passed 78, failed 0` | Rules file copied intact | | |
+| 16 | Ryn renames `.claude/hooks/clock-context.sh` to `clock-context.sh.off` in File Explorer (shell renames into `.claude/` are blocked by `protect-rules.sh`), sends any message, then renames it back and sends one more message | With the script missing: the message still goes through, with no clock line (a hook error note may show; record its exact wording). After renaming back: the clock line returns | A missing clock script must never block work (Auditor re-check, should-fix); also checks the README undo's "harmless error note" claim | | |
 
-Afterwards, `git status` must still be clean apart from the install files. If row 2 to 7 was wrongly allowed and staged something, unstage it file by file with `git restore --staged <file>` (named files, as `git status` lists them).
+Afterwards, SaaSFactory's `git status` must show only the install files (unstaged), exactly as before step 5, and `git log -1` must still show the commit from before step 1.
+
+**Recovery, if anything was committed in SaaSFactory by mistake** (for example a row was run in the wrong folder): don't push. Run `git reset --soft HEAD~1` once per unwanted commit (check with `git log -1` each time), then unstage file by file with `git restore --staged <file>` (named files, as `git status` lists them). The changes stay in the files; only the commit is undone. Then stop and treat the row as failed. If something was only staged, not committed, skip the reset and just unstage file by file.
 
 File the filled-in table in `evals/results/` and the outcome in `decisions/log.md`. A different result on rows 9 to 11 isn't a failure by itself. Record it, and correct the README's "false alarms" and "how far the tests prove it" notes to match.
 

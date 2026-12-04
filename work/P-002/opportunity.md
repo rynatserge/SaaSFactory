@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | No clear reason to choose Narra over the 5 biggest rivals | **Unclear, leaning hit** | Mixed | No rival found doing "stories you love, then pitch and hooks", but that is easy to copy. Better long-story memory is a real opening, because it is the top complaint in story games, but it is unproven until the proof of concept. |
 | 2 | Paid rivals charge under £5 a month, with no sign players would pay more | **Not hit** | Strong | UK prices: AI Dungeon £9.99 to £49.99, Character.AI+ £9.99. Sub-£5 tiers exist (Character.AI Lite £1.99/£4.99), but higher tiers sell alongside them. |
-| 3 | AI cost per active player above 30% of a realistic monthly price | **Not hit, on tighter conditions.** Hit on quality or premium narrators at £9.99 | Mixed | With good memory, a budget narrator fits for light and typical players, but heavy play needs a cap of about 900 to 1,500 turns a month or a dearer tier. Quality and premium narrators go over at every level of play. |
+| 3 | AI cost per active player above 30% of a realistic monthly price | **Not hit, on tighter conditions.** Hit on quality or premium narrators at £9.99 | Mixed | With good memory, a budget narrator fits for light and typical players, but heavy play needs a cap of about 900 to 1,500 turns a month or a dearer tier. Quality and premium narrators go over at every level of play. **Turn-based caps superseded:** see the per-novel note at the top of "Kill criterion 3" below. |
 | 4 | UK online-safety duties cost more than a small team can carry | **Not hit today; likely not hit in 2027 if adults-only, no sharing, no sexual content** | Mixed | Government plans (July 2026): illegal-content duties for all chatbots, no sexual content for under-18s, and required breaks for under-18s. No regulations found laid as of today. Cost rises sharply if Narra serves under-18s. |
 
 > **Criteria 1 and 2 were re-judged against reading-product rivals in Revision 2 (end of this file). Those verdicts replace the rows above for 1 and 2.** Criteria 3 and 4 are unchanged here; the Architect is re-checking cost shape.
@@ -31,6 +31,8 @@
 **The problem.** Adults who enjoy stories want to *play* one: a story that follows their choices, keeps its facts straight over weeks, and moves the plot along. Today's AI story apps forget, contradict themselves and stall (see Demand signals). The CEO hit the same wall in his own trials. **CEO direction (to confirm).**
 
 **How many (UK, estimate, bottom-up).** Labelled as an estimate. Only the inputs are sourced.
+
+> **Does not carry over to readers (Revision 2):** this estimate, including the 400 to 2,000 subscribers, is built on AI character and role-play users and payers. It is not a reading-market estimate. No reader-based estimate has been made yet.
 
 | Step | Figure | Basis |
 | --- | --- | --- |
@@ -67,6 +69,8 @@
 
 ## Demand signals
 
+> **Does not carry over to readers (Revision 2):** these counts come from RPG and role-play products, not reading products. Treat them as indirect evidence only.
+
 **Complaint themes in reviews (session 2 count).** Reddit, Google Play and AI Dungeon's Steam reviews would not load (blocked, script-loaded, or behind a content gate). I used other routes instead. These are small, non-random samples: the first page shown, sorted by "top rated".
 
 | Source | Sample | Memory, repetition or coherence | Top other themes |
@@ -102,6 +106,8 @@
 | Memory design costs per turn: full design about 2.4x (budget) and 2.5x (quality) the plain narrator; lean design about 1.7 to 1.8x; a cached whole transcript is cheaper for roughly the first 100 to 200 turns | Architect note, section 5.3 (checked by the Tech Lead) |
 
 ## Kill criterion 3: the cost picture, restated
+
+> **SUPERSEDED: the turn-based tables and caps below are kept for the record only.** The Architect's revision for the CEO's brief costs Narra per finished novel: about **£0.48 per novel on a budget narrator** and **£3.39 on a quality narrator**. On the budget narrator, the 30% limit at £9.99 is met for up to about **5 novels a month** per reader. The current figures are in the Architect's note (`work/P-002/research/2026-12-04-memory-coherence-feasibility.md`, "Revision for the CEO's brief").
 
 **Basis.** These figures supersede session 1, which assumed a plain narrator with no memory system. The memory designs are the Architect's, and the Tech Lead's 2.4 to 2.5x correction is applied. I added a premium tier on the same method. Play levels are our assumptions: light 240 turns a month, typical 600, heavy 2,000. All figures are estimates until the proof of concept measures real ones.
 
@@ -165,7 +171,7 @@
 
 ## What we don't know yet
 
-1. **Whether a budget narrator can stay coherent** with a good story record over 100+ turns. This decides criteria 1 and 3. It is for the proof of concept, with AI spend for the CEO to approve at gate 2 (Architect and Tech Lead suggest a £150 cap).
+1. **Whether a budget narrator can stay coherent** with a good story record over 100+ turns. This decides criteria 1 and 3. It is for the proof of concept, with AI spend for the CEO to approve at gate 2 (now expected at about £36 to £42, with a £100 ceiling and a £25 first tranche, per the Architect's "Revision for the CEO's brief").
 2. **Whether players notice the difference** (the blind read against a rival in the proof of concept).
 3. **Real turn counts and token sizes.** Light, typical and heavy are our assumptions. Character.AI's two hours a day and Voyage's ~3,000 choices per beta player suggest heavy players are common in this genre.
 4. **How many adults want guided stories** rather than companion chat. The Ofcom 12% covers both. No UK split found.

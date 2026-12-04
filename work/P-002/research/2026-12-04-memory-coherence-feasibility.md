@@ -25,7 +25,13 @@
 | R2 | Spend range lower end | **Done.** Reads "about £80 to £150" (it said £60, below the note's own minimum). Cap £150, stop-and-report at £100, unchanged | 1, 5.4 |
 | R3 | Outcomes catch-all | **Done.** "Any result not listed above is Rework, called by the Tech Lead and Architect together and reported to the CEO" | 4.1 |
 | R4 | Recommended: report the 200-turn stretch result next to the pass/fail | **Done.** Candidate against baseline (a), by 50-turn block | 4.1 |
-| S1 | CEO direction: run the proof of concept in stages, releasing money one tranche at a time | **Done.**<br>• Four stages: 0 build (£0), 1 smoke test (about £5), 2 rehearsal on script A (about £15 to £20), 3 scored test on hidden script B (about £20 to £30). Each has an exit test and a stop/fix/continue rule. There is an optional quality-tier diagnosis (2Q, about £10 to £15) if stage 2 fails.<br>• Planned total about £45 to £55. Ceiling lowered from £150 to £100. First tranche £25 (stages 1 and 2), with a report after stage 1.<br>• Every pass mark in 4.1 is unchanged.<br>• Adjustments to the starting shape, with reasons: added a £0 build stage; stage 1 uses the real scoring judge, not just the cheapest model, because a judge validated on a different model proves nothing; stage 2 needs two confirmation runs passing every threshold on script A, not a single run, so that stage 3 money is only spent on a design already at the bar; stage 3 is cheaper than the suggested £30 to £40 because tuning is finished by then, but it allows **no fixing** (a fix needs spare script C and a fresh CEO decision). This supersedes the spend figures in C8 and R2 | 1, 4.2, 5.4, 6 |
+| S1 | CEO direction: run the proof of concept in steps, releasing money one tranche at a time | **Done.**<br>• Four test steps: step 0 build (£0), step 1 smoke test (about £5), step 2 rehearsal on script A (about £15 to £20), step 3 scored test on hidden script B (about £20 to £30). Each has an exit test and a stop/fix/continue rule. There is an optional quality-tier diagnosis (step 2Q, about £10 to £15) if step 2 fails.<br>• Planned total about £45 to £55. Ceiling lowered from £150 to £100. First tranche £25 (steps 1 and 2), with a report after step 1.<br>• Every pass mark in 4.1 is unchanged.<br>• Adjustments to the starting shape, with reasons: added a £0 build step; step 1 uses the real scoring judge, not just the cheapest model, because a judge validated on a different model proves nothing; step 2 needs two confirmation runs passing every threshold on script A, not a single run, so that step 3 money is only spent on a design already at the bar; step 3 is cheaper than the suggested £30 to £40 because tuning is finished by then, but it allows **no fixing** (a fix needs spare script C and a fresh CEO decision). This supersedes the spend figures in C8 and R2 | 1, 4.2, 5.4, 6 |
+| M1 | Kill signal unreachable under steps | **Done.** Kill signal is now: fails the thresholds in 2 or more of 3 budget-tier runs on script B **and** step 2Q (if run) also failed on A, or can't beat module 7 on B. If B fails without step 2Q evidence, the result is Rework, with the B result reported plainly. A stop during step 2 is reported as Rework under the catch-all | 4.1, 4.2 |
+| M2 | Spare script C rules; freeze before B | **Done.** C is written in step 0 by the same non-builder author, to the same shape, held like B, and used once only. Once B's results are seen, B becomes development material. After C there is no hidden script left. A dated frozen record (candidate's full set-up, plus the judge's instructions, model and version) is checked by the Tech Lead at the end of step 2, before B is opened; step 3 runs only from it, and any difference voids the run | 4.2 |
+| M3 | Rename test "stages" to "steps" | **Done** in 1, 4.1, 4.2, 5.4, 6 and this log. "Stage 3" now refers only to the pipeline stage (the proof of concept itself). Rows C8 and R2 above are left as they were written at the time | 1, 4.1, 4.2, 5.4, 6 |
+| L1 | Recommended: tranche split between the two provider accounts | **Done.** Step 1: £1 narrator account / £4 judge account; step 2: £5 / £15; step 2Q: £8 / £7; step 3: £5 / £25. First tranche: £6 / £19. The harness's stop on logged cost is the real control; provider limits are a backstop | 4.2, 5.4 |
+| L2 | Recommended: start the rival play-through during step 2 | **Done.** QA starts it in step 2 at £0. The transcripts are held by QA and scored only in step 3 by the frozen judge | 4.1, 4.2 |
+| L3 | Recommended: do CEO wait days count towards the 10-day hard stop? | **Done: they don't.** The clock pauses at each stop-and-report until the CEO decides; waiting days are reported separately | 4.2, 6 |
 
 ---
 
@@ -42,7 +48,7 @@
 
 **Recommendation:** make the stage 3 proof of concept **required**, and make it about this one question. The riskiest assumption is: *"An automatically maintained story record stays accurate enough over 100+ turns that a budget-priced narrator makes no more than a handful of contradictions, at a cost that keeps a typical player under the limit."* If that fails, Narra has no edge over the rivals at a price that works, and you should know before we build anything else.
 
-**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. As you asked, it is staged so that money is released a little at a time and nothing big has to be redone. Building the test costs nothing. Then come a £5 smoke test, a £15 to £20 rehearsal and a £20 to £30 final scored test, each with a pass mark before the next stage starts. The planned total is **about £45 to £55**, with an overall ceiling of **£100** (down from £150) if something needs a second try. The first request would be **£25** (smoke test and rehearsal), with a report to you after the smoke test.
+**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. As you asked, the test is run in steps so that money is released a little at a time and nothing big has to be redone. Building the test costs nothing. Then come a £5 smoke test, a £15 to £20 rehearsal and a £20 to £30 final scored test, each with a pass mark before the next step starts. The planned total is **about £45 to £55**, with an overall ceiling of **£100** (down from £150) if something needs a second try. The first request would be **£25** (smoke test and rehearsal), with a report to you after the smoke test.
 
 ---
 
@@ -228,7 +234,7 @@ In **each** of the 3 paired runs on script B (same script, same narrator model):
 | --- | --- |
 | **Pass** | All of these: absolute thresholds and both margins met in 3 of 3 runs on script B, on the budget-tier narrator, within the cost and speed limits; **and (R1)** (a) on each rival's transcript, scored by the same judge over the same turns (excluding turns the rival's free tier blocked), the candidate has fewer major-plus-minor contradictions than that rival, and (b) in the blind read, the reader picks the candidate as keeping the story straighter than the rival in a majority of excerpts. If no rival's terms allow the play-through, the gate 3 pack says so, Pass rests on the blind read against baseline (a) alone, and the evidence is flagged as weaker |
 | **Rework** | Any of these: thresholds and margins met in 2 of 3 runs; passes only on the quality-tier narrator (fails kill criterion 3 as priced, so it goes back as a cost problem); beats module 7 but not "no worse" than the whole transcript (try the hybrid variant); **passes everything except R1, which goes to the CEO as "coherent, but not visibly better than rivals" (kill criterion 1 leaning hit)** |
-| **Kill signal** | Fails the absolute thresholds in 2 or more runs on both tiers, or can't beat module 7. Reported to the CEO at gate 3 as a hit on kill criterion 1 (no clear reason to choose Narra) |
+| **Kill signal** | Either of these: (a) fails the absolute thresholds in 2 or more of the 3 budget-tier runs on script B, **and** step 2Q (4.2), if it was run, also failed on script A; or (b) can't beat module 7 on script B. If B fails but step 2Q was not run, the result is **Rework**, with the B result reported plainly. A kill signal is reported to the CEO at gate 3 as a hit on kill criterion 1 (no clear reason to choose Narra). *(Restated for the stepped plan, M1: under the old wording, "both tiers" on script B could never happen, because step 3 runs the budget tier only.)* |
 | **Anything else** | Any result not listed above is Rework, called by the Tech Lead and Architect together and reported to the CEO |
 
 **Reported alongside the pass/fail:** the 200-turn stretch result for the candidate against baseline (a) (contradictions, recall and cost per turn by 50-turn block). It is the only direct evidence for the claim that the candidate wins beyond 100 turns, which the "no worse" margin relies on.
@@ -241,29 +247,55 @@ In **each** of the 3 paired runs on script B (same script, same narrator model):
 
 **Rival comparison and a visibility check (T8)**
 
-- QA (not the builder) plays script B once, by hand, on the free tier of one or two rivals: AI Dungeon (free), and Friends & Fables (25 free turns a day, so 4 days). The transcripts are scored with the same judge. This costs £0 in cash. Before doing this, QA checks the rivals' terms allow it.
+- QA (not the builder) plays script B once, by hand, on the free tier of one or two rivals: AI Dungeon (free), and Friends & Fables (25 free turns a day, so 4 days). The transcripts are scored with the same judge. This costs £0 in cash. Before doing this, QA checks the rivals' terms allow it. The play-through starts during step 2 (4.2), so the 4 days don't hold up step 3. The rival transcripts stay with QA, out of the builder's reach, and are scored only in step 3 by the frozen judge.
 - **Blind side-by-side read:** a human who is not the builder (the CEO, if he wishes) reads about 5 matching excerpts from the candidate, baseline (a) and a rival, without labels, and says which keeps the story straight. This answers the Analyst's point that the difference only counts if players can see it.
 
 **One-line version:** two 100-turn scripted stories written by someone other than the builder, with the builder tuning on one and the scored runs on the other. Each has 30 planted facts, 8 returning characters, 6 plot threads, 10 probes, 5 false-claim traps and a fresh-process reload at turn 50, scored by a judge that has first caught at least 9 of 10 planted contradictions. Pass means 0 major and 3 or fewer minor contradictions, at least 90% probe and character recall, at least 5 of 6 threads kept, fewer contradictions than module 7 and no more than the whole transcript, the scene starting within 3 seconds on 9 turns in 10, and £2.50 or less per typical month, in 3 of 3 runs on the same budget narrator model as the baselines.
 
-### 4.2 Running the test in stages (CEO direction, 2026-12-04)
+### 4.2 Running the test in steps (CEO direction, 2026-12-04)
 
-*Plain English.* The CEO asked for the test to be run step by step rather than all at once, so that money isn't spent on a big run that then has to be repeated. The test is split into four stages. The first costs nothing. Each later stage has its own small budget, a test it must pass before the next stage starts, and a rule for whether to stop, fix or carry on. The CEO releases money one stage at a time. **Every pass mark in 4.1 is unchanged.** Staging only changes when money is spent, not what counts as a pass.
+*Plain English.* The CEO asked for the test to be run a bit at a time rather than all at once, so that money isn't spent on a big run that then has to be repeated. The test is split into four **steps**. (They are called steps so they don't get mixed up with the pipeline's stages: the whole proof of concept is pipeline stage 3.) The first step costs nothing. Each later step has its own small budget, a test it must pass before the next step starts, and a rule for whether to stop, fix or carry on. The CEO releases money one step at a time. **Every pass mark in 4.1 is unchanged.** Splitting the test into steps only changes when money is spent, not what counts as a pass.
 
-| Stage | What happens | AI spend | Exit test (must pass to move on) | Stop / fix / continue |
+| Step | What happens | AI spend | Exit test (must pass to move on) | Stop / fix / continue |
 | --- | --- | --- | --- | --- |
-| **0. Build at no cost** | QA or the Product Manager write scripts A and B (and a spare C), the fact-ledger rules and the 10 planted contradictions. The builder builds the test harness with a **stand-in narrator** that replays canned text, so no AI calls are made. Module 7 is ported as baseline (b) with the column fix (C7). The judge's instructions are drafted and dry-run inside Claude Code sessions on the CEO's third trial transcript, which already has known errors (2.2). Before stage 1: AI provider decision record, Security reports for any packages, keys in session environment variables, and the provider's account spending limit set to the released tranche | **£0** (Claude plan only) | The harness plays a 100-turn script end to end on the stand-in. It writes and reads the story record, survives a fresh-process reload at turn 50, and logs cost and timing for every call. The Tech Lead signs off scripts A and B and the scoring rules. The judge dry-run finds the errors listed in 2.2 | No money at risk. Fix until met; then ask for the first tranche |
-| **1. Smoke test** | A 20-turn story on budget models: candidate and both baselines. The **real** scoring judge (the model that will be used in stage 3) runs on these turns and on a transcript copy with the 10 planted contradictions | **about £5** | The story record is written and read back correctly every turn, including after a reload. The judge catches **at least 9 of 10** planted contradictions (same bar as 4.1). Cost and speed are measured per turn | **Fix** and retry within the £5, up to 3 attempts. **Stop and report** if still failing: that means a plumbing or judge problem, not a verdict on coherence. **Continue** to stage 2 when met. The CEO gets a short note either way |
-| **2. Rehearsal on script A** | (a) One full 100-turn run of all three systems on script A, judged on every turn, and a person who is not the builder labels 20% of turns to validate the judge. (b) A tuning loop on the candidate only, judging just the probe, return, trap and reload turns (about 40 of 100) to save money. (c) Confirmation: two consecutive full candidate runs plus one run of each baseline, judged on every turn | **about £15 to £20** (a about £3.50; b about £0.60 a round, up to 15 rounds; c about £5) | **Judge validated**: at least 80% of the person's contradictions found, no more than 20% false flags, 9 of 10 planted. **Candidate meets every absolute threshold in 4.1 and both baseline margins on script A in both confirmation runs**, within the cost and speed limits | **Fix and re-run this stage only.** **Stop early and report** if, after (a) and 5 tuning rounds, the candidate still has 3 or more major contradictions or is not ahead of module 7: the gap is too big to tune away. If the tranche is spent without passing, stop and report the breakpoints. The CEO chooses: one more stage 2 tranche (about £20), the quality-tier diagnosis (2Q), or stop (Rework or kill signal) |
-| **2Q. Quality-tier diagnosis (only if stage 2 fails)** | The same rehearsal on a quality-tier narrator, to learn whether the problem is the model or the design | **about £10 to £15** | Diagnosis only. **Passing here can never be a Pass**, because the quality tier fails kill criterion 3 (5.3). It tells us whether to rework the design or rethink the price | Report to the CEO with a recommendation |
-| **3. Scored test on hidden script B** | 3 runs × 3 systems on script B, judged on every turn; the 200-turn stretch run (candidate against baseline (a)); scoring of the rival transcripts (played by hand at £0); the blind read; R1 | **about £20 to £30** (about £18 planned plus a reserve for one invalid run) | The pre-registered outcomes in 4.1, unchanged: Pass, Rework, Kill signal, or the catch-all | **No fixing in this stage.** Once script B's results have been seen, B can't be used to test a fix, because the builder would then be tuning against it. The result is read straight from the outcomes table. The only re-run allowed is for an invalid run (more than 10 excluded turns). If the result is Rework, any fix needs the spare hidden script C and a new stage 3 tranche, which is a fresh CEO decision |
+| **Step 0. Build at no cost** | QA or the Product Manager write scripts A, B and a spare C (rules below), the fact-ledger rules and the 10 planted contradictions. The builder builds the test harness with a **stand-in narrator** that replays canned text, so no AI calls are made. Module 7 is ported as baseline (b) with the column fix (C7). The judge's instructions are drafted and dry-run inside Claude Code sessions on the CEO's third trial transcript, which already has known errors (2.2). Before step 1: AI provider decision record, Security reports for any packages, keys in session environment variables, and each provider account's spending limit set to its share of the released tranche (split below) | **£0** (Claude plan only) | The harness plays a 100-turn script end to end on the stand-in. It writes and reads the story record, survives a fresh-process reload at turn 50, logs cost and timing for every call, and stops itself when logged spend reaches the tranche. The Tech Lead signs off scripts A, B and C and the scoring rules. The judge dry-run finds the errors listed in 2.2 | No money at risk. Fix until met; then ask for the first tranche |
+| **Step 1. Smoke test** | A 20-turn story on budget models: candidate and both baselines. The **real** scoring judge (the model that will be used in step 3) runs on these turns and on a transcript copy with the 10 planted contradictions | **about £5** | The story record is written and read back correctly every turn, including after a reload. The judge catches **at least 9 of 10** planted contradictions (same bar as 4.1). Cost and speed are measured per turn | **Fix** and retry within the £5, up to 3 attempts. **Stop and report** if still failing: that means a plumbing or judge problem, not a verdict on coherence. **Continue** to step 2 when met. The CEO gets a short note either way |
+| **Step 2. Rehearsal on script A** | (a) One full 100-turn run of all three systems on script A, judged on every turn, and a person who is not the builder labels 20% of turns to validate the judge. (b) A tuning loop on the candidate only, judging just the probe, return, trap and reload turns (about 40 of 100) to save money. (c) Confirmation: two consecutive full candidate runs plus one run of each baseline, judged on every turn. (d) **Freeze** (M2, below). In parallel and at £0, QA starts the rival play-through on script B | **about £15 to £20** (a about £3.50; b about £0.60 a round, up to 15 rounds; c about £5) | **Judge validated**: at least 80% of the person's contradictions found, no more than 20% false flags, 9 of 10 planted. **Candidate meets every absolute threshold in 4.1 and both baseline margins on script A in both confirmation runs**, within the cost and speed limits. The frozen record is written and checked by the Tech Lead | **Fix and re-run this step only.** **Stop early and report** if, after (a) and 5 tuning rounds, the candidate still has 3 or more major contradictions or is not ahead of module 7: the gap is too big to tune away. If the tranche is spent without passing, stop and report the breakpoints. The CEO chooses: one more step 2 tranche (about £20), the quality-tier diagnosis (step 2Q), or stop. A stop here is reported as Rework under the catch-all, with the evidence set out plainly; the CEO can still kill at gate 3 |
+| **Step 2Q. Quality-tier diagnosis (only if step 2 fails)** | The same rehearsal on a quality-tier narrator, to learn whether the problem is the model or the design. The quality narrator comes from the narrator's provider, so the judge stays independent | **about £10 to £15** | Diagnosis only. **Passing here can never be a Pass**, because the quality tier fails kill criterion 3 (5.3). It tells us whether to rework the design or rethink the price | Report to the CEO with a recommendation |
+| **Step 3. Scored test on hidden script B** | Runs only from the frozen record. 3 runs × 3 systems on script B, judged on every turn; the 200-turn stretch run (candidate against baseline (a)); scoring of the rival transcripts (already played by hand at £0 during step 2); the blind read; R1 | **about £20 to £30** (about £18 planned plus a reserve for one invalid run) | The pre-registered outcomes in 4.1: Pass, Rework, Kill signal (as restated for steps, M1), or the catch-all | **No fixing in this step.** Once script B's results have been seen, B can't be used to test a fix, because the builder would then be tuning against it. The result is read straight from the outcomes table. The only re-run allowed is for an invalid run (more than 10 excluded turns), using the same frozen record. If the result is Rework, any fix needs spare script C and a new step 3 tranche, which is a fresh CEO decision |
+
+**Freeze before script B is opened (M2).** At the end of step 2, and before anyone outside QA sees script B, the team writes down and dates a **frozen record** of:
+- the candidate's full set-up: narrator and helper models and versions, all instructions, story-record layout, retrieval and check settings, and the recent-turns window;
+- the judge's instructions, model and version.
+
+The Tech Lead checks it, and it is stored in the work folder before step 3 starts. Step 3 runs only from this record. A step 3 run that differs from it in any way is void. "No fixing" means no change to this record.
+
+**Spare script C (M2).**
+- **Written in step 0**, at the same time as A and B, by the same author (who is not the builder), to the same shape and counts.
+- **Held exactly like B:** kept by QA, out of the builder's work folder and tools.
+- **Used once only,** and only for a repeat of step 3 after a Rework result, with a fresh CEO decision and a new frozen record made before C is opened.
+- **Once B's results have been seen, B becomes development material,** like A.
+- **After C has been used there is no hidden script left.** Any further attempt needs a new script written by someone who is not the builder.
 
 **Why this is safer as well as cheaper:**
-- The things most likely to waste money are a broken harness, a judge that misses contradictions, and a design that is nowhere near the bar. These are caught at £0, £5 and early in stage 2 respectively.
-- The expensive full judging of every turn is kept for the runs that decide something: the stage 2 confirmation and stage 3.
+- The things most likely to waste money are a broken harness, a judge that misses contradictions, and a design that is nowhere near the bar. These are caught at £0, £5 and early in step 2 respectively.
+- The expensive full judging of every turn is kept for the runs that decide something: the step 2 confirmation and step 3.
 - The quality tier is only paid for if it is needed.
 
-**Spend is enforced by tooling, not by trust.** The provider's hard spending limit is set to each released tranche, and the harness logs the cost of every call and stops when it reaches the tranche.
+**Spend is enforced by tooling, not by trust.** The real control is the harness: it logs the cost of every call and stops itself when logged spend reaches the released tranche. The providers' own spending limits are a backstop only, because some providers apply them late or monthly.
+
+**How each tranche is split between the two provider accounts.** The narrator and its helpers run on one provider; the judge runs on a different provider so that it stays independent. Each account's limit is set to its share below, and never above it. Where a provider sells prepaid credit, we buy only that account's share. Judging is most of the cost.
+
+| Step | Tranche | Narrator-provider account | Judge-provider account |
+| --- | --- | --- | --- |
+| 1. Smoke test | £5 | £1 | £4 |
+| 2. Rehearsal | £20 | £5 | £15 |
+| 2Q. Quality-tier diagnosis (if needed) | £15 | £8 | £7 |
+| 3. Scored test | £30 | £5 | £25 |
+
+Any unspent share stays unspent and is reported. It is not carried into the next step without the CEO releasing that step.
+
+**The 10-working-day hard stop excludes waiting for the CEO.** The clock pauses at each stop-and-report while the team waits for the CEO's decision on the next tranche, and restarts when he decides. Waiting days are reported separately. So the hard stop limits the team's working time, and a slow decision doesn't eat into the test. All other P-002 time limits stay as the CEO set them.
 
 ---
 
@@ -354,40 +386,40 @@ Working for set-up A, assuming the cache stays warm through a session. For OpenA
 - **Quality falls with length too** ("Lost in the Middle", "Context Rot"), so the whole transcript's recall is not guaranteed even while it fits.
 - **Conclusion:** cost alone doesn't justify a memory system for stories under about 100 to 200 turns. What justifies it is that Narra's premise is stories players return to over weeks, which outgrow any window, plus coherence. This is why baseline (a) is treated as a strong rival in the test, and why the hybrid variant (3.3, point 7) is worth trying.
 
-### 5.4 Proof-of-concept AI spend, staged (replaces the single £80 to £150 request)
+### 5.4 Proof-of-concept AI spend, in steps (replaces the single £80 to £150 request)
 
-*Plain English.* Run in stages (4.2), the planned path costs **about £45 to £55**, released in three tranches. That is less than the earlier £80 to £150, for three reasons:
+*Plain English.* Run in steps (4.2), the planned path costs **about £45 to £55**, released in three tranches. That is less than the earlier £80 to £150, for three reasons:
 - development runs use budget models only;
 - tuning runs are judged only on the turns that matter;
 - the quality tier is paid for only if the budget tier fails.
 
 The pass marks are unchanged.
 
-| Stage | Tranche | Notes |
+| Step | Tranche | Notes |
 | --- | --- | --- |
-| 0. Build | £0 | Claude plan only; no API calls |
-| 1. Smoke test | about £5 | Up to 3 attempts |
-| 2. Rehearsal on script A | about £15 to £20 | Includes judge validation and the confirmation runs |
-| 3. Scored test on script B | about £20 to £30 | Includes the 200-turn stretch run, rival scoring and a reserve for one invalid run |
-| **Planned path (stages 1 to 3)** | **about £45 to £55** | |
-| If needed: 2Q quality-tier diagnosis | about £10 to £15 | Only if stage 2 fails |
-| If needed: a second stage 2 tranche | about £20 | Only if stage 2 fails and the CEO chooses to continue |
+| Step 0. Build | £0 | Claude plan only; no API calls |
+| Step 1. Smoke test | about £5 | Up to 3 attempts |
+| Step 2. Rehearsal on script A | about £15 to £20 | Includes judge validation, the confirmation runs and the freeze; the rival play-through runs alongside at £0 |
+| Step 3. Scored test on script B | about £20 to £30 | Includes the 200-turn stretch run, rival scoring and a reserve for one invalid run |
+| **Planned path (steps 1 to 3)** | **about £45 to £55** | Split between the two provider accounts as in 4.2 |
+| If needed: step 2Q quality-tier diagnosis | about £10 to £15 | Only if step 2 fails |
+| If needed: a second step 2 tranche | about £20 | Only if step 2 fails and the CEO chooses to continue |
 | **Worst case within the ceiling** | **about £90 to £100** | |
 
-**First tranche to ask the CEO for: £25**, covering stages 1 and 2. The team must stop and report to the CEO after stage 1 (a short note, not a new approval). It goes into stage 2 only if stage 1's exit test is met. If the CEO prefers, he can release £5 for stage 1 alone and decide on stage 2 after the report. That costs one extra round of approval and a day or two of waiting.
+**First tranche to ask the CEO for: £25**, covering steps 1 and 2 (narrator-provider account £6, judge-provider account £19). It has no slack: step 1 is at most £5 and step 2 at most £20, and the harness stops at those amounts. The team must stop and report to the CEO after step 1 (a short note, not a new approval). It goes into step 2 only if step 1's exit test is met. If the CEO prefers, he can release £5 for step 1 alone and decide on step 2 after the report. That costs one extra round of approval and a day or two of waiting.
 
-**Overall ceiling: lower it from £150 to £100.** That covers the planned path plus the quality-tier diagnosis and one extra stage 2 tranche. Anything above £100 (for example, a repeat of stage 3 on spare script C after a Rework result) is a fresh CEO decision, not part of this approval. The stop-and-report at £100 under the old ceiling is replaced by a stop-and-report at the end of every stage.
+**Overall ceiling: lower it from £150 to £100.** That covers the planned path plus the quality-tier diagnosis and one extra step 2 tranche. Anything above £100 (for example, a repeat of step 3 on spare script C after a Rework result) is a fresh CEO decision, not part of this approval. The stop-and-report at £100 under the old ceiling is replaced by a stop-and-report at the end of every step.
 
-**Working behind the stage figures** (budget tier, Analyst prices; judge on a mid-size model at about $0.013 a judged turn; £0.75 to the dollar):
+**Working behind the step figures** (budget tier, Analyst prices; judge on a mid-size model at about $0.013 a judged turn; £0.75 to the dollar):
 
 | Item | Approx. cost |
 | --- | --- |
 | One 100-turn run, budget tier: candidate / whole transcript / module 7 | $0.31 / $0.18 / $0.10 |
 | Judging one 100-turn run: every turn / probe, return, trap and reload turns only (about 40) | $1.30 / $0.52 |
-| Stage 1: 20 turns × 3 systems, judging, planted-contradiction check, up to 3 attempts | about $4 to $6.50 (≈ £3 to £5) |
-| Stage 2: full rehearsal ($4.50) + up to 15 tuning rounds ($0.83 each) + confirmation ($6) | about $18 to $23 (≈ £14 to £17), tranche £20 with slack |
-| Stage 3: 9 scored runs judged in full ($13.50) + 200-turn stretch ($6.50) + rival scoring ($1.50 to $2.50) + reserve for one invalid run ($1.60) | about $23 to $24 (≈ £18), tranche £20 to £30 with slack |
-| 2Q: one quality-tier rehearsal ($8.70) + about 3 quality-tier tuning rounds ($8.70) | about $17 (≈ £13) |
+| Step 1: 20 turns × 3 systems, judging, planted-contradiction check, up to 3 attempts | about $4 to $6.50 (≈ £3 to £5) |
+| Step 2: full rehearsal ($4.50) + up to 15 tuning rounds ($0.83 each) + confirmation ($6) | about $18 to $23 (≈ £14 to £17), tranche £20 with slack |
+| Step 3: 9 scored runs judged in full ($13.50) + 200-turn stretch ($6.50) + rival scoring ($1.50 to $2.50) + reserve for one invalid run ($1.60) | about $23 to $24 (≈ £18), tranche £20 to £30 with slack |
+| Step 2Q: one quality-tier rehearsal ($8.70) + about 3 quality-tier tuning rounds ($8.70) | about $17 (≈ £13) |
 
 *Earlier single-request estimate, kept for the record (superseded by the staged figures above).* The earlier estimate assumed half of all development on the quality tier and full judging of every development turn. It is shown at quality-tier (set-up B) prices as the upper bound. Dollars are converted at the Analyst's assumed £0.75 to the dollar.
 
@@ -404,13 +436,13 @@ The pass marks are unchanged.
 | **Development subtotal** | **about 10,000 to 12,000** | **about $80 to $100 (£60 to £75)** |
 | **Total** | **about 15,000 to 20,000** (my earlier figure of 1,500 to 2,500 was scored runs only, and undercounted those) | **about $110 to $155 (£80 to £115); range stated as about £80 to £150 to allow for longer development** |
 
-**Recommendation for the CEO's spend decision (staged, replaces the earlier £150 cap):** release **£25** first (stages 1 and 2, with a report after stage 1). Release stage 3 (about £20 to £30) only after stage 2's exit test is met. The overall ceiling is **£100**. The amounts are the CEO's decision. New API keys go only in session environment variables (standard 7), and any SDK or package the test harness installs needs a Security report first (standard 8).
+**Recommendation for the CEO's spend decision (in steps, replaces the earlier £150 cap):** release **£25** first (steps 1 and 2, with a report after step 1). Release step 3 (about £20 to £30) only after step 2's exit test is met and the frozen record has been checked. The overall ceiling is **£100**. The amounts are the CEO's decision. New API keys go only in session environment variables (standard 7), and any SDK or package the test harness installs needs a Security report first (standard 8).
 
 ---
 
 ## 6. Recommendation
 
-1. **A stage 3 proof of concept should be required.** It should be a narrow technical proof: no accounts, no billing, no polished interface, no real customer data, nothing public. A script runs the 100-turn coherence test against a minimal narrator, story record and checker, and against the two baselines. The Tech Lead estimates about 2 weeks elapsed (8 to 12 agent working days), with a hard stop at 10 working days and the result reported as-is.
+1. **A stage 3 proof of concept should be required.** It should be a narrow technical proof: no accounts, no billing, no polished interface, no real customer data, nothing public. A script runs the 100-turn coherence test against a minimal narrator, story record and checker, and against the two baselines. The Tech Lead estimates about 2 weeks elapsed (8 to 12 agent working days), with a hard stop at 10 working days and the result reported as-is. Days spent waiting for the CEO's decision on a tranche don't count towards the 10 days; they are reported separately (4.2).
 2. **The riskiest assumption it must prove:**
    > *An automatically maintained story record (characters, facts, items, threads), updated by the AI after every turn, stays accurate enough over 100+ turns, including a fresh-process save-and-return, that a **budget-class narrator** reading only that record plus recent turns meets the thresholds in 4.1 on a script the builder has never seen. It must also cost no more than £2.50 per typical player-month, with heavy play capped.*
 
@@ -418,7 +450,7 @@ The pass marks are unchanged.
 3. **It must also show the difference is visible:** in the blind side-by-side read against the whole-transcript baseline and at least one rival, a human can tell which keeps the story straight.
 4. **Kill or rework signal:** set out in the pre-registered outcomes in 4.1. A kill result counts as a hit on kill criterion 1 at gate 3.
 5. **Before stage 3 starts:**
-   - CEO release of the first spend tranche (£25 for stages 1 and 2, within an overall ceiling of £100; see 4.2 and 5.4). Stage 0 (£0) can start as soon as gate 2 is passed;
+   - CEO release of the first spend tranche (£25 for test steps 1 and 2, within an overall ceiling of £100; see 4.2 and 5.4). Test step 0 (£0) can start as soon as gate 2 is passed;
    - a decision record choosing the AI provider(s), because the default stack doesn't cover one;
    - a Security report for any package the harness installs;
    - Security closing the old keys in the prototype files (already flagged by the Analyst);

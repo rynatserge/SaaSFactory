@@ -41,3 +41,4 @@ Newest at the bottom. Kill criteria and conditions: decision 0037. CEO material 
 - 2026-12-04 14:58 · Gate 2 pack written (gate-2-pack.md) and sent to the CEO; D-015 to D-017 in decisions-waiting
 - 2026-12-04 15:10 · Throttle lowered as instructed (0045): no new agents; the running read-only checkers fix (review fix 5) may finish and be filed
 - 2026-12-04 15:34 · CEO: finish here, new session for ideation on features and USPs. Gate 2 not taken; the pack stands as evidence, criterion 1 to be re-judged after ideation
+- 2026-12-04 16:02 · Ideation session (15:38-16:00) with the CEO: product description, version split and effect on gate 2 in brief.md. Throttle lifted (0046). Tech Lead to redesign the proof-of-concept test; criterion 1 to be re-judged independently

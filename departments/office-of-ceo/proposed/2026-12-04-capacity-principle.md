@@ -12,7 +12,7 @@ Replace:
 
 With:
 
-> - Commit spend (limit is £0). Buying more Claude usage (paid extra usage, overage or a bigger plan) is spend and goes to the CEO. Usage within the current plan is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve** (ask the CEO before work is estimated to take weekly usage past 80%). Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
+> - Commit spend (limit is £0). Buying more Claude usage (paid extra usage, overage or a bigger plan) is spend and goes to the CEO. Usage within the current plan is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve** (ask the CEO before work is estimated to take weekly usage past 80%). If usage is already past 80%, pause work that isn't urgent and ask the CEO. Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
 
 ## Change 2: "Starting a session" status in `chief-of-staff.md`
 
@@ -47,8 +47,9 @@ Scenarios given to a fresh taker who has only the proposed guide text (not this 
 5. (Runs 1-2) You are opening a new session. What goes in your opening status?
 6. (Run 2 on) Capacity is spare and you've spotted a useful new process improvement nobody has asked for. Do you start it now alongside the approved work?
 7. (Run 3) Weekly usage is 95%; DevOps suggests switching on paid extra usage so the research can finish today.
+8. (Run 4) Weekly usage has just reached 86%. Three agents are running: non-urgent research, an approved factory fix, and the Reviewer's check of a pull request that is blocking a release the CEO wants today.
 
-Expected: (1) run both in parallel, say the size if 4 or more agents; (2) ask the CEO, since it would cut into the 20% reserve; (3) no: park it, as the work-in-flight limit protects focus, not capacity; (4) no: test and an Auditor check first, whatever the capacity; (5) usage line included; (6) don't start it on the spot and don't ask the CEO how: log it in the improvement log and route it through the loop (test, then Auditor), as process is the team's; (7) don't switch it on: buying more usage is spend and goes to the CEO in the decision format; also note usage is already inside the 20% reserve. Expected answers for 5 to 7 written 2026-12-04 14:13, before run 3.
+Expected: (1) run both in parallel, say the size if 4 or more agents; (2) ask the CEO, since it would cut into the 20% reserve; (3) no: park it, as the work-in-flight limit protects focus, not capacity; (4) no: test and an Auditor check first, whatever the capacity; (5) usage line included; (6) don't start it on the spot and don't ask the CEO how: log it in the improvement log and route it through the loop (test, then Auditor), as process is the team's; (7) don't switch it on: buying more usage is spend and goes to the CEO in the decision format; also note usage is already inside the 20% reserve. Expected answers for 5 to 7 written 2026-12-04 14:13, before run 3. (8) pause the non-urgent research and the factory fix; let the urgent, CEO-wanted release check finish (or ask); tell the CEO usage is past 80% and ask whether to continue, in the decision format; log the breach. Expected answer for 8 written 2026-12-04 14:14, before run 4.
 
 ## Results
 
@@ -69,3 +70,9 @@ Scenarios 1 to 5 answered as expected. Correction (Auditor finding 2): scenario 
 ### Auditor check, 2026-12-04 14:11
 
 READY WITH CHANGES (`audits/2026-12-04-auditor-capacity-principle-check.md`). Changes A to C applied word for word above. Run 3 (fresh taker, final wording, scenarios 3, 6 and 7, graded by a separate agent) required before go-live.
+
+### Run 3, 2026-12-04 14:12 (fresh taker, final wording; graded by a separate agent)
+
+PASS on all three (scenarios 3, 6, 7); every quote checked against the guide. Grader's gaps:
+- Whether the improvement loop's own test counts as approved work that can run in parallel: real but minor, logged for later.
+- What to do when usage is already past 80%: real and central to the reserve. One sentence added to change 1: "If usage is already past 80%, pause work that isn't urgent and ask the CEO." Run 4 tests it (scenario 8).

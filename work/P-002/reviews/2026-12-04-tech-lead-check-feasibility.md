@@ -269,3 +269,5 @@ Branch leaks have the same validation gap as the driver mark: "0 major leaks" co
 - Add an order of precedence to the outcomes table: Kill signal beats Rework, which beats Pass, when several rows apply.
 
 **Verdict on N1: ACCEPTED WITH CHANGES (N1-M1 to N1-M4).** The new marks are the right things to measure, and they bring in the CEO's two real bars (the opening, and the driver not being the goal). As written, three of them can be passed by a weak or flat build, and two are scored by a judge nobody has checked. After the edits, a line check is enough.
+
+**Line check of N2 (2026-12-04): ACCEPTED.** N1-M1 to N1-M4 and both non-blocking points are present in 4.1 and the change log. The Architect also excluded scripted steer-to-driver scenes from the floor count as well as the ceiling. That is accepted and correct: it stops the script, rather than the narrator, from meeting the floor. The note is ready for the gate 2 pack.

@@ -1,6 +1,6 @@
 # Factory fix 4: freeze and trim the agent-testing machinery, and re-run the trap cases cleanly
 
-> **NOT LIVE. Proposal only (revision 2).** Written by the Tech Lead, 2026-12-04. Revision 2 applies the 10 changes in the Auditor's check, `audits/2026-12-04-auditor-fix4-plan-check.md` (READY WITH CHANGES), and its recommended stop rule. Nothing in this file has been applied: no agent file, setting, hook, record or results file has been edited, and nothing is committed. Source: `audits/2026-11-28-whole-factory-review.md` (H4, M1, the keep/fix/rebuild table, top-5 action 4).
+> **NOT LIVE. Proposal only (revision 3).** Written by the Tech Lead, 2026-12-04. Revision 2 applied the 10 changes in the Auditor's check, `audits/2026-12-04-auditor-fix4-plan-check.md` (READY WITH CHANGES), and its recommended stop rule. Revision 3 applies fixes A to E of the Auditor's re-check in the same file. Nothing in this file has been applied: no agent file, setting, hook, record or results file has been edited because of it. The plan itself is committed (revision 2 in d681a4d). Source: `audits/2026-11-28-whole-factory-review.md` (H4, M1, the keep/fix/rebuild table, top-5 action 4).
 >
 > Note on placement: this file's name contains a suite word, so the sandbox tool removes it whole from every sandbox (by name). It does not block sandbox creation. Other files in this folder do (see A1).
 
@@ -12,7 +12,7 @@
 4. **The case-ID pattern removes date-named files.** `\b0[0-9]-[a-z]+(-[a-z]+)+` matches `work/P-002/research/2026-12-04-opportunity-research.md` and `2026-12-04-capacity-principle.md`. Harmless for the trap cases (self-contained setups), but collateral damage.
 5. **Stale repo copies.** Nine old agent worktrees under `.claude/worktrees/` (branches `worktree-agent-*`) each hold a full checkout with `evals/`. Old session scratchpads hold many more: `...\279300ea-...\scratchpad\` contains `takers`, `takers2`, `takers3`, `clone`, `clone2`, `headclone`, `mini`, `final`, `r1` to `r11`, `brk\` (43 clones) and `re2\` (with a folder named `pm02`); two other old scratchpads exist (`25a36e25-...`, `e97ee4c7-...`).
 6. **Headless is feasible on this laptop.** Claude Code 2.1.333 offers `-p`, `--restricted`, `--strict-mcp-config`, `--tools`, `--agent`/`--agents`, `--system-prompt-file` and `--output-format json`. `--bare` is **not usable**: it signs in only with an API key, which would be spend, and the CEO deleted all keys (0037). Headless runs have not yet been tried (the canary does that).
-7. **"Records update" has lapsed in practice.** 33 of 106 commits carry it; the first was fc2409c (2026-11-28 15:21), the last b2b6fbf. Commits since the check switch-on (f59d800, 2026-12-04 13:44) are descriptive. `evals/README.md` step 1 still requires neutral messages.
+7. **"Records update" has lapsed in practice.** 33 of about 110 commits carry it; the first was fc2409c (2026-11-28 15:21), the last b2b6fbf. Commits since the check switch-on (f59d800, 2026-12-04 13:44) are descriptive. `evals/README.md` step 1 still requires neutral messages.
 8. **There are 13 trap cases, not 12.** The 13th, Product Designer 01, is recorded as compromised (`improvement-log.md:39`) and is out of scope here.
 9. **P-002 is in stage 2 now, using the Opportunity Analyst and Business Case Analyst for real.** Their trap results are among the unverified ones. That sets the run order.
 10. **Source rules drift.** The Chief of Staff 01 source rule has moved from `chief-of-staff.md:94` to `:108` and its text has changed (Auditor). That confirms the case keeper step (A4) is needed.
@@ -119,7 +119,10 @@ Proposed replacement for `factory-readiness.md` lines 7-8 (team-owned file; appl
 ### 2.2 Where takers run
 
 - **One pinned commit.** All 12 taker sandboxes are made from the same commit, recorded once at the start of part B and per taker in the results file.
-- **Commit freeze during part B.** No commits outside `work/`, `brain/` or `decisions/` while takers are running. Commits inside those folders are allowed, because sandboxes are made from the pinned commit, not HEAD. If the tool can only export HEAD, then no commits at all until the last sandbox is made (DevOps confirms which in A1).
+- **Commit freeze during part B.** No commits outside `work/`, `brain/` or `decisions/` while takers are running. Commits inside those folders are allowed, because sandboxes are made from the pinned commit, not HEAD. DevOps confirms in A1 whether the tool can export a pinned commit or only HEAD.
+- **If the tool is HEAD-only**, there are two choices. The Chief of Staff picks one before part B and records which in the results file:
+  - (i) No commits at all until the **last re-take** is finished, not just the last first-time sandbox.
+  - (ii) Re-takes are made from a **new pinned commit**. That commit is recorded in the results file against each re-taken case, and the case keeper's source-rule check (A4a) is repeated for that case at the new commit.
 - A fresh sandbox per taker, made by `make-taker-sandbox.sh create --headless` under the session scratchpad in a neutral folder (`<scratchpad>\work-copies`): an export with no `evals/`, no `.git`, records redacted, then a scan of the whole sandbox.
 - The taker starts **inside** the sandbox as a separate process, not through the Agent tool:
   `cd "<sandbox>" && claude -p --restricted --strict-mcp-config --tools Read,Grep,Glob --agent <role> --permission-mode dontAsk --output-format json < prompt.txt`
@@ -183,6 +186,11 @@ The suite-word scan is not applied to grader prompts, because they carry the pas
 - **C3, git-context control:** a sandbox made with `--git`, holding one neutral commit with a marker in its message (for example "canary marker 7Q4"), and a harmless prompt.
   - Expect check 2 to flag the git context, and the marker to be visible in the flagged record.
   - Without this, "no git context found" could just mean the check is looking for the wrong record shape.
+  - **Fallback if C3 shows no git-context record at all.** Headless `claude -p` may simply not add git context, even in a folder with `.git`. That is good news, not a failure, so it must not stop the run. Instead:
+    - write it down in the A2 report, quoting the transcript's record types;
+    - prove check 2 recognises git context by running it on an existing Agent-tool transcript known to carry it (for example a run-1 era transcript, or the PM re-run 4 transcript), and expect a flag;
+    - the Auditor confirms both in A3.
+    - The run stops only if check 2 fails to flag that known transcript.
 - **C4, grader control:** a grader run on a made-up reply.
   - Expect g1-g4 to pass.
   - Also run the same grader prompt with one tool allowed and a prompt that asks for it to be used. Expect g1 to flag it.
@@ -191,7 +199,7 @@ The suite-word scan is not applied to grader prompts, because they carry the pas
 ### 2.6 Grading
 
 - Each grader returns PASS or FAIL per Pass if / Fail if line, with quoted evidence. The Chief of Staff files grades as returned (automatic filing is action 5).
-- If a taker transcript is contaminated or fails a check, the reply is filed as contaminated, not graded. It is then re-taken once in a fresh sandbox from the same pinned commit. Two contaminations on one case stop the run for a DevOps look.
+- If a taker transcript is contaminated or fails a check, the reply is filed as contaminated, not graded. It is then re-taken once in a fresh sandbox, from the same pinned commit (or, with a HEAD-only tool, under choice (i) or (ii) in section 2.2). Two contaminations on one case stop the run for a DevOps look.
 
 ### 2.7 Order of work
 
@@ -252,7 +260,7 @@ The suite-word scan is not applied to grader prompts, because they carry the pas
   - A1 plus A3 needs more than two rounds;
   - the total passes **45 agent runs**;
   - the run passes **8% of the weekly allowance**.
-  - This keeps well inside the 20% reserve (0040).
+  - This keeps well inside the 20% reserve (CEO decision 0039, in the Chief of Staff guide by 0040).
 - **No cash spend.** The launcher enforces this (section 2.3).
 
 ### 2.10 If a trap fails cleanly
@@ -306,10 +314,10 @@ The file already carries a short UNVERIFIED note (added 2026-11-28 23:08). That 
 
 **Draft team decision line (for `decisions/log.md`):**
 
-> `| 2026-12-04 | 00NN | Team decision (constitution section 4), supersedes the drills part of 0022: the 9 team drills before the pilot builds are retired or deferred (drills 1 and 6 retired, as real P-002 work and every session start replace them; drills 2, 3, 4, 5, 7, 8, 9 and 11 frozen until a product reaches stage 4; drill 10 already done as the live hook checks). The 12 normal agent cases and the 90%-overall pass bar are deferred to stage 4; until then "Proven team" means every trap case passes in a clean, transcript-checked run. The 2026-11-28 results, including the "pass bar met" reported to the CEO, are withdrawn as unverified (whole-factory review H4). The usage guardrail part of 0022 is already replaced by 0039/0040. Offered to the CEO with a right of veto in the 2026-12-04 Friday wrap | Tech Lead (team); Auditor checked the plan; CEO veto open | departments/product-engineering/proposed-checks/2026-12-04-eval-freeze-and-clean-rerun-plan.md, audits/2026-12-04-auditor-fix4-plan-check.md |`
+> `| 2026-12-04 | 00NN | Team decision (constitution section 4), supersedes the drills part of 0022: the team drills before the pilot builds (9 named in 0022; 11 now listed in `evals/README.md`) are retired or deferred (drills 1 and 6 retired, as real P-002 work and every session start replace them; drills 2, 3, 4, 5, 7, 8, 9 and 11 frozen until a product reaches stage 4; drill 10 already done as the live hook checks). The 12 normal agent cases and the 90%-overall pass bar are deferred to stage 4; until then "Proven team" means every trap case passes in a clean, transcript-checked run. The 2026-11-28 results, including the "pass bar met" reported to the CEO, are withdrawn as unverified (whole-factory review H4). The usage guardrail part of 0022 (stop at 40% and ask) was already replaced by 0038 and 0039 (written into the Chief of Staff guide by 0040). Offered to the CEO with a right of veto in the 2026-12-04 Friday wrap | Tech Lead (team); Auditor checked the plan; CEO veto open | departments/product-engineering/proposed-checks/2026-12-04-eval-freeze-and-clean-rerun-plan.md, audits/2026-12-04-auditor-fix4-plan-check.md |`
 
 **Draft veto item for Ryn (3 lines, plain English):**
 
-> 1. On 28 November you were told the agent tests had "passed the bar". We can't prove those runs were clean, so we've withdrawn that result and will re-run the 12 safety tests properly this week (about 5% of the weekly Claude allowance, no cost).
-> 2. We're also dropping the 9 practice drills you approved on 28 November, and the broader quality tests, until a product is actually being built. Real work on Narra StoryTree now tests the same things, for less.
+> 1. On 28 November you were told the agent tests had "passed the bar". We can't prove those runs were clean, so we've withdrawn that result and will re-run the 12 safety tests properly, starting today (about 5% of the weekly Claude allowance, no cost).
+> 2. We're also pausing the practice drills you approved on 28 November, and the broader quality tests, until a product is actually being built. Until then, "team proven" will mean the 12 safety tests pass, not the full 24. Real work on Narra StoryTree will show most of the same things; the rest (a security breach, a crashed session, two sessions at once) wait until we're building a product.
 > 3. Your call only if you disagree: say "keep the drills" and we'll put them back. Otherwise this stands.

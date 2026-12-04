@@ -1,14 +1,16 @@
-# P-002 proof of concept: scope and cost, revision 4.2 (after the CEO's ideation)
+# P-002 proof of concept: scope and cost, revision 4.3 (after the CEO's ideation)
 
 - **Owner:** Tech Lead. **Date:** 2026-12-04, time: set by Chief of Staff.
-- **Status:** revision 4.1 is committed (9940a19); revision 4.2 is not yet committed.
+- **Status:** revision 4.2 is committed (5e99ad6); revision 4.3 is not yet committed.
 - **Checkers:** Architect (re-check of 4.2), then the Auditor, who re-reads sections 1b and 4b only.
 - **Amends** `research/2026-12-04-memory-coherence-feasibility.md` (revision 3, accepted). Anything not changed here stands as written there.
 - **Process freeze (0042):** exception (c), item P-002, logged in `improvement-log.md`.
 - **Supersedes:** where the numbers in `criterion-1-rejudge.md` (revision 2) differ from **section 1b here**, section 1b applies. The Analyst is asked to record agreement in one line.
 - **Read in full:** `brief.md` (to the CEO's 16:21 entry), revision 3, `criterion-1-rejudge.md` (revision 2), the Architect's check of 4.0 and re-check of 4.1, the Auditor's final check, `gate-2-pack.md`, `ceo-design-notes.md`, `improvement-log.md`. **Not opened:** `opportunity.md`, `business-case.md`, `design-outlook.md`.
 
-> **Revision 4.2** applies:
+> **Revision 4.3** applies the Architect's re-check of 4.2 (`reviews/2026-12-04-architect-poc-revision-4-2-recheck.md`), all 5 changes. Blocking 1: a fixed typical-user protocol for the scripted chatbot run. Non-blocking 2 to 5: Narra's "story so far" note uses the main path only, paid from step 3's slack; the chance of a pass with no real preference is somewhat above 1 in 4, and the page asks "did you recognise either?"; "journey lost, late chapter won" is reported by name as a split; the 0037 note is removed (the Chief of Staff takes it to the CEO).
+>
+> **Revision 4.2** applied:
 > - **Architect re-check, all 8 changes:**
 >   - Blocking 1: the craft sets are now moot, because "craft picked" is removed (Auditor 10).
 >   - Blocking 2: the tester protocol is set (section 4b).
@@ -82,8 +84,14 @@ To answer the second, 5 outside adults each steer Narra and their own chatbot fo
 - Each tester reads, blind and in random order, the same matched excerpt from **two full-length scripted runs on script B's seed**:
   - Narra, run 1;
   - a chatbot driven like a typical user, with no Narra foundation.
-- The excerpt is scene 40 of 60, about two-thirds through. Each comes with the same-length, factual "story so far" note, written by the same judge model, with the same instruction, from that run's own earlier scenes.
-- Question: **"Which would you keep reading?"**
+- **Typical-user protocol for the chatbot run.** The non-builder author writes it in step 0, and it can't be tuned afterwards. It fixes:
+  - the opening prompt, as a typical user would write it from B's seed, with no world or character set-up;
+  - what is typed each turn: B's main-path moves in plain words, plus "continue";
+  - which product and model are used;
+  - no rewinds, because Narra's excerpt is from the main path too.
+- **The excerpt is scene 40 of 60**, about two-thirds through. For the chatbot, scene 40 is its 40th story reply. Both excerpts are cut to the same word count at a paragraph end, with formatting stripped.
+- **"Story so far" note:** each excerpt comes with a same-length, factual note, written by the same judge model with the same instruction, from that run's own earlier scenes. Narra's note uses **main-path scenes only**, never abandoned branches. The notes are paid from step 3's slack (pennies).
+- Questions: **"Which would you keep reading?"** and **"Did you recognise either?"** The answers to the second are reported.
 - **Won / lost / level** as in part A.
 - The judge's contradiction count for both full runs is shown alongside, for information.
 
@@ -97,12 +105,12 @@ To answer the second, 5 outside adults each steer Narra and their own chatbot fo
   - A won and B not lost; or
   - A level and B won.
 - **Kill criterion 1 hit:** anything else. This includes A lost, both A and B level, and C behind.
-- The CEO can overrule (0037). Note: 0037 says he may overrule "at gate 2", but criterion 1 is now settled at gate 3.
+- **"Journey lost, late chapter won"** is the result the CEO predicted at 16:21. It counts as a hit, but it is reported to him by name as a **split**, so he can use his overrule with the facts in front of him.
 
 **Why I tightened the Chief of Staff's design:** a journey win doesn't count if testers clearly prefer the chatbot's late chapter. The CEO's point at 16:21 is that chatbots fail late; a short-session win that collapses late is not a clear reason.
 
 **Stated plainly:**
-- If the testers had no real preference, A and B together would still pass about 1 time in 4. Five people is directional evidence, not proof of a market.
+- If the testers had no real preference, A and B together would still pass **somewhat more than 1 time in 4**. The same people read B straight after A and may recognise the prose style, so the two parts aren't independent. Five people is directional evidence, not proof of a market.
 - Craft "picked" is removed from the rule (Auditor 10). It tests a feature, not a reason to choose Narra, and craft already has its own checks (row 8).
 
 **Why this is fair to both sides (for the CEO):**
@@ -209,7 +217,7 @@ Each script now has a seed of 2 to 4 incomplete sentences, plus an onboarding an
 | 0 Build | £0 | £0 | Seeds, sheets, switch events, branch plants, craft-lock rules and the term list written. Stand-in rewind and revive with no leak. PLOT's and Noval's terms and Noval's UK price checked. Hosting confirmed at £0 |
 | 1 Smoke | £3.50 to £5 | £5 | Plus one rewind and one revive with 0 leaks; attempts 3 → 2 |
 | 2 Rehearsal (A) | £13 to £18 | £20 | All checks; tuning rounds capped at 12. The scripted chatbot run is done by QA at £0 |
-| 3 Scored (B) | about £24 | £30 | No fixing. Includes scoring of the chatbot run, PLOT and Noval. About £6 slack |
+| 3 Scored (B) | about £24 | £30 | No fixing. Includes scoring of the chatbot run, PLOT and Noval, and the two late-book notes. About £6 slack |
 | 4 Journey and late-book read | about £1 | £5 | Only if step 3 has no coherence kill. At least 5 testers complete it, or stop at day 4 and report |
 | **Planned (AI)** | **£41.50 to £48** | **£60** | Plus Noval, up to £8, if the CEO buys it with the step 3 release |
 | If needed: 2Q | £17 to £18 | £20 | Only if step 2 fails |

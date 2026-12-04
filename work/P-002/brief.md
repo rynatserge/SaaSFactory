@@ -25,3 +25,16 @@ A **reading** experience, not a game or role-play. The CEO rejected the RPG and 
 ## Status of material
 
 The CEO's earlier prototypes and trials are directional, not canon. This brief is his current description; details beyond it go to him to confirm.
+
+## Ideation session, 2026-12-04 (from 15:38, CEO and Chief of Staff)
+
+### CEO, 15:49 (verbatim)
+
+> in the late 1980s I loved Fighting Fantasy and Choose Your Own Adventure books. It started a lifelong love of reading and many moments curating characters and stories in my head. I nevr had the patience or talent to write. But I believe most people who love to read, dream of curating their own stories. Storytree is an app/platform that lets you take those embryonic ideas for a character or plot or world and guide you to a point of clarity where the scene can be written, in the style of your favourite authors with a level of skill and finesse of a ghost writer. From the opening you a guiding and guided to develop the story, the characters, the plot points, locations and more. The story grows and branches, if you want to go back and down a different branch then you can. So if you want to be part of an epic adventure like frodo or fall in love this summer with the stable boy, or flex your muscles like reacher then all you need to do, is tell narra and together grow your story tree
+
+### Open points raised by this (Chief of Staff, for the CEO to settle)
+
+1. Going back down a different branch vs the 14:37 description ("once locked, it's canon"). Which holds, or how do both?
+2. The reader now brings their own seed (a character, plot or world), not only the books they love.
+3. The genres are wider than thrillers: epic fantasy, romance, action.
+4. "In the style of your favourite authors": fine as a feature; marketing must not use living authors' names. Note for later (gate 3), not a blocker.

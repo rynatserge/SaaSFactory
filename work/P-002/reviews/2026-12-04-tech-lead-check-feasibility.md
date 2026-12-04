@@ -200,3 +200,5 @@ Checked: change-log row S1, sections 1, 4.2, 5.4 and 6. The pass marks and outco
 - The 10-working-day hard stop should exclude days spent waiting for a tranche decision, or say that it includes them.
 
 **Verdict on S1: ACCEPTED WITH CHANGES (M1 to M3).** Staging does not weaken any pass mark. M1 restores the kill path and M2 keeps the hidden-script protection intact across a Rework. After those edits, a line check is enough.
+
+**Line check of M1 to M3 and L1 to L3 (2026-12-04): ACCEPTED.** The kill signal is restated and reachable (4.1). The script C and freeze rules are in 4.2, and the frozen record is checked by the Tech Lead as checker, with the Architect and Builder as makers. "Step" naming is consistent, and "stage 3" now means only the pipeline stage. The split of each tranche between the two provider accounts adds up (£6 + £19 = £25). The rival play-through starts in step 2 and is scored only by the frozen judge. Days waiting for the CEO pause the 10-day clock. Reporting a step 2 stop as Rework under the catch-all is accepted, since the CEO keeps the kill decision at gate 3. The note is ready for the gate 2 pack.

@@ -47,9 +47,9 @@
 - **A. Journey:** they steer Narra and their own chatbot for about 8-10 scenes each, then answer "Which would you rather keep going with?"
 - **B. Late-book read:** they read, blind, a chapter two-thirds through (scene 40 of 60) from the full-length Narra and chatbot runs, then answer "Which would you keep reading?"
 - **Narra wins a part only if 4 or 5 of the 5 choose it.** 3 to 2 counts as level.
-- **Criterion 1 passes** if Narra isn't behind on the blind book read, and either it wins the journey without losing the late chapter, or it's level on the journey and wins the late chapter. **Anything else comes to you as "kill criterion 1 hit".** You can still overrule (0037).
+- **Criterion 1 passes** if Narra isn't behind on the blind book read, and either it wins the journey without losing the late chapter, or it's level on the journey and wins the late chapter. **Anything else comes to you as "kill criterion 1 hit".** If Narra loses the journey but wins the late chapter (the result you predicted at 16:21), that comes to you by name, as a split, so you can judge it.
 
-**Why it's fair (your 16:21 point):** the chatbot gets a real person prompting their own way, because that's what readers actually do, so your guided opening is part of what's tested. The short session favours the chatbot; the late chapter favours whichever holds together. **Stated plainly:** with only 5 people, it could pass by luck about 1 time in 4. It's a direction, not proof of a market.
+**Why it's fair (your 16:21 point):** the chatbot gets a real person prompting their own way, because that's what readers actually do, so your guided opening is part of what's tested. The short session favours the chatbot; the late chapter favours whichever holds together. **Stated plainly:** with only 5 people, it could pass by luck somewhat more than 1 time in 4. It's a direction, not proof of a market.
 
 **Testers' privacy:** the team writes the invitation and privacy notice and you forward them, so no names or contact details reach us. We keep only each tester's code, their idea and their answers, deleted within 30 days of the gate 3 report, and at most 90 days after collection.
 
@@ -71,6 +71,8 @@
 ## Your decisions now
 
 **Gate 2: go (to the proof of concept), kill, or rework?**
+
+A go also moves your right to overrule criterion 1 (0037 says "at gate 2") to gate 3, where the test settles it.
 
 With a go:
 

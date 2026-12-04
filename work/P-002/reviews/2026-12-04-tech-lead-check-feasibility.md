@@ -133,3 +133,42 @@ With T1 to T6 fixed, the test is sound and fair. T7 to T10 are strongly recommen
 | `departments/product-engineering/gates.md` | Gate 2 and gate 3 sections only |
 
 Outside sources fetched today: arXiv 2608.08160, 2603.05890, 2504.11900; AI Dungeon/Voyage help pages on forgetting, the memory system and context composition; Friends & Fables help article 4035786 (could not be read).
+
+---
+
+## 9. Re-check of revision 2 (2026-12-04)
+
+The whole revised note was read again, including the change log, and its new cost working was reworked independently using the Analyst's prices.
+
+### 9.1 Changes C1 to C8
+
+| # | Applied? | Check |
+| --- | --- | --- |
+| C1 | **Yes** | Ratios against the Analyst's baseline now 2.4x (budget) and 2.5x (quality), matching my working. The lean design comes out at 1.7x / 1.8x; I reworked set-up A lean and got about $0.0022 per turn, as stated. Heavy-play caps (about 1,000 turns full, 1,500 lean, for £2.50) are right. "Quality tier is over at every level" is right: even lean B at light play is $4.03, above both $3.90 and $3.33. |
+| C2 | **Yes** | The cached whole-transcript working checks out. Per-turn crossover is at about turn 110 (full) and 70 (lean), and the cumulative crossover is at about turn 220 and 135; I got the same. The note now argues for memory on long-lived stories, a hard size ceiling and the full-price resend after each break, not on short-story cost. This is a more honest case. |
+| C3 | **Yes** | Held-out script B written and kept by QA or the PM; judge measured on its recall and false flags plus 9 of 10 planted contradictions; ledger from the transcript only; same narrator model for every system; numeric speed and cost limits; pre-registered outcomes. One deliberate difference on T4, ruled on below. |
+| C4 | **Yes** | Fresh-process reload scored on the reload turns, the rule for excluding turns that stop making sense, an independent prose rater, and the rival play-through and blind read. |
+| C5 | **Yes** | The adversarial qualifier is in sections 1, 2.4, 5.1 and the sources. |
+| C6 | **Yes** | Six actions, not four; quotes now use the verified wording; ConStory venue marked unverified; GPT-4o caching at 50%; the Friends & Fables capture method is stated, and a browser check is required before quoting it at gate 2. |
+| C7 | **Yes** | The mismatch is documented and fixed in the baseline only, otherwise module 7 is left as written. Correct for a fair baseline. |
+| C8 | **Yes, with one small slip** | The calls and the dollar subtotals add up (scored $30 to $55, development $80 to $100, total $110 to $155, or £80 to £115). But the stated range is "£60 to £150", and the £60 lower end is below the note's own minimum of about £80. Say **"about £80 to £150"** in sections 1 and 5.4 (R2). The £150 cap and the stop-and-report at £100 are unchanged. |
+
+The new riskiest assumption is right and I endorse it: **"a budget-tier narrator holds coherence given a good story record"**. It follows from the corrected cost work, it makes kill criteria 1 and 3 one test, and the cost guardrail in the test enforces it. Running the quality tier only when the budget tier fails, to tell a model gap from a design gap, is sensible and keeps spend down.
+
+### 9.2 Ruling on "no worse" against the whole-transcript baseline
+
+**Ruling: accepted, on one condition (R1).**
+
+The Architect's reasoning holds. At 100 turns the whole transcript is fully in view and at its best, and the corrected cost work shows it is also cheap at that length. Narra's advantage is designed to appear beyond the length the test covers: no size limit, lower cost after about 200 turns, and no full-price resend on every return. Demanding a strict win at the baseline's best length could kill a design that wins where it matters. The absolute thresholds still apply in full, so "no worse" cannot let a weak build through: the candidate must still score 0 major contradictions, 3 or fewer minor, 9 of 10 probes, and so on. The "1 below on each measure" tolerance is acceptable for the same reason.
+
+**What loosening it removes, and the condition.** With a tie allowed against baseline (a), nothing in the pre-registered outcomes now requires the candidate to be *better than anything a player can buy*. Beating module 7 only shows we beat the CEO's prototype. Kill criterion 1 is about rivals, and the Analyst's point is that the difference must be visible. The rival play-through and the blind read are in the note, but they don't count towards pass or fail. So:
+
+- **R1 (condition of this ruling).** Add the rival comparison to the pre-registered outcomes. **Pass** also requires: (a) on the rival transcript(s), scored by the same judge over the same turns (excluding turns the rival's free tier blocked), the candidate's run has fewer major-plus-minor contradictions than each rival; and (b) in the blind read, the reader picks the candidate as keeping the story straighter than the rival in a majority of excerpts. If the candidate passes everything else but not this, the result is **Rework** and goes to the CEO as "coherent, but not visibly better than rivals" (kill criterion 1 leaning hit). If no rival's terms allow the play-through, say so in the gate 3 pack, and Pass rests on the blind read against baseline (a) alone, flagged as weaker evidence.
+- **Recommended, not a condition:** report the 200-turn stretch result for candidate against baseline (a) next to the pass/fail. It is the only evidence for the "wins beyond 100 turns" claim the ruling relies on.
+- **Small gap in the outcomes table:** results not listed (for example, budget tier meets every threshold but misses the cost limit) need a home. Add: "Any result not listed above is Rework, called by the Tech Lead and Architect together and reported to the CEO."
+
+### 9.3 Final verdict
+
+**Changes still needed: two small edits (R1 and R2), plus the one-line outcomes catch-all.** Everything else is accepted. None of these changes the conclusions, the difficulty rating, the effort or the spend cap. Once the lines are in, the note is **ACCEPTED** for the gate 2 pack. A line check by the Tech Lead is enough, with no full re-review.
+
+**Proof-of-concept view (unchanged, updated for revision 2):** required. It must show that a budget-tier narrator with an automatically kept story record meets the absolute thresholds on a hidden script, is no worse than the whole transcript and better than module 7 and a rival, at £2.50 or less per typical player-month. About 2 weeks elapsed, 8 to 12 agent-days, hard stop at 10 working days. AI spend about £80 to £150, with a £150 cap and a stop-and-report at £100 (CEO decision at gate 2).

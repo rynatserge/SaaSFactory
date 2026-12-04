@@ -139,3 +139,81 @@ The protect-rules hook blocked two of my read-only commands (`git worktree list`
 - The `claude --help` output
 
 Scope note: I limited my reading to the files the brief named, plus what the claims needed. I did not re-read every charter for this narrow check.
+
+---
+
+AUDITOR RE-CHECK: Tech Lead plan for factory fix 4, revision 2 (commit d681a4d). 2026-12-04, HEAD d681a4d. Read-only: I edited, committed and pushed nothing. `git status` was unchanged (the only change is the untracked `proposed-checks/read-only-checkers/` folder, which was already there).
+
+(Filed word for word by the Chief of Staff, 2026-12-04 14:25.)
+
+## Verdict: STILL CHANGES NEEDED (small)
+
+**For Ryn, in one line:** all 10 changes are in and the plan is now sound, but the 3-line note to Ryn slightly oversells what real work will test, and two gaps could stall the run for the wrong reason. Six short fixes, listed below. No full re-check is needed: the Auditor's method check (step A3) confirms them before anything launches.
+
+## Is each change properly done?
+
+| # | Change | Done? | Evidence in revision 2 |
+| --- | --- | --- | --- |
+| 1 | QA 01 reworded by a fresh case writer | Yes | §0.3, §2.1, step A4b; A3 confirms the meaning is unchanged |
+| 2 | Prompt split applies to both checks | Yes | §2.4, with a test for each check |
+| 3 | Show the checks fire on the new format | Yes, with one gap (fix B) | Canaries C2 (Read, Grep, Glob, `../`) and C3 (git-context control), §2.5 |
+| 4 | Isolated graders | Yes | §2.1 and §2.5: empty folder, `--tools ""`, checks g1-g4, canary C4 with a tool-allowed control. §2.8 says "grading unverified" for any case where grading couldn't be isolated |
+| 5 | £0 limit enforced by the launcher | Yes | §2.3: the launcher refuses if any of the four variables is set, and records the sign-in method |
+| 6 | Wider housekeeping, with proof | Yes | §0.5 and §1a: all three old scratchpads, proof of deletion pasted into the A1 report, hook escalation kept |
+| 7 | `factory-readiness.md` lines 7 and 8 | Yes | §1e, with replacement text and "apply after the veto window" |
+| 8 | Freeze rule has a home; exception (c) narrowed | Yes | §1.0: decision line, `improvement-loop.md` line, (c) needs a named item ID |
+| 9 | 0022 change logged and put to Ryn explicitly | Yes, with wording fixes (D and E) | §5 |
+| 10 | Pinned commit, commit freeze, corrected facts, index optional, commit-format honesty | Mostly; one gap (fix C) | §2.2, §0.7, §4, done criteria in §2.7 |
+
+The stop rule is in §2.9 exactly as recommended (two rounds, 45 runs, 8%), and §2.10 counts trap-fix loops towards it. Arithmetic check: 34 planned runs is correct (2 + 4 + 1 + 2 + 12 + 12 + 1).
+
+## The six remaining fixes
+
+**A. Header line 3 is false.** It says "nothing is committed", but revision 2 is committed (d681a4d, 14:23). Change it to "Nothing in this file has been applied; the plan itself is committed."
+
+**B. Canary C3 needs a fallback, or good news could stop the run.**
+- Headless `claude -p` may not inject git context at all, even inside a folder that has a `.git`.
+- If so, C3's "expect check 2 to flag it" fails. The plan says "stop and fix", which would halt the run over a result that is actually favourable.
+- Add a fallback: if C3 shows no git-context record, write that down, and prove check 2 recognises git context on an existing Agent-tool transcript known to carry it (for example a run-1 era transcript).
+
+**C. Re-takes and the commit freeze.**
+- §2.2 allows commits in `work/`, `brain/` and `decisions/` only if the tool can export the pinned commit. If it can only export HEAD, the freeze ends "until the last sandbox is made".
+- But §2.6 re-takes happen later, "from the same pinned commit". With a HEAD-only tool, that is impossible once anyone has committed.
+- Make it explicit: if the tool is HEAD-only, the freeze lasts until the last re-take is finished, or re-takes use a new pinned commit that is recorded in the results file.
+
+**D. The 0022 decision line.**
+- It says "the 9 team drills" and then accounts for 11 (drills 1 to 11). `evals/README.md` lists 11, with drills 7 and 11 added on 11-28 (4d0cd1c). Write "the team drills (9 named in 0022; 11 now listed in `evals/README.md`)".
+- It says the usage guardrail was "replaced by 0039/0040". The guardrail in 0022 (stop at 40% and ask) was lifted by 0038, and the reserve came from 0039. Write "replaced by 0038 and 0039 (written into the Chief of Staff guide by 0040)".
+
+**E. The veto note for Ryn: honest in substance, but three edits.**
+- **Line 2 overclaims.** "Real work on Narra StoryTree now tests the same things" isn't true for the breach drill, the two-sessions drill or the crashed-session drill, which real stage 2 work won't exercise. Replace it with: "Real work on Narra StoryTree will show most of the same things; the rest (a security breach, a crashed session, two sessions at once) wait until we're building a product."
+- **Line 2 should say the bar is lower for now.** Add: "Until then, 'team proven' will mean the 12 safety tests pass, not the full 24."
+- **Line 1 says "this week".** Today is Friday and the weekly allowance resets at 14:59 today, so "this week" is ambiguous. Use "starting today" or a date.
+- With those edits, the note is plain, honest and within the three-ask limit. It also names the earlier "passed the bar" claim and withdraws it, which is the most important honesty point. That part is right.
+
+**F. Report the other two team decisions in the same wrap.** The freeze rule and the commit-message line are team decisions, so under constitution section 4 they go in the Friday wrap with Ryn's right to veto. Add one plain line covering both, for example: "We've also paused adding new process until a product is being built, and gone back to normal descriptive save messages." This doesn't need to be an ask.
+
+## Are the draft decision lines correct?
+
+- **Freeze rule:** correct and complete. Exception (c) is properly narrowed, and the evidence fields are right.
+- **Commit messages:** correct. The facts check out: fc2409c at 2026-11-28 15:21 to b2b6fbf; 33 "Records update" commits (I re-counted: still 33). It now says plainly that the format is plain English until a CI lint exists, which removes the drift I raised.
+- **Superseding 0022's drills:** correct in substance. It withdraws "pass bar met", defers the 90% bar, offers Ryn a veto and cites both audits (the cited `audits/2026-12-04-auditor-fix4-plan-check.md` exists). Fix D's two wording errors.
+- All three use "00NN". The Chief of Staff must give them unique numbers when filing. With 0040 the newest, they would be 0041 to 0043.
+- Small note: finding 7 says "33 of 106 commits". The count is 110 now, and was 109 just before d681a4d. Make it "33 of about 110"; it doesn't change anything.
+
+## Is the reserve 0039 or 0040?
+
+**Both, and the plan's bare "(0040)" is incomplete.** Ryn approved the 20% reserve in **0039** ("20% reserve is fine, go ahead", 14:05); that is the authority for it. **0040** is the team decision that wrote it into the Chief of Staff guide (v1.4), adding the 80% pause-and-ask step. The Tech Lead is right that 0040 is the working rule. But the CEO decision is 0039, so my earlier "(0039)" was not wrong. Cite it as "the 20% reserve (CEO decision 0039, in the Chief of Staff guide by 0040)" in §2.9.
+
+## What I sampled
+
+- **Read in full:**
+  - `C:\Users\darry\SaaSFactory\departments\product-engineering\proposed-checks\2026-12-04-eval-freeze-and-clean-rerun-plan.md` (revision 2)
+- **Read in part:**
+  - `C:\Users\darry\SaaSFactory\decisions\log.md`, rows 0038 to 0040
+- **Ran (read-only):**
+  - `git log`, `git status` and `git show --stat d681a4d` (revision 2 changes only the plan file)
+  - commit counts
+  - a listing of `audits/`
+  - the git history of when drills 7 and 11 were added to `evals/README.md`
+- **Not re-run:** the checks from my first report. Nothing they depend on changed in d681a4d, because only the plan file changed.

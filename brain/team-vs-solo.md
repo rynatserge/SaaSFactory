@@ -13,4 +13,4 @@ The Chief of Staff logs every row honestly, including its own mistakes. The CEO 
 
 | Session | CEO time | Mistakes the CEO caught | Usage (session / week) | Output | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-04 15:37 lead | (open) | None so far | Not read yet | Narra ideation: product description, version split, gate 2 effect (`work/P-002/brief.md`) | Chief of Staff self-corrected "player" to "reader" before the CEO did |
+| 2026-12-04 15:37 lead | (open) | 1: the Chief of Staff framed the promise around the finished book; the CEO corrected it to the journey (16:11) | Not read yet | Narra ideation: product description, version split, gate 2 effect (`work/P-002/brief.md`) | Chief of Staff self-corrected "player" to "reader" before the CEO did |

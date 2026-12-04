@@ -85,3 +85,16 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 
 - Kill criterion 1 ("no clear reason to choose Narra"): moves from "unclear, leaning hit" to **"clear reasons on paper; demand still unproven"**. The proof of concept's blind read against PLOT is still the real test.
 - The proof-of-concept test must change to match: the reader's own seed, craft suggestions, and going back down a branch. The Tech Lead re-checks scope and cost before gate 2 is put again.
+
+### CEO, 16:00 (verbatim; own block added 16:11 so checkers can trace it)
+
+> and download to kindle etc
+
+### CEO, 16:11 (verbatim), after the rivals re-check
+
+> all fair ad i may buy from noval. But i want to make sure you understand the joy is in the journey, the curation. Coming up with a character, seeing the situation turn real. The ebook is an outcome. And i agree ai books are not popular yet but... i bet anthropic openai and otehrs see a lot of people try to do it within the chat llm
+
+- **Correction to the Chief of Staff's promise line:** the product is the journey (shaping a character, watching the situation become real), not the finished book. The ebook is an outcome. "I finally read the book I've always imagined" over-weights the outcome and is withdrawn; a journey-first line is to come.
+- **Effect on the test:** comparing finished books against a one-shot book maker tests the outcome only. The journey must be tested too, and the closest substitute for the journey is a person steering a general chatbot.
+- **CEO's demand hypothesis:** many people already try this inside general AI chat. Public usage studies may support or refute it; to be checked.
+- Noval purchase: the CEO "may buy". Not yet a decision; it comes with the step 3 release.

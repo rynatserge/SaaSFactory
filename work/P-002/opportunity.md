@@ -20,7 +20,7 @@
 | 3 | AI cost per active player above 30% of a realistic monthly price | **Not hit, on tighter conditions.** Hit on quality or premium narrators at £9.99 | Mixed | With good memory, a budget narrator fits for light and typical players, but heavy play needs a cap of about 900 to 1,500 turns a month or a dearer tier. Quality and premium narrators go over at every level of play. **Turn-based caps superseded:** see the per-novel note at the top of "Kill criterion 3" below. |
 | 4 | UK online-safety duties cost more than a small team can carry | **Not hit today; likely not hit in 2027 if adults-only, no sharing, no sexual content** | Mixed | Government plans (July 2026): illegal-content duties for all chatbots, no sexual content for under-18s, and required breaks for under-18s. No regulations found laid as of today. Cost rises sharply if Narra serves under-18s. |
 
-> **Criteria 1 and 2 were re-judged against reading-product rivals in Revision 2 (end of this file). Those verdicts replace the rows above for 1 and 2.** Criteria 3 and 4 are unchanged here; the Architect is re-checking cost shape.
+> **Criteria 1 and 2 were re-judged against reading-product rivals in Revision 2 (end of this file). Those verdicts replace the rows above for 1 and 2.** Criterion 1 is now **unclear, leaning hit (weak)**, judged directly against PLOT. Criterion 2 is **not hit (strong)**. Criteria 3 and 4 are unchanged here; the Architect is re-checking cost shape.
 
 **What would flip them.** Criterion 1 becomes "not hit" only if the proof of concept passes, including the blind "can a person see the difference" read against a rival. Criterion 3 becomes "hit" if the proof of concept shows that only a quality-class narrator holds the story together.
 
@@ -28,7 +28,18 @@
 
 ## Who has the problem, and how many
 
-**The problem.** Adults who enjoy stories want to *play* one: a story that follows their choices, keeps its facts straight over weeks, and moves the plot along. Today's AI story apps forget, contradict themselves and stall (see Demand signals). The CEO hit the same wall in his own trials. **CEO direction (to confirm).**
+**The problem, reader-framed (current).** Adults who love a kind of book, such as airport thrillers, want a novel that is *theirs*: in their taste, about a character they shaped, going where they steer it, without writing a word (the CEO's brief). Today they choose between:
+- a book that is the same for everyone (paperbacks, Kindle+);
+- pre-written branches (Choices, Choice of Games);
+- other people's stories (Wattpad);
+- a general chatbot that loses the thread over a long story (the CEO's trials, **CEO direction, to confirm**);
+- small new AI apps such as PLOT, which promise the same thing but end whenever the reader stops, not as a book.
+
+**Evidence strength: weak.**
+- What is evidenced: adults pay for steerable fiction (Choices: 24k UK ratings, VIP £14.49 a month; Choice of Games: 150+ titles), and thrillers sell strongly (NielsenIQ: crime and thriller had its second-highest UK value on record in 2025).
+- What isn't: that readers *want* an AI-written novel they steer. That rests on the CEO's description and our inference. The AI reading apps are too small to have reviews, and no survey or search data was found. Sources: Revision 2 below.
+
+> **SUPERSEDED (game-era framing, kept for the record):** Adults who enjoy stories want to *play* one: a story that follows their choices, keeps its facts straight over weeks, and moves the plot along. Today's AI story apps forget, contradict themselves and stall (see Demand signals). The CEO hit the same wall in his own trials. **CEO direction (to confirm).**
 
 **How many (UK, estimate, bottom-up).** Labelled as an estimate. Only the inputs are sourced.
 
@@ -46,6 +57,8 @@
 **Interpretation.** In the UK this is a niche paying market on top of a big free audience. Selling worldwide in English widens it a lot. Character.AI alone had ~20M monthly users (Oct 2024). It is a passion-project-sized business unless Narra travels beyond the UK. Who exactly wants *guided stories* rather than companion chat is still unmeasured.
 
 ## How they solve it today, and what it costs them
+
+> **SUPERSEDED (game-era).** The bullets below describe RPG and role-play players. For how *readers* meet this need today, and what it costs them, see the six categories and prices in Revision 2: books at about £9, Kindle+ £9.49 a month, Audible £5.99 to £8.99, Choices VIP £14.49, Wattpad £4.99 to £9.99, PLOT about $6.49 per 270 pages, and free chatbots. Kept for the record.
 
 - **Paying for a rival:** UK app store prices are £9.99 to £49.99 a month (AI Dungeon), £9.99 (Character.AI+), or $10 to $25 on the web (NovelAI). Friends & Fables charges $19.95 to $39.95.
 - **Managing memory by hand:** players use lorebooks, author's notes, pinned memories and story cards (NovelAI, AI Dungeon, Character.AI), or they buy extra context with credits (AI Dungeon sells 375 credits for £4.99 and 800 for £9.99 on the UK App Store).
@@ -163,6 +176,8 @@
 
 ## Interpretation (other criteria)
 
+> **SUPERSEDED (game-era):** the criterion 1 paragraph below was judged against RPG and role-play rivals. The current verdict is in Revision 2, "Kill criterion 1, re-judged", judged directly against PLOT: unclear, leaning hit (weak). The criterion 2 paragraph below is likewise replaced by Revision 2. Criterion 4 still stands.
+
 **Criterion 1 (reason to choose Narra).** The direction the CEO set out has three parts: taste-led onboarding, a pitch with three hooks, and recap-plus-canon memory with cinematic prose. **CEO direction (to confirm).** The onboarding looks new in form but isn't defensible. The memory part speaks to the most common complaint in story products, and rivals charge for memory, so it is a real reason to switch, *if players can see it*. Today that is a hypothesis. Verdict: **unclear, leaning hit**, with the proof of concept as the deciding test. Its pass rules, as accepted by the Tech Lead: a held-out script; no worse than a cached whole transcript at 100 turns; and it must beat at least one rival's transcript and win the blind read (log, 14:21 to 14:22).
 
 **Criterion 2 (price floor).** Not hit, strong. The UK has established £9.99 to £14.99 entry tiers from two of the biggest rivals, plus several US price pages (session 1). Sub-£5 tiers exist (c.ai Lite) but sit alongside higher ones. Caveat: only about 1% of players pay (estimate).
@@ -171,14 +186,14 @@
 
 ## What we don't know yet
 
-1. **Whether a budget narrator can stay coherent** with a good story record over 100+ turns. This decides criteria 1 and 3. It is for the proof of concept, with AI spend for the CEO to approve at gate 2 (now expected at about £36 to £42, with a £100 ceiling and a £25 first tranche, per the Architect's "Revision for the CEO's brief").
-2. **Whether players notice the difference** (the blind read against a rival in the proof of concept).
-3. **Real turn counts and token sizes.** Light, typical and heavy are our assumptions. Character.AI's two hours a day and Voyage's ~3,000 choices per beta player suggest heavy players are common in this genre.
-4. **How many adults want guided stories** rather than companion chat. The Ofcom 12% covers both. No UK split found.
-5. **NovelAI and Friends & Fables user numbers.** None found from a source I could open. A 2021 CoreWeave case study is cited in search results (10K+ subscribers, 40K users) but both links return 404, so I haven't counted it.
-6. **Complaint counts at scale.** Reddit, Google Play and AI Dungeon's Steam reviews couldn't be read by fetch. A browser-based count would firm up the "memory is the top complaint" signal.
+1. **Whether a budget narrator can keep a whole novel-length story coherent**, reading like the same thriller from the first chapter to the last, with a good story record. This decides criteria 1 and 3. It is for the proof of concept, with AI spend for the CEO to approve at gate 2 (now expected at about £36 to £42, with a £100 ceiling and a £25 first tranche, per the Architect's "Revision for the CEO's brief").
+2. **Whether readers notice the difference** (the blind read against a rival, ideally PLOT, in the proof of concept).
+3. **Real reading pace and story size:** how many scenes make a novel that feels like 300 pages, and how many novels a reader finishes a month. These are our assumptions until the proof of concept measures them (per-novel cost: Architect's note).
+4. **How many adults want to steer a novel** rather than simply read one. No survey, search data or reviews found; there is no reader-based market estimate yet.
+5. *(Game-era; not relevant to reading rivals, kept for the record.)* **NovelAI and Friends & Fables user numbers.** None found from a source I could open. A 2021 CoreWeave case study is cited in search results (10K+ subscribers, 40K users) but both links return 404, so I haven't counted it.
+6. *(Game-era; the reading rivals have no reviews either way.)* **Complaint counts at scale.** Reddit, Google Play and AI Dungeon's Steam reviews couldn't be read by fetch. A browser-based count would firm up the "memory is the top complaint" signal.
 7. **Online safety:** the content of the chatbot regulations, and whether children's duties apply to chatbots. Expected in 2027.
-8. **Character.AI under its new owner:** whether the court approves the sale (7 to 8 Dec) and what the new owner does with pricing and safety.
+8. *(Game-era; Character.AI is not a reading rival, kept for the record.)* **Character.AI under its new owner:** whether the court approves the sale (7 to 8 Dec) and what the new owner does with pricing and safety.
 9. **Whether to sell through app stores or the web.** The store cut moves the heavy-play cap by about 15%.
 
 ## Process notes (for the improvement log)
@@ -201,7 +216,7 @@
 | Category | Rival | What it is (one plain line) | Price (UK unless stated) | Scale | Adopt / adapt / avoid | Source (opened) |
 | --- | --- | --- | --- | --- | --- | --- |
 | **1. The book itself** | Airport thrillers (e.g. Freida McFadden, Richard Osman) | An ordinary printed or e-book thriller, written by an author, the same for every reader | Average paperback list price £10.38 (2022, up from £9.54 in 2019); average price paid for a printed book £8.66 (2022) | Freida McFadden was the UK's top-selling fiction author in 2025. Crime, thriller and adventure had its second-highest UK sales value on record. Fiction sales value was up 5% | **Adopt** the bar: chapter pacing, cliffhangers, a proper ending. This is what Narra must "feel like". **Avoid** pricing above a paperback for one story | [Publishers Weekly, 2023](https://publishersweekly.com/pw/by-topic/international/london-book-fair/article/92012-london-book-fair-2023-recommended-retail-prices-are-rising-but-books-have-never-been-cheaper.html); [NielsenIQ, 2025 review](https://nielseniq.com/global/en/insights/commentary/2026/bestsellers-and-trends-uk-and-ireland-2025/) |
-| **2. Reading subscriptions** | Kindle+ (formerly Kindle Unlimited, renamed 22 Oct 2026) | Amazon's all-you-can-read e-book subscription | **£9.49 a month** | "Millions of eBooks", plus thousands of audiobooks | **Adapt** the monthly habit, but note the anchor: £9.49 buys *unlimited* books. **Avoid** looking like "a worse library" | [About Amazon UK, updated 22 Oct 2026](https://www.aboutamazon.co.uk/news/entertainment/kindle-unlimited-subscription-faqs) |
+| **2. Reading subscriptions** | Kindle+ (formerly Kindle Unlimited, renamed 22 Oct 2026) | Amazon's e-book subscription: all you can read from its catalogue (up to 20 titles held at a time) | **£9.49 a month** | "Millions of eBooks", plus thousands of audiobooks | **Adapt** the monthly habit, but note the anchor: £9.49 buys all you can read from a catalogue of millions. **Avoid** looking like "a worse library" | [About Amazon UK, updated 22 Oct 2026](https://www.aboutamazon.co.uk/news/entertainment/kindle-unlimited-subscription-faqs) |
 | | Audible | Amazon's audiobook subscription | Standard £5.99; Premium £8.99 a month (1 credit, roll over up to 6) | Not stated on page | **Adopt later**: listening is how many people "read" thrillers; narration is a natural add-on. **Adapt** credits (one "book" credit a month) | [Audible UK](https://www.audible.co.uk/ep/memberbenefits) |
 | **3. Authored choice stories** | Choices: Stories You Play (Pixelberry) | A phone app of illustrated stories read chapter by chapter, where the reader makes choices; premium choices cost "diamonds" | Free; VIP £14.49 a month; diamonds £1.99 to £99.99; keys £1.99 and £9.99 | UK App Store 4.4 from 24k ratings; 16+ | **Adopt** the chapter-end choice and the "read a chapter a day" rhythm. **Avoid** pay-per-choice gems: they make the reader pay at the exact moment of immersion | [UK App Store](https://apps.apple.com/gb/app/id1071310449?l=en-gb) |
 | | Choice of Games | A publisher of text-only "interactive novels": hundreds of thousands of words and hundreds of choices, no pictures | Not shown on its about page | "More than 150 interactive novels" since 2010; "more than a dozen games a year". A reader sees "around 20%" of the words in one play-through | **Adopt** the proof that text-only, novel-length choice fiction sells to adults. **Adapt** its craft (stats tracked behind the prose). Its limit is Narra's opening: every branch is pre-written, so it can't be "in your taste, about your character" | [Choice of Games, about](https://www.choiceofgames.com/about-us/) |
@@ -227,14 +242,39 @@
 
 **The 5 biggest in the new set** (by reach): Kindle+ (and books generally), Audible, Wattpad, Choices, and general chatbots used do-it-yourself. PLOT is the closest direct rival but is tiny.
 
-**Verdict: Unclear, no longer leaning hit. Evidence strength: weak.**
+**Verdict (restated after the Auditor check, change 1): Unclear, leaning hit. Evidence strength: weak.** This replaces the earlier "no longer leaning hit". That earlier verdict rested on comparing Narra with big reading products that aren't real substitutes. Judged against the closest rival, the evidence leans towards a hit.
 
-- **Against the big five, there is a clear reason on paper.** None of them gives a reader a new novel in their own taste, about their own character, that they steer. Books and Kindle+ are the same for everyone. Choices and Choice of Games are pre-written branches. Wattpad is written by other people. A general chatbot can do it but falls apart over a long story (the CEO's trials, **CEO direction, to confirm**, and the memory evidence earlier in this file).
-- **The preview-then-lock mechanic and the tree are genuinely different.** I found them nowhere, and they turn "AI chat" into something that feels like shaping a book. They can be copied, though: PLOT ships updates almost weekly.
-- **But the reason only holds if the output reads like a real thriller over a whole book.** That is exactly the memory and coherence question the proof of concept tests, plus prose quality and pacing, which the proof of concept doesn't yet score. If the story wobbles by chapter 10, the reader goes back to a £9.49 Kindle+ library or a free chatbot.
-- **Why weak:** the "nobody does this" finding rests on listings, not hands-on use. There is no reader evidence that people want to steer a novel rather than just read one: no reviews, search data or surveys found for this category. The direct AI rivals are too small to have reviews, so they neither prove nor disprove demand.
+**Against PLOT, the closest rival.** PLOT already sells Narra's core promise, in almost the same words. Its home page (plotai.app, opened 2026-12-04) says:
+- "You're not the author — you're the reader." (The CEO's brief: "You're not the author and you're not the reader.")
+- "The AI novel you don't write — you read."
+- "Never lose the plot."
+- "this personal daydream engine writes exactly the story you wanted to read."
+- "Pick, or write what happens next." (A/B choices or your own line; Narra offers three choices plus your own.)
 
-**What would firm it up:** a proof-of-concept read-through judged as *a book* (does chapter 20 still read like the same thriller?); a hands-on test of PLOT's free pages (£0; QA to check its terms first); and any free demand signal for "personalised novel" or "AI novel app".
+It is live on web, iOS and Android in 40 languages, with a Thriller genre. It sells by the page (270 pages for $6.49) and released about 25 versions between mid-July and 24 Nov 2026.
+
+**Narra's only differences found:**
+1. **Preview a branch before locking it as canon.** Not mentioned on PLOT's site.
+2. **A look-back tree** (see everything behind you, nothing ahead). Not mentioned.
+3. **A story shaped like a whole thriller novel.** PLOT ends "whenever you call it", at "turn 3 or turn 300".
+4. Smaller: a start from the books and films you love, rather than "your one line".
+
+All four come from PLOT's site and listing, not from using it. "Not mentioned" doesn't mean absent. All four are features a fast-moving rival could add.
+
+**Why "leaning hit", on the evidence:**
+- A live rival already occupies the reader-not-writer position.
+- Narra's differences aren't shown to matter to readers: no reviews, surveys or search data were found for this category.
+- PLOT ships fast enough to copy them.
+
+**Why not "hit":**
+- PLOT is tiny (1 rating on the US App Store), so nobody has yet shown they can win this position.
+- The book-shaped arc is a real difference of promise, not just a feature, *if* Narra can deliver a whole book that reads like a thriller. That is unproven.
+
+**The big reading products (Kindle+, Audible, Wattpad, Choices, general chatbots)** serve the same evening and the same money, but not the same need. They don't settle this criterion either way.
+
+**What would flip it to "not hit":**
+- The proof of concept produces a whole story that reads like a thriller, and wins a blind read against a PLOT transcript (from its free pages; £0; QA to check PLOT's terms first).
+- A hands-on look at PLOT confirms it has no preview, no tree and no book-shaped arc.
 
 ### Kill criterion 2, re-checked: does reading-world pricing change it?
 
@@ -242,7 +282,7 @@
 
 | Reading price point (UK) | Amount | Source |
 | --- | --- | --- |
-| Kindle+ (unlimited e-books) | £9.49 a month | About Amazon UK |
+| Kindle+ (all you can read from its catalogue) | £9.49 a month | About Amazon UK |
 | Audible | £5.99 or £8.99 a month | Audible UK |
 | Wattpad | Premium £4.99; Premium+ £9.99 a month | UK App Store |
 | Choices VIP | £14.49 a month | UK App Store |
@@ -250,7 +290,7 @@
 | PLOT (AI, by the page) | 270 pages $6.49; 600 pages $12.99 (US) | US App Store |
 
 - **As worded, the criterion is not hit.** Sub-£5 plans exist (Wattpad Premium £4.99), but readers also pay £9.49 to £14.49 a month in this world (Kindle+, Wattpad Premium+, Choices VIP).
-- **What changes (interpretation):** readers will compare Narra with *a book* (about £9 once) or *unlimited books* (£9.49 a month), not with a game. So:
+- **What changes (interpretation):** readers will compare Narra with *a book* (about £9 once) or *all you can read from a catalogue* (Kindle+, £9.49 a month), not with a game. So:
   - **£9.99 a month is about the ceiling** that feels natural. The £14.99 tier floated in the cost section is harder to justify in a reading frame, except as a "heavy reader" plan.
   - **Pricing per book is a real alternative.** PLOT already sells by the page, and 270 pages for $6.49 (about £5) is roughly a novel's length. A "your novel for about £5 to £9" offer would match how readers already think about books.
   - **Free first chapters are normal** (StoryLoom, Immersive Novels, Choices), so a free trial is expected.

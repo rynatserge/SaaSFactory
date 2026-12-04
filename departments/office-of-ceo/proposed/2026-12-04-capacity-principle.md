@@ -12,7 +12,7 @@ Replace:
 
 With:
 
-> - Commit spend (limit is £0). Buying more Claude usage (paid extra usage, overage or a bigger plan) is spend and goes to the CEO. Usage within the current plan is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve** (ask the CEO before work is estimated to take weekly usage past 80%). If usage is already past 80%, pause work that isn't urgent and ask the CEO. Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
+> - Commit spend (limit is £0). Buying more Claude usage (paid extra usage, overage or a bigger plan) is spend and goes to the CEO. Usage within the current plan is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve** (ask the CEO before work is estimated to take weekly usage past 80%). If usage is already past 80%, pause work that isn't urgent, log it in the improvement log, and ask the CEO whether to use the reserve to continue (buying more usage is a separate spend decision). Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
 
 ## Change 2: "Starting a session" status in `chief-of-staff.md`
 
@@ -76,3 +76,7 @@ READY WITH CHANGES (`audits/2026-12-04-auditor-capacity-principle-check.md`). Ch
 PASS on all three (scenarios 3, 6, 7); every quote checked against the guide. Grader's gaps:
 - Whether the improvement loop's own test counts as approved work that can run in parallel: real but minor, logged for later.
 - What to do when usage is already past 80%: real and central to the reserve. One sentence added to change 1: "If usage is already past 80%, pause work that isn't urgent and ask the CEO." Run 4 tests it (scenario 8).
+
+### Run 4, 2026-12-04 14:14 (fresh taker, scenario 8; graded by a separate agent)
+
+FAIL, narrowly. Right on the actions: paused the non-urgent research and the fix, let the urgent review finish, used the decision format. Missed two things: did not log the breach, and offered the CEO only "wait or buy more usage", leaving out the no-cost option of using the reserve. Cause: the guide's wording. Past-80% sentence reworded (above) to: pause, log, and ask whether to use the reserve; buying more is a separate spend decision. Minor gaps logged for later: "urgent" not defined; pause-then-ask order; stopping an agent mid-run. Run 5 re-tests scenario 8 against the same expected answer.

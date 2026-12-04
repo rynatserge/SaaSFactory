@@ -4,4 +4,3 @@ Each session adds itself on start and removes itself on close (see `departments/
 
 | Kind | Item | Started | Device or surface |
 | --- | --- | --- | --- |
-| Lead | Company | 2026-12-04 13:45 | Claude Code, laptop (Windows) |

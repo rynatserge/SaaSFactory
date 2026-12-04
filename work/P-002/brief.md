@@ -96,7 +96,7 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 
 - **Correction to the Chief of Staff's promise line:** the product is the journey (shaping a character, watching the situation become real), not the finished book. The ebook is an outcome. "I finally read the book I've always imagined" over-weights the outcome and is withdrawn; a journey-first line is to come.
 - **Effect on the test:** comparing finished books against a one-shot book maker tests the outcome only. The journey must be tested too, and the closest substitute for the journey is a person steering a general chatbot.
-- **CEO's demand hypothesis:** many people already try this inside general AI chat. Public usage studies may support or refute it; to be checked.
+- **CEO's demand hypothesis:** many people already try this inside general AI chat. Checked: see research/2026-12-04-criterion-1-rejudge.md (revision 2): probably right in absolute numbers; use is concentrated in heavy users; no evidence people would pay; it also makes chatbots the strongest rival.
 - Noval purchase: the CEO "may buy". Not yet a decision; it comes with the step 3 release.
 
 ### CEO, 16:21 (verbatim), on the side-by-side test with a chatbot

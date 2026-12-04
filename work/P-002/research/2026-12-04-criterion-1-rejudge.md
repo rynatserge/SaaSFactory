@@ -48,17 +48,34 @@ Not closest: Kindle+, Audible, Wattpad and Choices (same evening, same money; no
 | Washington Post analysis of WildChat ([summary](https://www.simonwillison.net/2024/Aug/4/what-do-people-really-ask-chatbots), Aug 2024) | 458 sampled conversations from a free research chatbot | **21%** creative writing and role play |
 | Gupta, Antoniak and Walsh, *AI Fiction in the Wild* ([arXiv 2606.22748](https://arxiv.org/abs/2606.22748), Jun 2026) | About 573,000 English WildChat conversations (ChatGPT via a free research front end) | **Over a third** involve fiction. That falls to **7.1%** with one conversation per user. **2%** of fiction users make over 80% of fiction chats. Fanfiction 49%, explicit 27%; "infinite story demanders" revise similar stories over and over (the last figures are secondary, via news reports) |
 
-**Reading.** **Partly supports the CEO.** People do write fiction with chatbots. At ChatGPT's scale even about 1% is a very large absolute number, and the open-data studies find a lot of it. But:
+**Reading.** **The CEO is probably right in absolute numbers.**
+- His point is about how many *people* try this. These studies count *messages* or conversations, and none counts people.
+- At ChatGPT's scale, even 1% of messages is a very large number of attempts.
+
+**But:**
 - In the representative data it is a small share of use.
-- It is driven by a small group of heavy users.
+- WildChat is a free chatbot with no login, so it inflates both the fiction share ("over a third") and the explicit share (27%).
+- The use is driven by a small group of heavy users.
 - It is dominated by fanfiction and explicit content rather than "my own thriller".
 - No study shows anyone would pay to leave a free chatbot for this.
+
+The arXiv authors describe a "solipsistic reader-writer, who both generates and consumes fiction within a closed conversational loop". That is close to Narra's own idea.
+
+**If the CEO is right, it cuts both ways:** it is evidence of demand, and it also makes general chatbots Narra's strongest rival.
 
 The heavy users who revise the same stories are a real, intense niche, and they match going back and the journey. The explicit share matters for criterion 4 (adults only, no sexual content).
 
 **Overall:** demand moves from "weak, slightly against" to **mixed, weak**. Against it: seven or more AI story or book apps with 0 to 192 ratings (PLOT, Noval, Nellie, Storytize, ImagineThis, StoryZone, Immersive Novels). For it: the chatbot fiction studies, Character.AI's "Stories" mode, and adults paying for steerable fiction (Choices, Choice of Games). "Thrillers sell" counts for less now that Narra covers any genre.
 
-## Proposed single rule for criterion 1 (for the Tech Lead to adopt into revision 4)
+## Proposed single rule for criterion 1 (SUPERSEDED)
+**Superseded by PoC test revision 4.x section 1b. The Tech Lead is revising it now, to 4.2. Quote section 1b only.**
+
+**Analyst's view:**
+- I agree with the move to 5 testers and with the stricter craft bar (craft picked in at least half of 20 or more picks, where chance is 1 in 3).
+- I also back Auditor final-check change 2: "won" should mean 4 or 5 of 5, and a 3-to-2 split should count as level.
+- If craft drops out of the criterion 1 rule (Auditor change 10), I agree. It tests a feature, not a reason to choose Narra.
+
+The original proposal, kept for the record:
 > **Criterion 1 is passed (not hit) only if Narra wins the journey and doesn't lose on the book.**
 > 1. **Journey (hands-on, the main test).** Each outside tester (at least 3; the CEO may take part but isn't counted) brings their own seed. They steer Narra and a general chatbot of their choice for about 10 scenes each, in alternating order. Then they answer: "Which would you rather keep going with?" **Won** = more than half choose Narra. **Lost** = more than half choose the chatbot. **Level** = a split.
 > 2. **Craft:** blind readers choose the narrator's craft suggestion at least 1 time in 3 (revision 4's bar).
@@ -76,7 +93,7 @@ The heavy users who revise the same stories are a real, intense niche, and they 
 - The CEO isn't counted because it's his product.
 - The test needs a plain text interface a person can steer. **The Tech Lead must confirm the proof-of-concept harness can host one.** If it can't, the journey part moves to the clickable prototype, and criterion 1 can only be part-settled at stage 3. The CEO should know that before gate 2.
 
-**Differences from revision 4:**
+**Differences from revision 4 (as it stood then; now superseded by section 1b):**
 - It adds the journey test.
 - The chatbot comparison now counts towards the pass.
 - A tie no longer passes.

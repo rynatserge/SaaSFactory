@@ -50,3 +50,10 @@ The CEO's earlier prototypes and trials are directional, not canon. This brief i
 - An **editing pass** reviews the whole tree and tightens it; the finished book downloads as an **ebook**.
 - **Long term (not version one):** a shared library of readers' books; others can read them or, if the owner allows, borrow a premise or character, or take the story another way.
 - To check later: "a more satisfying ending" for published books would use other authors' characters (a copyright question). Remixing readers' own books with permission is fine.
+
+### CEO, 15:59 (verbatim), on the copyright flag
+
+> yeah the point i was making is if they wrote it with narra then chose to open it to community curation I would be able to change it to my tastes. Its the highest form of praise in narra story tree.
+
+- Copyright flag withdrawn: remixing covers only books made in Narra whose owners open them to the community.
+- Chief of Staff's reading: being remixed is Narra's top compliment, and each remix shows a new reader someone else's book. That's a built-in word-of-mouth loop, which the business case needs (paid ads don't pay back).

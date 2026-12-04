@@ -8,9 +8,9 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-015 | Gate 2 for P-002 Narra StoryTree: go to the proof of concept, kill, or rework? (`work/P-002/gate-2-pack.md`) | 2026-12-04 15:00 | Phone | Yes | Wait: gates are the CEO's call | — |
-| D-016 | With a go: first test money £25 (rec.), £5, or nothing; plus a laptop task: open two AI accounts with £10 and £15 limits | 2026-12-04 15:00 | Laptop | Yes | Nothing is spent | — |
-| D-017 | With a go: Narra adults only (18+)? | 2026-12-04 15:00 | Phone | Yes | Yes, 18+ | 2026-12-11 |
+| D-015 | Gate 2 for P-002 Narra StoryTree: go to the proof of concept, kill, or rework? (`work/P-002/gate-2-pack.md`) | 2026-12-04 14:58 | Phone | Yes | Wait: gates are the CEO's call | — |
+| D-016 | With a go: first test money £25 (rec.), £5, or nothing; plus a laptop task: open two AI accounts with £10 and £15 limits | 2026-12-04 14:58 | Laptop | Yes | Nothing is spent | — |
+| D-017 | With a go: Narra adults only (18+)? | 2026-12-04 14:58 | Phone | Yes | Yes, 18+ | 2026-12-11 |
 
 ## CEO tasks (already decided, just to do)
 

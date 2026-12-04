@@ -1,6 +1,6 @@
 # Gate 2 pack: Narra StoryTree (P-002)
 
-Prepared by the Chief of Staff, 2026-12-04 15:00. The evidence was checked by the Tech Lead (accepted 14:53) and the Auditor (re-check READY, 14:57).
+Prepared by the Chief of Staff, 2026-12-04 14:58. The evidence was checked by the Tech Lead (accepted 14:53) and the Auditor (re-check READY, 14:57).
 Read in full by the Chief of Staff: `brief.md`, `business-case.md`, `ceo-design-notes.md` and your design chat. The research, feasibility note and design outlook were read in full by their makers and checkers; I've read their summaries and the sections quoted here.
 
 ## In one line

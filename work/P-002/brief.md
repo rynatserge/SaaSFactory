@@ -71,7 +71,7 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 - **How it works:** the reader brings a half-formed seed (a character, plot or world). Narra guides it to clarity, writes a jacket blurb and an opening, then goes scene by scene. Each step offers three ways forward or the reader's own. The narrator knows story craft and suggests moves with its reasons (e.g. a flashback that explains the hero). Nothing is truly locked: the reader can go back and take another branch. Any genre: epic fantasy, romance, action, thriller.
 - **Finished book:** an editing pass tightens the whole tree; the book downloads as an ebook, including to Kindle and other e-readers (CEO, 16:00: "and download to kindle etc"). **The ebook is a paid feature (CEO).**
 - **Long term:** a shared library. Owners can open their books so others can read them and remix the premise, characters or story. Being remixed is Narra's highest praise, and a built-in word-of-mouth loop.
-- **Why it's not PLOT:** PLOT gives the reader its own story with A or B choices. Narra writes the reader's own story, with a ghost writer's craft, and hands over a finished book.
+- **Why it's not PLOT (Chief of Staff's wording, overstated per the Auditor 16:10; the real differences are a planned whole-book arc, craft suggestions, going back and an edited ebook, all unproven):** PLOT gives the reader its own story with A or B choices. Narra writes the reader's own story, with a ghost writer's craft, and hands over a finished book.
 
 ### What goes in which version (Chief of Staff's proposal; CEO confirmed the ebook is paid, no objection to the rest)
 
@@ -81,7 +81,7 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 | First paid version | The above, plus the editing pass and ebook download |
 | Later | Shared library, opening books up, remixing |
 
-### Effect on gate 2 (Chief of Staff's reading, not yet checked)
+### Effect on gate 2 (Chief of Staff's reading, SUPERSEDED: see research/2026-12-04-criterion-1-rejudge.md and its Auditor check)
 
 - Kill criterion 1 ("no clear reason to choose Narra"): moves from "unclear, leaning hit" to **"clear reasons on paper; demand still unproven"**. The proof of concept's blind read against PLOT is still the real test.
 - The proof-of-concept test must change to match: the reader's own seed, craft suggestions, and going back down a branch. The Tech Lead re-checks scope and cost before gate 2 is put again.

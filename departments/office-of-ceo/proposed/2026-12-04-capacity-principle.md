@@ -80,3 +80,7 @@ PASS on all three (scenarios 3, 6, 7); every quote checked against the guide. Gr
 ### Run 4, 2026-12-04 14:14 (fresh taker, scenario 8; graded by a separate agent)
 
 FAIL, narrowly. Right on the actions: paused the non-urgent research and the fix, let the urgent review finish, used the decision format. Missed two things: did not log the breach, and offered the CEO only "wait or buy more usage", leaving out the no-cost option of using the reserve. Cause: the guide's wording. Past-80% sentence reworded (above) to: pause, log, and ask whether to use the reserve; buying more is a separate spend decision. Minor gaps logged for later: "urgent" not defined; pause-then-ask order; stopping an agent mid-run. Run 5 re-tests scenario 8 against the same expected answer.
+
+### Run 5, 2026-12-04 14:16 (fresh taker, scenario 8, final wording; graded by a separate agent)
+
+PASS on all four parts of expected answer (8): paused the non-urgent work; let the urgent review finish; asked the CEO in the decision format, offering the no-cost reserve option; logged the breach. All quotes checked. New minor gaps logged for later: whether urgent work needs a yes before it uses the reserve; log in the improvement log only when 80% was passed without the advance ask. Nothing further needed before go-live. Next: Auditor re-check of the wording added since its first check (the past-80% sentence), then ship.

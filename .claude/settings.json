@@ -21,6 +21,60 @@
       "Bash(git reset --hard:*)",
       "Bash(rm -rf:*)",
       "Bash(git filter-branch:*)",
+      "Bash(git add -A *)",
+      "Bash(git add --all *)",
+      "Bash(git add . *)",
+      "Bash(git add ./)",
+      "Bash(git add :/ *)",
+      "Bash(git add -u *)",
+      "Bash(git add --update *)",
+      "Bash(git add * -A)",
+      "Bash(git add * -A *)",
+      "Bash(git add * --all)",
+      "Bash(git add * --all *)",
+      "Bash(git add * .)",
+      "Bash(git add * . *)",
+      "Bash(git add * :/)",
+      "Bash(git commit -a *)",
+      "Bash(git commit -am *)",
+      "Bash(git commit --all *)",
+      "Bash(git commit * -a)",
+      "Bash(git commit * -a *)",
+      "Bash(git commit * -am *)",
+      "Bash(git commit * --all)",
+      "Bash(git commit * --all *)",
+      "Bash(git commit * .)",
+      "Bash(git -C * add -A)",
+      "Bash(git -C * add -A *)",
+      "Bash(git -C * add --all)",
+      "Bash(git -C * add --all *)",
+      "Bash(git -C * add .)",
+      "Bash(git -C * add . *)",
+      "Bash(git -C * add ./)",
+      "Bash(git -C * add :/)",
+      "Bash(git -C * add :/ *)",
+      "Bash(git -C * add -u)",
+      "Bash(git -C * add -u *)",
+      "Bash(git -C * add --update)",
+      "Bash(git -C * add --update *)",
+      "Bash(git -C * add * -A)",
+      "Bash(git -C * add * -A *)",
+      "Bash(git -C * add * --all)",
+      "Bash(git -C * add * --all *)",
+      "Bash(git -C * add * .)",
+      "Bash(git -C * add * . *)",
+      "Bash(git -C * add * :/)",
+      "Bash(git -C * commit -a)",
+      "Bash(git -C * commit -a *)",
+      "Bash(git -C * commit -am *)",
+      "Bash(git -C * commit --all)",
+      "Bash(git -C * commit --all *)",
+      "Bash(git -C * commit * -a)",
+      "Bash(git -C * commit * -a *)",
+      "Bash(git -C * commit * -am *)",
+      "Bash(git -C * commit * --all)",
+      "Bash(git -C * commit * --all *)",
+      "Bash(git -C * commit * .)",
       "mcp__plugin_design_figma__*",
       "mcp__plugin_design_notion__*",
       "mcp__plugin_design_linear__*",
@@ -145,6 +199,28 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-rules.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/clock-context.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/clock-context.sh\"",
+            "timeout": 10
           }
         ]
       }

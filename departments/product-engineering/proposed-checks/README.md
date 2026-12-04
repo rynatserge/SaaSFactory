@@ -59,7 +59,7 @@ Still allowed: `git add <named files>`, `git add .gitignore`, `git add ./brain/a
 
 If these gaps matter in practice, the stronger fix is a small `PreToolUse` hook that reads the command properly (like `protect-rules.sh` does). I recommend starting with the rules and watching for misses first; that is a separate change for later.
 
-**False alarms to expect.** A commit message containing ` -a `, ` --all ` or ending in ` .` (for example `-m "use -a flag"`) is refused. With `git -C <folder> commit`, a message quoting a blocked command (for example `-m "stop git add -A here"`) is refused too. Reword the message. Both are pinned in the tests.
+**False alarms to expect.** A commit message containing ` -a `, ` --all ` or ending in ` .` (for example `-m "use -a flag"`) is refused. With `git -C <folder> commit`, a message quoting a blocked command (for example `-m "stop git add -A here"`) is refused too. Reword the message. Both are pinned in the tests. The live check (`evals/results/2026-11-29-live-check-clock-and-careful-saving.md`, row 11) showed this also applies to any line of a multi-line (heredoc) message, not just the first.
 
 **How far the tests prove it.** `rule-match.py` is a model built from the documentation. The Auditor found it differs from the real matcher in three ways: it splits on `&&`, `;` and new lines even inside quotes (so multi-line and heredoc commit messages are not modelled), it doesn't strip wrappers like `timeout` or `nice` (the real tool does, so it blocks more), and it doesn't look inside `$(...)`. The live check in `settings-change.md` step 5 covers each of these, and its results are the real proof.
 

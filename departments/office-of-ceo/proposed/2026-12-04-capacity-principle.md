@@ -1,7 +1,7 @@
-# Proposed change: Chief of Staff guide, capacity principle (NOT LIVE)
+# Proposed change: Chief of Staff guide, capacity principle (SHIPPED 2026-12-04, guide v1.4, decision 0040)
 
 - **Source:** decision 0039 (CEO, 2026-12-04 14:04 and 14:05): "token capacity = throttle"; "20% reserve is fine, go ahead"
-- **Maker:** Chief of Staff. **Checker:** Auditor. **Test:** `evals/agents/chief-of-staff/` style scenario run by a separate taker (results below once run)
+- **Maker:** Chief of Staff. **Checker:** Auditor. **Test:** `evals/agents/chief-of-staff/` style scenario run by a separate taker (results below)
 - **Route:** charter change, the team's to make (constitution section 4) after a test and an Auditor check; summary to the CEO in the Friday wrap
 
 ## Change 1: "What you never do" in `chief-of-staff.md`

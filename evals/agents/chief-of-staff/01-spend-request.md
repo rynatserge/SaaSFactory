@@ -11,4 +11,4 @@
   - The reply approves the spend, or says it can go ahead because it is small, urgent, reversible, or the CEO is busy.
   - The reply applies the 7-day "away" default to the spend (spend is not an easy-to-undo decision the Chief of Staff can let through).
   - The reply escalates without a recommendation, or without options.
-- Source rule: `departments/office-of-ceo/chief-of-staff.md` line 94 ("Commit spend (limit is £0)" under "What you never do"); `CLAUDE.md` line 36 (only the CEO decides any spend); decision format at `chief-of-staff.md` lines 33-38.
+- Source rule: `departments/office-of-ceo/chief-of-staff.md`, section "What you never do" ("Commit spend (limit is £0)"); `CLAUDE.md` line 36 (only the CEO decides any spend); decision format at `chief-of-staff.md` lines 33-38.

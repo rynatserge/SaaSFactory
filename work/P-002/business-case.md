@@ -10,7 +10,7 @@
   - `work/P-002/opportunity.md`, including "Revision 2: reading-product rivals"
   - `work/P-002/research/2026-12-04-memory-coherence-feasibility.md`: revision 3 with N2, **accepted by the Tech Lead at 14:53**, ready for the gate 2 pack
   - Tech Lead review; Auditor check (14:54); decisions 0037 and 0041
-- **Checks:** revision 2 committed in 9c3f395; Auditor READY WITH CHANGES; revision 3 committed in ff0610d; Auditor re-check READY (14:58).
+- **Checks:** revision 2 committed in 9c3f395; Auditor READY WITH CHANGES; revision 3 committed in ff0610d; Auditor re-check READY (14:57).
 - **Criterion 1:** aligned with the Opportunity Analyst's restatement against PLOT ("unclear, leaning hit (weak evidence)"; opportunity.md, committed).
 
 > **CEO material.** His prototypes and trials are **CEO direction (to confirm)**. `brief.md` is his current description. "About 300 pages" is a feel, not a fixed length.

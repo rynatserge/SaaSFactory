@@ -20,7 +20,11 @@
 | C5 | "Adversarial" qualifier on the 42% figure | **Done** | 1, 2.4, 5.1 |
 | C6 | Source slips | **Done.** AI Dungeon makes a memory every **six** actions (and a summary every 15); quotation marks now only around words checked against the live page, everything else paraphrased; ConStory-Bench venue marked unverified; caching price note now says 50% on GPT-4o; Friends & Fables wording marked as captured through a summarising fetch and not re-verifiable | 2.1, 3.2, 7 |
 | C7 | Note the `canon` vs `canon_json` mismatch in module 7; fix it in the baseline | **Done.** I confirmed it from my own reading of modules 6 and 7 | 2.3, 4.1 |
-| C8 | Call count and spend including development runs | **Done.** About 15,000 to 20,000 AI calls, about **£60 to £150** in all. Recommend a hard cap of £150 with a stop-and-report at £100 | 5.4 |
+| C8 | Call count and spend including development runs | **Done.** About 15,000 to 20,000 AI calls, about **£80 to £150** in all. Recommend a hard cap of £150 with a stop-and-report at £100 | 5.4 |
+| R1 | Re-check condition: rivals count towards pass or fail | **Done.** Pass also needs fewer contradictions than each rival (same judge, same turns) and a majority preference for the candidate over the rival in the blind read. Failing only this is Rework, "coherent, but not visibly better than rivals". If no rival's terms allow the play-through, the gate 3 pack says so and flags the evidence as weaker | 4.1 |
+| R2 | Spend range lower end | **Done.** Reads "about £80 to £150" (it said £60, below the note's own minimum). Cap £150, stop-and-report at £100, unchanged | 1, 5.4 |
+| R3 | Outcomes catch-all | **Done.** "Any result not listed above is Rework, called by the Tech Lead and Architect together and reported to the CEO" | 4.1 |
+| R4 | Recommended: report the 200-turn stretch result next to the pass/fail | **Done.** Candidate against baseline (a), by 50-turn block | 4.1 |
 
 ---
 
@@ -37,7 +41,7 @@
 
 **Recommendation:** make the stage 3 proof of concept **required**, and make it about this one question. The riskiest assumption is: *"An automatically maintained story record stays accurate enough over 100+ turns that a budget-priced narrator makes no more than a handful of contradictions, at a cost that keeps a typical player under the limit."* If that fails, Narra has no edge over the rivals at a price that works, and you should know before we build anything else.
 
-**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. My estimate is **about £60 to £150** in total (scored test runs plus the development runs needed to get there). I recommend a hard cap of £150, with the team stopping to report if it reaches £100.
+**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. My estimate is **about £80 to £150** in total (scored test runs plus the development runs needed to get there). I recommend a hard cap of £150, with the team stopping to report if it reaches £100.
 
 ---
 
@@ -221,9 +225,12 @@ In **each** of the 3 paired runs on script B (same script, same narrator model):
 
 | Result | Meaning |
 | --- | --- |
-| **Pass** | Absolute thresholds met and both margins met in 3 of 3 runs on script B, on the budget-tier narrator, within the cost and speed limits |
-| **Rework** | Any of these: thresholds and margins met in 2 of 3 runs; passes only on the quality-tier narrator (fails kill criterion 3 as priced, so it goes back as a cost problem); beats module 7 but not "no worse" than the whole transcript (try the hybrid variant) |
+| **Pass** | All of these: absolute thresholds and both margins met in 3 of 3 runs on script B, on the budget-tier narrator, within the cost and speed limits; **and (R1)** (a) on each rival's transcript, scored by the same judge over the same turns (excluding turns the rival's free tier blocked), the candidate has fewer major-plus-minor contradictions than that rival, and (b) in the blind read, the reader picks the candidate as keeping the story straighter than the rival in a majority of excerpts. If no rival's terms allow the play-through, the gate 3 pack says so, Pass rests on the blind read against baseline (a) alone, and the evidence is flagged as weaker |
+| **Rework** | Any of these: thresholds and margins met in 2 of 3 runs; passes only on the quality-tier narrator (fails kill criterion 3 as priced, so it goes back as a cost problem); beats module 7 but not "no worse" than the whole transcript (try the hybrid variant); **passes everything except R1, which goes to the CEO as "coherent, but not visibly better than rivals" (kill criterion 1 leaning hit)** |
 | **Kill signal** | Fails the absolute thresholds in 2 or more runs on both tiers, or can't beat module 7. Reported to the CEO at gate 3 as a hit on kill criterion 1 (no clear reason to choose Narra) |
+| **Anything else** | Any result not listed above is Rework, called by the Tech Lead and Architect together and reported to the CEO |
+
+**Reported alongside the pass/fail:** the 200-turn stretch result for the candidate against baseline (a) (contradictions, recall and cost per turn by 50-turn block). It is the only direct evidence for the claim that the candidate wins beyond 100 turns, which the "no worse" margin relies on.
 
 **Fairness rules**
 
@@ -342,7 +349,7 @@ The test is built around the budget tier. Costs are shown at quality-tier (set-u
 | Development runs on script A: about 40 runs averaging 50 turns, half on each tier, with judging | about 8,000 | about $55 |
 | Prompt trials, failures and retries (buffer of about 50% of development) | about 2,000 to 4,000 | about $25 to $45 |
 | **Development subtotal** | **about 10,000 to 12,000** | **about $80 to $100 (£60 to £75)** |
-| **Total** | **about 15,000 to 20,000** (my earlier figure of 1,500 to 2,500 was scored runs only, and undercounted those) | **about $110 to $155, so £80 to £115; asking for a range of £60 to £150 to allow for longer development** |
+| **Total** | **about 15,000 to 20,000** (my earlier figure of 1,500 to 2,500 was scored runs only, and undercounted those) | **about $110 to $155 (£80 to £115); range stated as about £80 to £150 to allow for longer development** |
 
 **Recommendation for the CEO's spend decision:** a hard cap of **£150**, with the team stopping to report to the CEO if spend reaches **£100**. This matches the Tech Lead's suggestion. The amount is the CEO's decision. New API keys go only in session environment variables (standard 7), and any SDK or package the test harness installs needs a Security report first (standard 8).
 

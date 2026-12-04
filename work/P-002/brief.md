@@ -69,7 +69,7 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 - **Who it's for:** people who love reading and dream of shaping their own stories, but lack the patience or talent to write. Roots: Fighting Fantasy and Choose Your Own Adventure.
 - **The promise (Chief of Staff's wording, to confirm):** "I finally read the book I've always imagined."
 - **How it works:** the reader brings a half-formed seed (a character, plot or world). Narra guides it to clarity, writes a jacket blurb and an opening, then goes scene by scene. Each step offers three ways forward or the reader's own. The narrator knows story craft and suggests moves with its reasons (e.g. a flashback that explains the hero). Nothing is truly locked: the reader can go back and take another branch. Any genre: epic fantasy, romance, action, thriller.
-- **Finished book:** an editing pass tightens the whole tree; the book downloads as an ebook. **The ebook is a paid feature (CEO).**
+- **Finished book:** an editing pass tightens the whole tree; the book downloads as an ebook, including to Kindle and other e-readers (CEO, 16:00: "and download to kindle etc"). **The ebook is a paid feature (CEO).**
 - **Long term:** a shared library. Owners can open their books so others can read them and remix the premise, characters or story. Being remixed is Narra's highest praise, and a built-in word-of-mouth loop.
 - **Why it's not PLOT:** PLOT gives the reader its own story with A or B choices. Narra writes the reader's own story, with a ghost writer's craft, and hands over a finished book.
 

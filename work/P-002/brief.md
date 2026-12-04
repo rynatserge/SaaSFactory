@@ -38,3 +38,15 @@ The CEO's earlier prototypes and trials are directional, not canon. This brief i
 2. The reader now brings their own seed (a character, plot or world), not only the books they love.
 3. The genres are wider than thrillers: epic fantasy, romance, action.
 4. "In the style of your favourite authors": fine as a feature; marketing must not use living authors' names. Note for later (gate 3), not a blocker.
+
+### CEO, 15:56 (verbatim), answering point 1
+
+> nothing this truly locked, for example the writer/narrator needs to understand the rules of story writing, pacing, charzcter dev, locations, avoidiung macguffins, speach, etc. So before chapter 5 starts, a branch option is shred - consider a flashback to Kyle's youth, what made him the way he is? It will help frame why he's not prepared to back down to the corupt agents threat. Then we'll have an editing skill to review the whole story tree in the round tightenting etc and if the user wants it as an ebook they can download it as such. Longterm we host a user curated library where other users can peruse the books. They can read em or (if the curator allows) borrow the premise, character, or just take the story in a different way. Theres a few number of books I reckon I could have written a more satisfying ending.
+
+### Chief of Staff's reading (to confirm)
+
+- Point 1 settled: nothing is truly locked. The tree is a record of choices, not a wall.
+- The narrator knows story craft (pacing, character, places, dialogue, avoiding plot devices that go nowhere) and **proposes** craft moves as branches, with its reason (the Kyle flashback example).
+- An **editing pass** reviews the whole tree and tightens it; the finished book downloads as an **ebook**.
+- **Long term (not version one):** a shared library of readers' books; others can read them or, if the owner allows, borrow a premise or character, or take the story another way.
+- To check later: "a more satisfying ending" for published books would use other authors' characters (a copyright question). Remixing readers' own books with permission is fine.

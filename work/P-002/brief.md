@@ -57,3 +57,31 @@ The CEO's earlier prototypes and trials are directional, not canon. This brief i
 
 - Copyright flag withdrawn: remixing covers only books made in Narra whose owners open them to the community.
 - Chief of Staff's reading: being remixed is Narra's top compliment, and each remix shows a new reader someone else's book. That's a built-in word-of-mouth loop, which the business case needs (paid ads don't pay back).
+
+### CEO, 16:00 (verbatim)
+
+> ebook is a paid feature for sure.
+
+## Ideation outcome (2026-12-04, 15:38-16:00): Narra as the CEO now describes it
+
+Supersedes the 14:37 description where they differ. Chief of Staff's summary; the verbatim quotes above are the source.
+
+- **Who it's for:** people who love reading and dream of shaping their own stories, but lack the patience or talent to write. Roots: Fighting Fantasy and Choose Your Own Adventure.
+- **The promise (Chief of Staff's wording, to confirm):** "I finally read the book I've always imagined."
+- **How it works:** the reader brings a half-formed seed (a character, plot or world). Narra guides it to clarity, writes a jacket blurb and an opening, then goes scene by scene. Each step offers three ways forward or the reader's own. The narrator knows story craft and suggests moves with its reasons (e.g. a flashback that explains the hero). Nothing is truly locked: the reader can go back and take another branch. Any genre: epic fantasy, romance, action, thriller.
+- **Finished book:** an editing pass tightens the whole tree; the book downloads as an ebook. **The ebook is a paid feature (CEO).**
+- **Long term:** a shared library. Owners can open their books so others can read them and remix the premise, characters or story. Being remixed is Narra's highest praise, and a built-in word-of-mouth loop.
+- **Why it's not PLOT:** PLOT gives the reader its own story with A or B choices. Narra writes the reader's own story, with a ghost writer's craft, and hands over a finished book.
+
+### What goes in which version (Chief of Staff's proposal; CEO confirmed the ebook is paid, no objection to the rest)
+
+| When | What |
+| --- | --- |
+| Proof of concept | Seed to clarity, blurb, opening (8/10 or better), scene-by-scene choices including craft suggestions, going back down another branch, coherent across a whole book |
+| First paid version | The above, plus the editing pass and ebook download |
+| Later | Shared library, opening books up, remixing |
+
+### Effect on gate 2 (Chief of Staff's reading, not yet checked)
+
+- Kill criterion 1 ("no clear reason to choose Narra"): moves from "unclear, leaning hit" to **"clear reasons on paper; demand still unproven"**. The proof of concept's blind read against PLOT is still the real test.
+- The proof-of-concept test must change to match: the reader's own seed, craft suggestions, and going back down a branch. The Tech Lead re-checks scope and cost before gate 2 is put again.

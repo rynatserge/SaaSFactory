@@ -8,7 +8,7 @@ Before adding an ask, check `decisions/log.md`; if he has decided it before, quo
 
 | ID | Ask | Asked | Phone or laptop | Reversible? | Default if silent | Default applies |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-015 | Gate 2 for P-002 Narra StoryTree: go to the proof of concept, kill, or rework? (`work/P-002/gate-2-pack.md`). On hold: the CEO wants an ideation session on features and USPs first (15:33) | 2026-12-04 14:58 | Phone | Yes | Wait: gates are the CEO's call | — |
+| D-015 | Gate 2 for P-002 Narra StoryTree: go to the proof of concept, kill, or rework? (`work/P-002/gate-2-pack.md`, version 2 after the ideation session; Auditor READY once its one blocking change was made, confirmed by the Chief of Staff from the diff, 16:27). A go also moves the overrule on criterion 1 to gate 3 | 2026-12-04 14:58 | Phone | Yes | Wait: gates are the CEO's call | — |
 | D-016 | With a go: first test money £25 (rec.), £5, or nothing; plus a laptop task: open two AI accounts with £10 and £15 limits | 2026-12-04 14:58 | Laptop | Yes | Nothing is spent | — |
 | D-017 | With a go: Narra adults only (18+)? | 2026-12-04 14:58 | Phone | Yes | Yes, 18+ | 2026-12-11 |
 

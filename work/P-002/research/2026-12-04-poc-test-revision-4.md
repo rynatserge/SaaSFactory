@@ -1,7 +1,7 @@
 # P-002 proof of concept: scope and cost, revision 4.3 (after the CEO's ideation)
 
 - **Owner:** Tech Lead. **Date:** 2026-12-04, time: set by Chief of Staff.
-- **Status:** revision 4.2 is committed (5e99ad6); revision 4.3 is not yet committed.
+- **Status:** revision 4.3, committed (5c12203). Status line corrected by the Chief of Staff (Auditor change 6).
 - **Checkers:** Architect (re-check of 4.2), then the Auditor, who re-reads sections 1b and 4b only.
 - **Amends** `research/2026-12-04-memory-coherence-feasibility.md` (revision 3, accepted). Anything not changed here stands as written there.
 - **Process freeze (0042):** exception (c), item P-002, logged in `improvement-log.md`.

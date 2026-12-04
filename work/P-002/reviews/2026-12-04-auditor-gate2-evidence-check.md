@@ -151,3 +151,50 @@ The exceptions are F3 (stale guardrail and status lines) and the £64 low end in
 - C:\Users\darry\SaaSFactory\decisions\log.md: entries 0035 to 0044, including 0037 and 0041.
 
 I did not re-read the charters, definition-of-done.md, handoffs.md or the Tech Lead review for this scoped check. I edited no files. The fetched source pages are in my scratchpad only.
+
+---
+
+(Re-check filed word for word by the Chief of Staff, 2026-12-04 14:58.)
+
+AUDITOR RE-CHECK: P-002 gate 2 evidence after changes 1 to 3 (2026-12-04, about 14:58)
+
+VERDICT: READY. Changes 1 to 3 are done and the three files now agree. One stale status line is left, and it doesn't block the pack.
+
+**Change 1 (opportunity.md, commit d2c1c5a): done.**
+- Criterion 1 is now judged directly against PLOT: "unclear, leaning hit", weak evidence.
+- It quotes PLOT's reader-not-writer lines. I checked them against the plotai.app page I fetched earlier, including "writes exactly the story you wanted to read".
+- It lists Narra's four differences, labelled as coming from listings only. It also says what would flip the verdict.
+- There is a new problem statement written for readers, with weak evidence.
+- Every game-era part I listed is now marked as replaced or rewritten, including items 1 to 8 of "What we don't know".
+- Kindle+ is now described as "all you can read from its catalogue".
+
+**Change 2 (business-case.md, commit ff0610d): done.**
+- The recommendation now leads with "unclear, leaning hit" and the overlap with PLOT. It says the test "is not evidence that the reason exists", so the go bias is gone.
+- The kill criteria are quoted word for word from 0037.
+- The stale lines are refreshed: inputs accepted at 14:53, £1.06 / £1.25 cost mark, 6 minor contradictions, PLOT named as rival, "reads like a thriller" now scored, and the false claim about a £150 cap withdrawn.
+- Decision 3 is dropped, with the correct reason.
+- The paid-ads cost is now £73 to £192 and the payback 10 to 27 months. I re-ran both and they are right.
+- The time to gate 3 (a 10-working-day hard stop) is added.
+- The task for Ryn to open two AI accounts is added to decision 1, with £10 and £15 limits.
+
+**Change 3 (feasibility note, row A1, commit da31a36): done.**
+- The game-product complaint evidence in sections 1 and 5.1 is labelled as such.
+- The fallback for "if PLOT has no 'say your own'" is removed.
+- On branches the reader passed by, the note proposes they stay visible in the tree but are never fed to the AI. This matches the design outlook, and it goes to Ryn as a question.
+
+**The three files agree:**
+- 48p per novel on a budget AI model, £3.39 on a quality one
+- about 5 novels a month within the cost limit on the web, 4 through an app store
+- test spend: expected £36 to £42, £55 across the three releases, £95 worst case, £100 ceiling, £25 first (split £10 / £15)
+- pass marks as accepted at 14:53: openings average 8/10 with none below 7, readers say yes to "keep reading?" at least half the time, cost £1.06 per novel
+
+**Left (non-blocking):**
+- Two status lines are out of date. business-case.md line 13 says "Revision 3 is not committed", but it is (ff0610d). The opportunity analyst's log entry at 14:55 says "Not committed", but it is (d2c1c5a). A Chief of Staff log line would fix both.
+- For the pack (change 4, yours): there are two decisions for Ryn plus the gate. The question on how much a preview shows and whether passed branches are kept is non-blocking. Present it as a question for gate 3, not a third gate 2 decision, unless you want to use the free slot.
+
+**Files re-read for this check:**
+- In full: C:\Users\darry\SaaSFactory\work\P-002\business-case.md
+- Changed lines from commit 503cfcf to HEAD: C:\Users\darry\SaaSFactory\work\P-002\opportunity.md and C:\Users\darry\SaaSFactory\work\P-002\research\2026-12-04-memory-coherence-feasibility.md, plus the feasibility note's pass-mark rows (lines 251, 252, 282 and 312)
+- The newest entries in C:\Users\darry\SaaSFactory\work\P-002\log.md
+
+I edited no files.

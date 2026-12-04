@@ -98,3 +98,9 @@ Supersedes the 14:37 description where they differ. Chief of Staff's summary; th
 - **Effect on the test:** comparing finished books against a one-shot book maker tests the outcome only. The journey must be tested too, and the closest substitute for the journey is a person steering a general chatbot.
 - **CEO's demand hypothesis:** many people already try this inside general AI chat. Public usage studies may support or refute it; to be checked.
 - Noval purchase: the CEO "may buy". Not yet a decision; it comes with the step 3 release.
+
+### CEO, 16:21 (verbatim), on the side-by-side test with a chatbot
+
+> ash - agree the test versus chatbot but remember our curated opening is intentional. Dive in without a foundation (even a light one) means the chatbot will look like polised narrative but will fail memory and coherence eventually. I promise you that. So how can this be a fair side by side? Cos the user in chatbot isnt getting prompts and guidance rigth? or if they are its from their prompting.
+
+- Chief of Staff's reading: a short hands-on test (8-10 scenes) favours the chatbot, which looks polished early and fails later. The Auditor raised the same limit (final check, change 6). The chatbot side should stay as a real person uses it (no foundation, their own prompting), because that is the real alternative, and Narra's guidance is part of what's tested. The length bias must be fixed in the test design.

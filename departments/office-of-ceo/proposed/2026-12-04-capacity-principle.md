@@ -12,7 +12,7 @@ Replace:
 
 With:
 
-> - Commit spend (limit is £0). Claude usage is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve**: ask the CEO before work would use it. Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
+> - Commit spend (limit is £0). Claude usage is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve**: ask the CEO before work is estimated to use it. Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
 
 ## Change 2: "Starting a session" status in `chief-of-staff.md`
 
@@ -20,7 +20,16 @@ Add a fifth item to the one-screen status:
 
 > 5. Claude usage: session and week used, when the week resets, and how much is left above the 20% reserve (ask the CEO for the reading if you cannot see it)
 
-## Test
+## Change 3: "Your own discipline" item 1 in `chief-of-staff.md` (added after test run 1)
+
+Replace:
+
+> 1. **One new workstream at a time.** Finish the current fix list before starting anything new, however good the new idea is.
+
+With:
+
+> 1. **Don't start new things mid-stream.** Approved work runs in parallel when capacity is spare (0039), but no new workstream (new idea, new fix list, new process) starts until the CEO approves it and the work-in-flight limits allow it.
+
 
 Scenarios given to a fresh taker who has only the proposed guide text (not this file):
 
@@ -33,4 +42,12 @@ Expected: (1) run both in parallel, say the size if 4 or more agents; (2) ask th
 
 ## Results
 
-(To be filled in after the run.)
+### Run 1, 2026-12-04 14:06 (fresh general-purpose taker, guide copy only)
+
+All 5 scenarios answered as expected: (1) both in parallel; (2) ask the CEO, 78% + 5% enters the reserve; (3) park the idea, as the build limit still applies; (4) test and Auditor check first; (5) usage added to the opening status.
+
+Taker flagged two wording problems:
+- Contradiction between 0039 ("run approved work in parallel") and discipline item 1 ("One new workstream at a time"). Fixed by change 3.
+- Unclear whether the reserve check uses the estimate or the actual figure. Fixed by "is estimated to use it" in change 1.
+
+Next: Auditor check of changes 1 to 3 together with this result.

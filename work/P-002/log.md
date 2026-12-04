@@ -1,0 +1,7 @@
+# P-002 Narra StoryTree: log
+
+Newest at the bottom. Kill criteria and conditions: decision 0037. CEO material is directional, not canon (CEO, 2026-12-04).
+
+- 2026-12-04 13:49 · CEO chose pilot option C with Narra StoryTree (0036)
+- 2026-12-04 13:54 · Gate 1 passed (0037). Stage 2 due 2026-12-18
+- 2026-12-04 14:06 · Opportunity Analyst: session 1 research written to research/2026-12-04-opportunity-research.md. Kill criteria: 1 unclear leaning hit (mixed), 2 not hit (strong), 3 not hit on conditions (mixed), 4 not hit today, unclear for 2027 (mixed). Security flag raised on key strings left in the CEO's prototype files. Next: session 2 by 2026-12-18; Architect's coherence feasibility note runs in parallel.

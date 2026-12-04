@@ -1,64 +1,92 @@
-# P-002 kill criterion 1, re-judged against the CEO's ideation description
+# P-002 kill criterion 1, re-judged against the CEO's ideation description (revision 2)
 
-**Verdict: unclear, now leaning not hit, but only on paper. Evidence that readers want it is still weak, or slightly negative.** The earlier verdict was "unclear, leaning hit".
+**Verdict: unclear, with no lean either way.** On paper the reasons to choose Narra are stronger than in the gate 2 pack, but every one is unproven. Demand evidence is now **mixed and weak**: people do write fiction with chatbots, but heavily skewed. The earlier verdict was "unclear, leaning hit".
 
-- **Owner:** Business Case Analyst. Independent re-judgement; needs a checker (Auditor) before it reaches the gate 2 pack.
+> **Revision 2** applies the Auditor check (`reviews/2026-12-04-auditor-criterion-1-rejudge-check.md`, READY WITH CHANGES) and the CEO's input that "the joy is in the journey" (brief.md).
+> 1. The difference from PLOT is restated, and the lean is dropped.
+> 2. A single criterion 1 rule is proposed. It tests the journey as well as the book, and includes a steered-chatbot comparison.
+> 3. The CEO's chatbot-demand hypothesis has been checked against published studies.
+> 4. The Auditor's points 4 to 7 are applied.
+
+- **Owner:** Business Case Analyst. **Checker:** Auditor.
 - **Criterion (0037):** "no clear reason to choose Narra over the 5 biggest rivals".
-- **Read in full:** `brief.md` up to the end of "What goes in which version", plus `opportunity.md`, `business-case.md` and `gate-2-pack.md`. I wrote the verdict before reading "Effect on gate 2". Rival facts come from web pages opened today. I didn't try any app myself.
+- **Read in full:** `brief.md` up to "What goes in which version", plus the CEO's input quoted below, `opportunity.md`, `business-case.md`, `gate-2-pack.md`, the Auditor check and `research/2026-12-04-poc-test-revision-4.md`. I opened the rival pages and studies on 2026-12-04 but didn't try any app. The new app claims (Noval, Nellie, Sudowrite, Storytize, ImagineThis) are **unverified** (Auditor).
 
-## What changed in the product (CEO's words, brief.md)
-1. **The reader brings a seed:** "take those embryonic ideas for a character or plot or world and guide you to a point of clarity".
-2. **A narrator that knows story craft** proposes moves and gives its reasons ("consider a flashback to Kyle's youth... It will help frame why he's not prepared to back down").
-3. **Nothing is truly locked.** The reader can go back and take another branch.
-4. **A finished book:** an editing pass tightens it "in the round", and it downloads as an ebook to Kindle (a paid feature).
-5. **Later:** a shared library where readers can remix each other's books.
+## What changed in the product (CEO's words)
+- The reader brings a seed ("embryonic ideas for a character or plot or world").
+- A craft-aware narrator suggests moves ("consider a flashback to Kyle's youth...").
+- "Nothing this truly locked": the reader can go back.
+- An edited ebook download (paid). Later, a shared library with remixing.
+- **CEO's input on the product:** "the joy is in the journey, the curation. Coming up with a character, seeing the situation turn real. The ebook is an outcome."
 
-The product moves from "an AI story you steer" towards "the book you always imagined, made for you". So the closest rivals now come from two directions: AI story apps where you steer, and AI book makers that produce a finished book.
+**What the CEO traded:** "preview before locking" and "a tree you can only look back down" (two of the gate 2 pack's three differences from PLOT) are gone or changed. They are replaced by going back, craft suggestions and the ebook. The "ghost writer" framing pulls Narra towards would-be authors. **Because the product is the journey, the closest substitute is a person steering a general chatbot.** The book makers compete only on the outcome.
 
 ## The rivals that are now closest
-| Rival | One plain line | Shares with Narra | Lacks (from listings, not hands-on) | Scale |
+| Rival | One plain line | Shares with Narra | Lacks (from listings, not hands-on) | Scale (ratings are a weak stand-in for usage) |
 | --- | --- | --- | --- | --- |
-| **PLOT** (Korea) | AI writes a story page by page; reader picks A or B or types a line | Reader not writer; "your one line" seed; steering | No going back, no export or ebook, no craft suggestions, no book-shaped ending mentioned ([plotai.app](https://plotai.app/)) | 1 US rating |
-| **Noval** (Dainware) | Describe a plot, characters or setting, or name a book or film you loved, and get a "full-length" AI book | Seed, start from books you love, a finished book priced by pages ($2.99 for 100 pages to $9.99 for 500), download | No steering at all; one-shot generation "in seconds" ([App Store](https://apps.apple.com/us/app/-/id6747257752)) | 4 ratings, 3.0 |
-| **Nellie** (Buzzle) | "Describe your idea and this AI book creator builds the whole story", with cover, audio and PDF/EPUB export | Seed to finished ebook | No scene-by-scene choices; aimed at would-be authors; plans $10 to $199 ([App Store](https://apps.apple.com/app/id6738056993)) | 58 ratings, 4.8 |
-| **Sudowrite Story Engine** | Writers' tool: a premise, characters and style become an outline of beats, then full chapters | Craft-led structure, whole novel, export (.docx) | Made for writers, who edit the prose; no EPUB found; a reviewer saw character details drift by chapter 15 ([docs](https://docs.sudowrite.com/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/exporting-files/3NtVWXcnwYaRCmPW2iwcCB); [review](https://ucstrategies.com/news/sudowrite-review-i-tested-the-22-month-ai-against-chatgpt-across-70000-words/)) | Established brand; about $10 to $25+ a month (sources conflict) |
-| **Storytize / ImagineThis** | Small AI story apps: extend or steer a story, then export a PDF "for any e-reader" | Custom seed (Storytize), choices (ImagineThis), e-reader export | No craft narrator, no going back, no book-shaped arc mentioned ([Storytize](https://apps.apple.com/us/app/-/id6743863585); [ImagineThis](https://apps.apple.com/us/app/-/id6745189338)) | 39 ratings / none |
-| **General chatbots** (ChatGPT, Claude, Gemini) | Ask an AI assistant for a story from your idea and steer it yourself | Everything, if the reader manages it: seed, craft advice on request, going back, a file at the end | The reader runs it all; the CEO's trials fell apart over length (**CEO direction, to confirm**) | 64% of UK adults used one (Ofcom) |
+| **General chatbots** (ChatGPT, Claude, Gemini) | Ask an AI assistant for a story from your idea and steer it yourself | The whole journey, if the reader drives it: seed, choices, craft advice on request, going back | The reader runs it all; the CEO's trials fell apart over length (**CEO direction, to confirm**) | 64% of UK adults used one (Ofcom). **The biggest and closest rival** |
+| **PLOT** (Korea) | AI writes a novel page by page; the reader picks A or B or types a line; the AI writes the ending when the reader stops | Reader not writer; one-line seed; steering; an ending; about 270 pages for $6.49 | No mention of going back, export, craft suggestions or a *planned* arc ([plotai.app](https://plotai.app/)) | 1 US rating; 40 languages; almost weekly releases |
+| **Noval** (Dainware) | Describe a plot, character or setting, or name a book you loved, and get a "full-length" AI book | Seed; a finished book priced by pages ($2.99 to $9.99) | No steering: no journey ([App Store](https://apps.apple.com/us/app/-/id6747257752)) | 4 ratings, 3.0 |
+| **Nellie** (Buzzle) | "Describe your idea and this AI book creator builds the whole story", with PDF/EPUB export | Seed to ebook | No scene-by-scene choices; $10 to $199 plans ([App Store](https://apps.apple.com/app/id6738056993)) | 58 ratings, 4.8 |
+| **Sudowrite Story Engine** | Writers' tool: a premise and characters become beats, then chapters | Craft-led structure, whole novel, .docx | For writers who edit; a reviewer saw drift by chapter 15 ([docs](https://docs.sudowrite.com/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/exporting-files/3NtVWXcnwYaRCmPW2iwcCB); [review](https://ucstrategies.com/news/sudowrite-review-i-tested-the-22-month-ai-against-chatgpt-across-70000-words/)) | Established; about $10 to $25+ a month |
+| **Storytize / ImagineThis** | Small AI story apps: extend or steer a story, then export a PDF | Seed or choices; e-reader export | No craft narrator or going back mentioned ([Storytize](https://apps.apple.com/us/app/-/id6743863585); [ImagineThis](https://apps.apple.com/us/app/-/id6745189338)) | 39 ratings / none |
 
-Still relevant but no longer the closest: Kindle+, Audible, Wattpad and Choices. They compete for the same evening and money, but none makes your book. Wattpad becomes relevant again once the shared library and remixing arrive (later, not version one).
+Not closest: Kindle+, Audible, Wattpad and Choices (same evening, same money; no journey of your own). Wattpad matters again with the later library.
 
-## Is there a clear reason to choose Narra? On paper
-- **Yes, more clearly than in the gate 2 pack.** No single product found combines all five: (1) the reader's own seed, (2) scene-by-scene steering, (3) a narrator suggesting craft moves with its reasons, (4) free rewind, and (5) a finished, edited ebook. Every piece exists somewhere, but not together.
-- **Against PLOT** the difference is now a different promise, not three interface details. PLOT sells an open-ended "daydream" you read. Narra sells a finished book you keep. That is easier for a buyer to grasp.
-- **Against the book makers** (Noval, Nellie): you shape the book choice by choice and see it grow, instead of getting a book "in seconds". Whether readers value that is exactly what nobody has measured.
-- **Against Sudowrite:** Sudowrite is for people who want to write and publish. Narra is for people who never will. Different buyer, but the same engine behind it.
-- **Against DIY chatbots:** the reason is coherence across a whole book plus craft that the reader doesn't have to supply. That is a quality claim. Only a read can show it.
+## Is there a clear reason to choose Narra? On paper: possible, all unproven
+- **Against chatbots (the main test):** the reader doesn't have to drive. Narra offers choices, craft moves and coherence across a whole book. That is a quality and experience claim, and nobody has seen it working.
+- **Against PLOT:** a planned whole-book arc, craft suggestions, going back and an edited ebook, **all unproven**. PLOT already sells "a novel you read, not write", with an ending.
+- **Against the book makers:** the journey itself. They give an outcome "in seconds".
+- **Why no lean:** the earlier lean rested on PLOT "not sharing the end promise", which was overstated. Without it, all that is left is an unproven combination of pieces.
+- **Copying:** PLOT could add export and going back, and Noval or Nellie could add steering, each within weeks. The chatbot labs could ship "story mode" at any time. The craft narrator is the hardest part to copy, and it is unproven.
 
-## Is there evidence that readers want it? Weak, and slightly negative
-- **For:** adults pay for steerable fiction (Choices, Choice of Games); the CEO's Fighting Fantasy roots (one person's view); thrillers sell strongly.
-- **Against:** at least six AI "your book" or "your story" apps are live, and none shows traction (1, 0, 4, 39 and 58 ratings). This is crowded and unrewarded so far. It could mean low demand or simply poor products. We can't tell which.
-- **None found:** surveys, search data or reviews showing readers want to *steer* rather than just receive their book.
-- **New risk:** "AI writes your book" is a crowded, low-trust category on the app stores. Narra could be filed alongside the generators. Positioning must make the reading experience the product, not the file.
-- **Copyability (a risk, not the test):** PLOT could add export and rewind in weeks. The craft narrator is the hardest part to copy, and it is unproven.
+## Demand: the CEO's hypothesis checked ("a lot of people try to do it within the chat llm")
+| Study (date) | Data | Finding |
+| --- | --- | --- |
+| OpenAI and NBER, *How People Use ChatGPT* ([NBER w34255](https://www.nber.org/papers/w34255), Sept 2025) | Representative sample of ChatGPT messages to July 2025 | Games and role play **0.4%** of messages (corroborated by several reports). "Write fiction" about **1.4%** (secondary only, [The Register](https://www.theregister.com/2025/09/16/chatgpt_usage_study/) and others; not confirmed in the paper) |
+| Anthropic, support and companionship ([page](https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship), 27 Jun 2025) | Claude.ai Free and Pro | Companionship plus role play **under 0.5%**. Story writing was excluded as "a major use case" in earlier research, with no figure given |
+| Washington Post analysis of WildChat ([summary](https://www.simonwillison.net/2024/Aug/4/what-do-people-really-ask-chatbots), Aug 2024) | 458 sampled conversations from a free research chatbot | **21%** creative writing and role play |
+| Gupta, Antoniak and Walsh, *AI Fiction in the Wild* ([arXiv 2606.22748](https://arxiv.org/abs/2606.22748), Jun 2026) | About 573,000 English WildChat conversations (ChatGPT via a free research front end) | **Over a third** involve fiction. That falls to **7.1%** with one conversation per user. **2%** of fiction users make over 80% of fiction chats. Fanfiction 49%, explicit 27%; "infinite story demanders" revise similar stories over and over (the last figures are secondary, via news reports) |
 
-## Why not "not hit" yet, and why not "hit"
-- **Not "not hit":** the reason rests on a combination and on a quality claim (craft, whole-book coherence) that nobody has seen working. No demand evidence.
-- **Not "hit":** no rival found offers the combination, and the closest one (PLOT) no longer shares the end promise.
+**Reading.** **Partly supports the CEO.** People do write fiction with chatbots. At ChatGPT's scale even about 1% is a very large absolute number, and the open-data studies find a lot of it. But:
+- In the representative data it is a small share of use.
+- It is driven by a small group of heavy users.
+- It is dominated by fanfiction and explicit content rather than "my own thriller".
+- No study shows anyone would pay to leave a free chatbot for this.
 
-## What the proof of concept's blind read must now compare against
-Use the same seed for every entry, judged blind by calibrated readers on the existing marks (opening 8/10, "would you keep reading?", coherence):
-1. **PLOT**, steered with the same choices (free pages; QA checks the terms first). This tests the steering loop.
-2. **A one-shot book maker** (Noval or Nellie) given the same seed. **This is new and the most important.** If readers prefer a book generated in one go, steering and craft suggestions are not a reason to choose Narra. Noval's cheapest book is about $2.99, so this is a spend item for the CEO (£0 limit).
-3. **A DIY chatbot run:** a person steers a general chatbot with the same seed and asks it for craft suggestions. The planned "cached whole transcript" baseline partly covers this, but it isn't how a reader would actually do it.
-4. **Two extra measures:** how often readers pick the narrator's craft suggestions over the plain options, and a direct question, "Would you want this as a book to keep?"
+The heavy users who revise the same stories are a real, intense niche, and they match going back and the journey. The explicit share matters for criterion 4 (adults only, no sexual content).
 
-**To flip criterion 1 to "not hit":** Narra beats both PLOT and the one-shot maker on "keep reading", and its craft suggestions are picked or valued.
-**To flip it to "hit":** the one-shot maker matches Narra, meaning steering adds nothing readers notice.
+**Overall:** demand moves from "weak, slightly against" to **mixed, weak**. Against it: seven or more AI story or book apps with 0 to 192 ratings (PLOT, Noval, Nellie, Storytize, ImagineThis, StoryZone, Immersive Novels). For it: the chatbot fiction studies, Character.AI's "Stories" mode, and adults paying for steerable fiction (Choices, Choice of Games). "Thrillers sell" counts for less now that Narra covers any genre.
 
-Caveat: the editing pass isn't in the proof of concept, so Narra's book will be unedited when it goes up against "finished" generated books. Note this in the read rather than adding scope.
+## Proposed single rule for criterion 1 (for the Tech Lead to adopt into revision 4)
+> **Criterion 1 is passed (not hit) only if Narra wins the journey and doesn't lose on the book.**
+> 1. **Journey (hands-on, the main test).** Each outside tester (at least 3; the CEO may take part but isn't counted) brings their own seed. They steer Narra and a general chatbot of their choice for about 10 scenes each, in alternating order. Then they answer: "Which would you rather keep going with?" **Won** = more than half choose Narra. **Lost** = more than half choose the chatbot. **Level** = a split.
+> 2. **Craft:** blind readers choose the narrator's craft suggestion at least 1 time in 3 (revision 4's bar).
+> 3. **Book (blind read of script B, same seed, same points).** On "would you keep reading?", Narra is **not behind** PLOT, the Noval book or the scripted chatbot run. "Behind" means lower by more than one reader's answer.
+> - **Pass:** 1 won, 2 met and 3 met.
+> - **Fail (hit):** 1 lost, or 3 behind any comparison.
+> - **Tie (hit):** 1 level, or 2 missed. "No clear reason" means a tie counts as a hit. The CEO keeps his right to overrule (0037).
+> - A coherence failure is judged under the existing kill signal, not under this rule.
 
-## Against the Chief of Staff's reading (read after the verdict above)
-- **Agree:** the direction (away from "leaning hit"); keeping "on paper" separate from "demand"; and that the proof of concept must change to test the reader's own seed, craft suggestions and going back down a branch.
-- **Disagree, wording:** "clear reasons on paper" goes too far. The reason is a combination of pieces that all exist separately, plus a quality claim nobody has seen. I would keep it at **unclear, leaning not hit**.
-- **Disagree, demand:** it isn't just "unproven". Six or more AI "your book" apps with almost no ratings is a weak signal *against* demand, and it should be shown to the CEO.
-- **Disagree, the test:** "the blind read against PLOT is still the real test" is no longer enough. PLOT now matches only the steering loop. The book makers (Noval, Nellie) and do-it-yourself chatbots match the finished-book promise. The blind read needs a one-shot book maker as well (point 2 above), or criterion 1 can't be settled.
+**Why a hands-on journey test:** a blind read of excerpts judges the book, which the CEO calls "an outcome". Only steering it yourself tests "coming up with a character, seeing the situation turn real", and the closest substitute for that is the reader's own chatbot. That answers Auditor change 3.
+
+**Limits, stated plainly:**
+- Three to five testers is a small sample. It can show a clear reason, but it can't prove a market.
+- Outside testers means inviting people. We would keep their answers only, and the CEO decides who takes part (personal data, 5.1).
+- The CEO isn't counted because it's his product.
+- The test needs a plain text interface a person can steer. **The Tech Lead must confirm the proof-of-concept harness can host one.** If it can't, the journey part moves to the clickable prototype, and criterion 1 can only be part-settled at stage 3. The CEO should know that before gate 2.
+
+**Differences from revision 4:**
+- It adds the journey test.
+- The chatbot comparison now counts towards the pass.
+- A tie no longer passes.
+- It keeps "no lower than" (with a one-answer margin) and the 1-in-3 craft bar.
+
+Caveats: Narra's book is unedited (the editing pass is later); Noval costs up to £8 (the CEO's decision at step 3).
+
+## Against the Chief of Staff's reading (read after the first verdict)
+- **Agree:** moving away from "leaning hit"; separating paper from demand; changing the proof of concept.
+- **Disagree:**
+  - "Clear reasons on paper" goes too far.
+  - Demand was weakly against. It is now mixed, after the chatbot studies.
+  - PLOT alone can't settle criterion 1. The rule above is needed.

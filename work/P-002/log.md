@@ -39,3 +39,4 @@ Newest at the bottom. Kill criteria and conditions: decision 0037. CEO material 
 - 2026-12-04 14:56 · Business case: Auditor change 2 applied. Criterion 1 "Unclear, leaning hit" with PLOT quoted; stale lines refreshed; decision 3 dropped (wrong premise); two CEO decisions remain: the £25 first release including the laptop task to open two AI accounts (£10 and £15 limits), and adults only
 - 2026-12-04 14:57 · Auditor re-check: READY. Stage 2 evidence complete. Note: opportunity.md (d2c1c5a) and business-case.md (ff0610d) are committed, whatever earlier status lines said. Provider decision record owner: Architect, before step 1 (not needed for gate 2). Gate 2 pack to the CEO
 - 2026-12-04 14:58 · Gate 2 pack written (gate-2-pack.md) and sent to the CEO; D-015 to D-017 in decisions-waiting
+- 2026-12-04 15:10 · Throttle lowered as instructed (0045): no new agents; the running read-only checkers fix (review fix 5) may finish and be filed

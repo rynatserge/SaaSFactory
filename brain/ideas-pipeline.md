@@ -32,9 +32,6 @@ None yet. The CEO has many ideas to add.
 | 2026-12-04 | P-002 | Passed gate 1; stage 2 research starts (0037) |
 | 2026-12-04 | P-002 | Entered the pipeline at stage 1 as the pilot venture (0036) |
 | 2026-12-04 | P-001 | Paused in stage 2 until the pilot venture is chosen (0036) |
-| 2026-11-28 | P-001 | Kill criteria confirmed (0019); stage 2 research resumed |
-| 2026-11-28 | P-001 | v1 ratified; phase 1 scope adds basic email (0010) |
-| 2026-11-28 | P-001 | Entered pipeline as the pilot; passed gate 1 (CEO decision) |
 
 ## Pilot success criteria
 

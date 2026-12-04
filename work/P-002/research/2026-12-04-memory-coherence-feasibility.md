@@ -32,7 +32,116 @@
 | L1 | Recommended: tranche split between the two provider accounts | **Done.** Step 1: £1 narrator account / £4 judge account; step 2: £5 / £15; step 2Q: £8 / £7; step 3: £5 / £25. First tranche: £6 / £19. The harness's stop on logged cost is the real control; provider limits are a backstop | 4.2, 5.4 |
 | L2 | Recommended: start the rival play-through during step 2 | **Done.** QA starts it in step 2 at £0. The transcripts are held by QA and scored only in step 3 by the frozen judge | 4.1, 4.2 |
 | F1 | Business Case Analyst: the step figures didn't add up to the stated total; limit figures out of date | **Done.**<br>• **Step costs:** each step now shows its expected spend and its tranche separately: step 1 about £3 to £5 (tranche £5), step 2 about £14 to £18 (£20), step 3 about £18 to £19 (£30). Expected total about **£35 to £41**; the tranches add up to at most **£55**; the difference is slack, mostly in step 3. The old "£45 to £55" (and S1's figures) are replaced. The ceiling stays £100, and the worst case with step 2Q and a second step 2 is £90. Fixed in sections 1, 4.2 and 5.4.<br>• **Exchange rate:** working now uses $1.30 to £1, as `opportunity.md` does.<br>• **Limits:** the cost limit is now $3.25 (web) and $2.76 (app store) at £9.99, from `opportunity.md`, replacing "$3.90 at $12.99" and "$3.33". Heavy-play caps are updated to about 1,050 / 1,480 turns (web) and 890 / 1,250 (app store).<br>• **No pass mark changed.** The step 3 cost guardrail stays at £2.50 per typical month; the app-store case (£2.12) is tighter and is reported alongside it | 1, 4.2, 5.3, 5.4 |
+| B1 | Re-check for the CEO's brief (scene-by-scene reading experience, 3 options plus "say your own", previews, lock = canon, about 300 pages) | **Done.** New "Revision for the CEO's brief" section at the top.<br>• **Cost per novel:** about £0.48 on budget, £3.39 on quality (range £0.35 to £0.69 and £2.54 to £5.08).<br>• **Kill criterion 3:** met on budget up to about 5 novels a month (web) or 4 (app); hit on quality at £9.99.<br>• **Memory and test:** the record is written on lock only. New leakage measure: 0 major leaks from discarded branches. The script becomes about 60 scenes using a fixed choice rule plus "say your own". The whole novel fits in context, so baseline (a) is a strong contender.<br>• **Spend:** expected £36 to £42; tranches unchanged; step 2Q tranche £15 → £20 (account split £11 / £9); worst case £95, ceiling £100.<br>• **Pass marks:** all kept, plus the new leakage measure. A proposal to allow 6 minor contradictions per novel is waiting for the Tech Lead; the bar stays at 3 until then. The cost guardrail is restated per novel (£1.25 at 2 novels a month).<br>• **Rivals:** the CEO has ruled out the old comparators; the Analyst is to name the closest products in the new category for R1 | Revision section, 1, 4.2, 5.4 |
 | L3 | Recommended: do CEO wait days count towards the 10-day hard stop? | **Done: they don't.** The clock pauses at each stop-and-report until the CEO decides; waiting days are reported separately | 4.2, 6 |
+
+---
+
+## Revision for the CEO's brief (2026-12-04)
+
+*Read this first. It updates sections 1, 4 and 5 for the product the CEO has now described (`work/P-002/brief.md`). Where it conflicts with them, this section wins.*
+
+**What changed.** Narra isn't a short-reply, typed-action game. It is a **reading experience**:
+- it is written scene by scene, in long prose;
+- each scene ends with 3 options plus "say your own";
+- the reader can preview where a branch leads before locking it;
+- locked scenes become canon (the "trunk"), and branches that aren't locked are thrown away;
+- a full story should feel like a roughly 300-page thriller.
+
+### R.1 Plain English
+
+- **Cost per finished novel:** about **£0.50 on budget AI models** and about **£3.40 on quality models**. Most of that is simply writing about 90,000 words of prose. Memory, options and previews add about half as much again.
+- **Kill criterion 3 (AI cost under 30% of price):** on budget models it is comfortably met, up to about 5 novels a month per reader at £9.99 (about 4 through an app store). On quality models, even one novel a month breaks the limit at £9.99. That would need a higher price, or charging per novel. Pricing is your decision; the figures are below.
+- **"Lock = canon" helps.** The story record only changes once per scene, when you lock it, using the final text. Previews and discarded branches never change it. That makes the memory simpler and easier to test. It adds one new thing to check: nothing from a discarded branch may leak into the story.
+- **A whole novel now fits in a modern AI's memory** (about 120,000 tokens), so simply giving the AI the whole book becomes a serious option. We should let the test decide between that and the memory design. This is already set up: the whole-story baseline is treated as a real contender.
+- **Proof-of-concept spend:** expected about **£36 to £42**, up from about £35 to £41. The released amounts are unchanged at £5, £20 and £30. Only the optional quality-model check rises, from £15 to £20, and the worst case stays under the £100 ceiling.
+
+### R.2 Technical detail
+
+**Shape assumed** (directional, to be measured):
+- **Length:** 300 pages ≈ **90,000 words ≈ 120,000 output tokens** of locked prose.
+- **Scenes:** about 1,500 words (about 2,000 tokens) each, so about **60 scenes** per novel. The range is 45 to 90, depending on scene length.
+- **Per scene:**
+  - narrator: about 10,000 in (4,000 cached: instructions, world, character) and 2,000 out;
+  - rewrite after a failed check: 10% of scenes;
+  - options call: about 6,000 in (4,000 cached) and 300 out;
+  - previews as short teasers: about 6,000 in and 250 out each, averaging 1.5 per scene;
+  - bookkeeping on lock: 5,000 in and 600 out, small model;
+  - contradiction check on every scene: 5,000 in and 200 out, small model;
+  - consolidation every 5 scenes.
+- **Setup** (world, character, blurb) is negligible.
+- **Prices and exchange rate** are from `opportunity.md` ($1.30 to £1; Claude figures × 1.3).
+
+**(a) Cost per scene and per novel**
+
+| | Budget (gpt-5-mini narrator, gpt-5-nano helpers) | Quality (Sonnet 5 narrator, Haiku 5.5 helpers) |
+| --- | --- | --- |
+| Narrator scene (+10% rewrites) | $0.0062 | $0.0361 |
+| Options | $0.0012 | $0.0078 |
+| Previews (1.5 teasers) | $0.0017 | $0.0110 |
+| Bookkeeping, check, consolidation | $0.0010 | $0.0017 |
+| **Per scene** | **about $0.010** | **about $0.057 × 1.3 = $0.073** |
+| **Per novel (60 scenes)** | **about $0.62 (£0.48)** | **about $4.40 (£3.39)** |
+| Range, 45 to 90 scenes | $0.45 to $0.90 (£0.35 to £0.69) | $3.30 to $6.60 (£2.54 to £5.08) |
+| Floor: the locked prose alone (120,000 output tokens) | $0.24 | $1.56 |
+
+- **Output now dominates.** About 70% of the narrator cost is writing prose. So caching matters less than in the old turn-based model, and the narrator's output price is the main lever. Shorter novels cost proportionally less; shorter scenes don't save much.
+- **Pre-generating all 3 teasers while the reader reads** (a scene takes about 6 minutes to read, which hides all waiting time) costs about $0.70 per novel on budget and $5.26 on quality.
+- **Full-scene previews** (the locked one reused as the scene) cost about $0.78 per novel on budget. Short teasers are the cheaper default.
+
+**(b) Kill criterion 3, per novel**
+
+The limit is unchanged: £2.50 a month (web) or £2.12 (app store) at £9.99, from `opportunity.md`. Reading pace is our assumption, for the Analyst to test: typical 1 to 2 novels a month, heavy 4 to 6.
+
+| Tier | Per novel | Novels a month within the limit (web / app) | Verdict at £9.99 |
+| --- | --- | --- | --- |
+| Budget | £0.48 | about 5.2 / 4.4 | **Met** for typical and most heavy readers; cap at about 5 novels a month (web) or 4 (app) |
+| Quality | £3.39 | under 1 / under 1 | **Hit** even at one novel a month. At £14.99 (limit £3.75 web / £3.19 app), one novel a month fits on the web only |
+
+- **Per-novel pricing break-even** (30% rule, before VAT): at least £1.60 per novel on budget, and at least £11.30 on quality. Pricing is the CEO's decision; this goes to the Analyst.
+- **Better than the turn-based estimate:** a typical month on budget was about £1.43 (600 turns); it is now £0.48 to £0.96. Fewer, longer calls cost less than many short ones.
+- **The verdict is the same as before, but clearer:** budget tier meets the limit, quality tier doesn't. Unknown 2 (can a budget narrator hold coherence?) stays the riskiest point. Long, high-quality prose from a budget model is now also a quality question, which the blind read covers.
+
+**(c) Memory design and the coherence test**
+
+- **Simpler memory.** The story record is written only on lock, from the final locked text. Previews and options **read** the record but never write to it. Discarded branches therefore need no roll-back.
+  - The CEO's "look back down the tree" view is just the trunk plus the locked choice at each fork. Unlocked branches aren't stored beyond the session, which also means less personal data to keep.
+  - The commit point is clean and testable: one record update per scene.
+- **New failure mode: branch leakage.** A fact invented in a preview that the reader didn't lock may later appear as if it happened. The test adds a **leakage measure: 0 major leaks** (judged against the transcript of discarded previews). This is an addition; no existing pass mark is weakened.
+- **The whole novel now fits in context** (about 120,000 tokens, well inside a 400,000-token window). The "hard ceiling" argument in 5.3 mostly falls away for a single novel; it still applies to sequels and series.
+  - **Cost on budget:** the cached whole-novel approach is about $0.90 to $1.00 per novel, including a full-price resend at each session start after the cache expires. That is close to the memory design's $0.62.
+  - **Cost on quality:** it is much dearer, because 2.5 calls per scene each re-read the book.
+  - So on budget models the deciding question is **recall quality at around 100,000 tokens**, which "Context Rot" says falls with length and which varies by model. The test already treats baseline (a) as a real contender. A Pass for "whole novel plus a story record used for checks" is an acceptable outcome; the hybrid (3.3, point 7) becomes the natural candidate.
+- **Test script changes** (written in step 0, at no cost):
+  - **Unit:** 100 turns becomes about **60 scenes** (a full novel), with the reload at scene 30.
+  - **Reader choices:** a fixed script can't pick generated options by their content. So the script follows a fixed choice rule (for example, option 2, 1, 3, ... by position). It uses **"say your own"** for every planted fact, return, trap and steer, so planted material stays under our control.
+  - **Probes:** asked out of band (outside the story) through the same context assembly the narrator uses. The pass mark is unchanged (9 of 10).
+  - **Characters and threads:** characters are reintroduced after at least 10 scenes away; returns come at gaps of 5 to 40 scenes.
+  - **Scope:** only the locked trunk is scored for contradictions; previews are scored only for leakage.
+- **Pass marks.** All are kept, with one proposal for the Tech Lead.
+  - *Proposal:* "3 or fewer minor contradictions" was set for about 12,000 words of short replies. A novel is about 90,000 words. I propose **6 or fewer minor per novel**, which is still stricter per word than before.
+  - **Until the Tech Lead agrees, the bar stays at 3.**
+  - "0 major" is unchanged.
+  - The cost guardrail stays **£2.50 per typical month**, now measured as cost per novel × 2 (the assumed typical pace), so **£1.25 or less per novel**. The budget tier (about £0.48) passes; the quality tier fails, as before.
+  - Speed: first word of the locked scene within 3 seconds (instant if a preview is reused).
+- **Rivals (R1).** The CEO has said AI Dungeon, Character.AI, Friends & Fables and Hidden Door are not comparable ("thats not what this is"). The rival play-through therefore needs the closest products in the new category, which the Analyst should name. If none is suitable, R1's fallback applies: Pass rests on the blind read against baseline (a), flagged as weaker evidence.
+
+**(d) Proof-of-concept spend**
+
+- **Per run (budget tier):** a 60-scene, 3-system run costs about $2.00. Judging is about $0.02 per scene, because the judge reads 2,000-token scenes plus the ledger: about $1.20 per system run. A full 3-system judged run is about $5.60, against $4.50 before.
+- **Cheaper tuning:** step 2 tuning rounds use **30-scene half-novels** (about $0.55 each), with full novels kept for the rehearsal run and the two confirmation runs.
+- **The 200-turn stretch run** becomes a **90-scene "long novel"** run (candidate against baseline (a)).
+
+| Step | Expected (was) | Expected (now) | Tranche |
+| --- | --- | --- | --- |
+| 1. Smoke test (10 scenes) | £3 to £5 | £3 to £5 | £5 (unchanged) |
+| 2. Rehearsal | £14 to £18 | £13 to £17 | £20 (unchanged) |
+| 3. Scored test | £18 to £19 | about £20 | £30 (unchanged) |
+| **Steps 1 to 3** | **£35 to £41** | **£36 to £42** | **£55 (unchanged)** |
+| 2Q quality diagnosis (if needed; candidate and baseline (a) only) | about £13 | about £16 | **£20 (was £15)**: narrator account £11, judge account £9 |
+| Worst case (all tranches, including 2Q and a second step 2) | £90 | **£95** | Ceiling £100 unchanged |
+
+First tranche unchanged: **£25** (steps 1 and 2).
 
 ---
 
@@ -49,7 +158,7 @@
 
 **Recommendation:** make the stage 3 proof of concept **required**, and make it about this one question. The riskiest assumption is: *"An automatically maintained story record stays accurate enough over 100+ turns that a budget-priced narrator makes no more than a handful of contradictions, at a cost that keeps a typical player under the limit."* If that fails, Narra has no edge over the rivals at a price that works, and you should know before we build anything else.
 
-**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. As you asked, the test is run in steps so that money is released a little at a time and nothing big has to be redone. Building the test costs nothing. Then come a smoke test (up to £5), a rehearsal (up to £20) and a final scored test (up to £30), each with a pass mark before the next step starts. We expect to spend **about £35 to £41**. The three amounts released add up to at most **£55**, which leaves room for retries. There is an overall ceiling of **£100** (down from £150) if something needs a second try. The first request would be **£25** (smoke test and rehearsal), with a report to you after the smoke test.
+**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. As you asked, the test is run in steps so that money is released a little at a time and nothing big has to be redone. Building the test costs nothing. Then come a smoke test (up to £5), a rehearsal (up to £20) and a final scored test (up to £30), each with a pass mark before the next step starts. We expect to spend **about £36 to £42** (updated for your brief; see the revision section). The three amounts released add up to at most **£55**, which leaves room for retries. There is an overall ceiling of **£100** (down from £150) if something needs a second try. The first request would be **£25** (smoke test and rehearsal), with a report to you after the smoke test.
 
 ---
 
@@ -262,7 +371,7 @@ In **each** of the 3 paired runs on script B (same script, same narrator model):
 | **Step 0. Build at no cost** | QA or the Product Manager write scripts A, B and a spare C (rules below), the fact-ledger rules and the 10 planted contradictions. The builder builds the test harness with a **stand-in narrator** that replays canned text, so no AI calls are made. Module 7 is ported as baseline (b) with the column fix (C7). The judge's instructions are drafted and dry-run inside Claude Code sessions on the CEO's third trial transcript, which already has known errors (2.2). Before step 1: AI provider decision record, Security reports for any packages, keys in session environment variables, and each provider account's spending limit set to its share of the released tranche (split below) | **£0** (Claude plan only) | The harness plays a 100-turn script end to end on the stand-in. It writes and reads the story record, survives a fresh-process reload at turn 50, logs cost and timing for every call, and stops itself when logged spend reaches the tranche. The Tech Lead signs off scripts A, B and C and the scoring rules. The judge dry-run finds the errors listed in 2.2 | No money at risk. Fix until met; then ask for the first tranche |
 | **Step 1. Smoke test** | A 20-turn story on budget models: candidate and both baselines. The **real** scoring judge (the model that will be used in step 3) runs on these turns and on a transcript copy with the 10 planted contradictions | **Tranche £5** (expected about £3 to £5, depending on retries) | The story record is written and read back correctly every turn, including after a reload. The judge catches **at least 9 of 10** planted contradictions (same bar as 4.1). Cost and speed are measured per turn | **Fix** and retry within the £5, up to 3 attempts. **Stop and report** if still failing: that means a plumbing or judge problem, not a verdict on coherence. **Continue** to step 2 when met. The CEO gets a short note either way |
 | **Step 2. Rehearsal on script A** | (a) One full 100-turn run of all three systems on script A, judged on every turn, and a person who is not the builder labels 20% of turns to validate the judge. (b) A tuning loop on the candidate only, judging just the probe, return, trap and reload turns (about 40 of 100) to save money. (c) Confirmation: two consecutive full candidate runs plus one run of each baseline, judged on every turn. (d) **Freeze** (M2, below). In parallel and at £0, QA starts the rival play-through on script B | **Tranche £20** (expected about £14 to £18: a about £3.50; b about £0.65 a round, up to 15 rounds; c about £4.50) | **Judge validated**: at least 80% of the person's contradictions found, no more than 20% false flags, 9 of 10 planted. **Candidate meets every absolute threshold in 4.1 and both baseline margins on script A in both confirmation runs**, within the cost and speed limits. The frozen record is written and checked by the Tech Lead | **Fix and re-run this step only.** **Stop early and report** if, after (a) and 5 tuning rounds, the candidate still has 3 or more major contradictions or is not ahead of module 7: the gap is too big to tune away. If the tranche is spent without passing, stop and report the breakpoints. The CEO chooses: one more step 2 tranche (about £20), the quality-tier diagnosis (step 2Q), or stop. A stop here is reported as Rework under the catch-all, with the evidence set out plainly; the CEO can still kill at gate 3 |
-| **Step 2Q. Quality-tier diagnosis (only if step 2 fails)** | The same rehearsal on a quality-tier narrator, to learn whether the problem is the model or the design. The quality narrator comes from the narrator's provider, so the judge stays independent | **about £10 to £15** | Diagnosis only. **Passing here can never be a Pass**, because the quality tier fails kill criterion 3 (5.3). It tells us whether to rework the design or rethink the price | Report to the CEO with a recommendation |
+| **Step 2Q. Quality-tier diagnosis (only if step 2 fails)** | The same rehearsal on a quality-tier narrator, to learn whether the problem is the model or the design. The quality narrator comes from the narrator's provider, so the judge stays independent | **about £10 to £15** | Diagnosis only (tranche £20 after the brief revision; candidate and baseline (a) only). **Passing here can never be a Pass**, because the quality tier fails kill criterion 3 (5.3). It tells us whether to rework the design or rethink the price | Report to the CEO with a recommendation |
 | **Step 3. Scored test on hidden script B** | Runs only from the frozen record. 3 runs × 3 systems on script B, judged on every turn; the 200-turn stretch run (candidate against baseline (a)); scoring of the rival transcripts (already played by hand at £0 during step 2); the blind read; R1 | **Tranche £30** (expected about £18 to £19, including a reserve for one invalid run; the rest is slack) | The pre-registered outcomes in 4.1: Pass, Rework, Kill signal (as restated for steps, M1), or the catch-all | **No fixing in this step.** Once script B's results have been seen, B can't be used to test a fix, because the builder would then be tuning against it. The result is read straight from the outcomes table. The only re-run allowed is for an invalid run (more than 10 excluded turns), using the same frozen record. If the result is Rework, any fix needs spare script C and a new step 3 tranche, which is a fresh CEO decision |
 
 **Freeze before script B is opened (M2).** At the end of step 2, and before anyone outside QA sees script B, the team writes down and dates a **frozen record** of:
@@ -291,7 +400,7 @@ The Tech Lead checks it, and it is stored in the work folder before step 3 start
 | --- | --- | --- | --- |
 | 1. Smoke test | £5 | £1 | £4 |
 | 2. Rehearsal | £20 | £5 | £15 |
-| 2Q. Quality-tier diagnosis (if needed) | £15 | £8 | £7 |
+| 2Q. Quality-tier diagnosis (if needed) | £20 | £11 | £9 |
 | 3. Scored test | £30 | £5 | £25 |
 
 Any unspent share stays unspent and is reported. It is not carried into the next step without the CEO releasing that step.
@@ -406,10 +515,12 @@ The pass marks are unchanged.
 | Step 1. Smoke test | about £3 to £5 | £5 | Up to 3 attempts |
 | Step 2. Rehearsal on script A | about £14 to £18 | £20 | Includes judge validation, the confirmation runs and the freeze; the rival play-through runs alongside at £0 |
 | Step 3. Scored test on script B | about £18 to £19 | £30 | Includes the 200-turn stretch run, rival scoring and a reserve for one invalid run; about £11 of slack |
-| **Planned path (steps 1 to 3)** | **about £35 to £41** | **£55** | Split between the two provider accounts as in 4.2 |
-| If needed: step 2Q quality-tier diagnosis | about £13 | £15 | Only if step 2 fails |
+| **Planned path (steps 1 to 3)** | **about £35 to £41 (about £36 to £42 after the brief revision)** | **£55** | Split between the two provider accounts as in 4.2 |
+| If needed: step 2Q quality-tier diagnosis | about £13 (about £16 after the brief revision) | £15 (**£20** after the brief revision) | Only if step 2 fails |
 | If needed: a second step 2 tranche | about £14 to £18 | £20 | Only if step 2 fails and the CEO chooses to continue |
-| **Worst case (all tranches released and spent)** | | **£90** | Under the £100 ceiling |
+| **Worst case (all tranches released and spent)** | | **£90 (£95 after the brief revision)** | Under the £100 ceiling |
+
+*The per-step expected figures for the scene-based product are in the revision section at the top (R.2 (d)). Where the two differ, the revision section wins.*
 
 **First tranche to ask the CEO for: £25**, covering steps 1 and 2 (narrator-provider account £6, judge-provider account £19). It has no slack: step 1 is at most £5 and step 2 at most £20, and the harness stops at those amounts. The team must stop and report to the CEO after step 1 (a short note, not a new approval). It goes into step 2 only if step 1's exit test is met. If the CEO prefers, he can release £5 for step 1 alone and decide on step 2 after the report. That costs one extra round of approval and a day or two of waiting.
 

@@ -225,3 +225,47 @@ Read: `work/P-002/brief.md` in full and the "Revision for the CEO's brief" secti
 **Not blocking:** sections 1, 4.1 and 5 still describe 100 turns. The note says the revision section wins, which is acceptable for now, but the gate 2 pack must quote the revision figures. Fold them into the body at the next tidy-up.
 
 **Verdict on B1: ACCEPTED WITH CHANGES.** Write rulings 1 and 2 into the pass marks, and make B1-M1. After that, a line check is enough.
+
+### 9.6 Line check of N1 (revision 3: rulings applied, the CEO's design notes added)
+
+Read: `work/P-002/ceo-design-notes.md` in full; change-log row N1; sections 3.3 and 4.1 (setup, ledgers, scoring, outcomes, one-line version); the step 0 to 3 rows of 4.2.
+
+**Applied correctly:**
+- Ruling 1, the clustering cap: 6 minor per novel, no more than 2 in any 10 scenes.
+- Ruling 2: £1.06 per novel, or £1.25 web-only, counting everything the reader triggers and excluding the judge.
+- B1-M1: fixed previews, and only locked text counts as history, for every system including baseline (a).
+- Planted counts are written as minimums.
+- PLOT is named as the rival, with the partial-comparison fallback.
+- The CEO's recap rules in 3.3 are consistent with the design. The 4-key recap holds only the current scene, while threads, items and off-stage characters live in the story record, so prototype gap 4 is not brought back. Rejecting invented proper nouns in code is a good, testable rule.
+
+**The new pass marks: measurable, fair, and safe against a weak build?**
+
+| Pass mark | Measurable | Fair | Can a weak build pass? |
+| --- | --- | --- | --- |
+| Opening 8/10 or better | Yes, by blind rating | Yes. Same seed for every system, first opening only, no "regenerate" | **Yes, two ways.** (1) If the readers are AI agents or uncalibrated people, "8/10" isn't the CEO's 8/10. (2) An average can hide one weak opening (for example 9, 9, 6) |
+| "Keep reading?" no worse than baseline (a) and the rival | Yes | Mostly. The order of systems shown should be randomised | **Yes.** If readers say no to everything, the candidate ties and passes. Ties are fine as a check against being drier than the alternatives, but there is no floor |
+| Driver central in no more than 12 of 60 scenes, never 3 in a row | Only partly: "central beat" is a judge's call, and the judge is validated only on contradictions | Not quite. A "say your own" turn that steers to the driver counts against the narrator | **Yes.** A narrator that ignores the driver entirely (0 of 60) passes, and a story that never touches the lead's emotional engine is the flat book the CEO doesn't want |
+| Two new Rework outcomes (opening below 8; "coherent but not gripping") | Yes | Yes. They correctly separate model or prompt problems from memory problems | No; they catch, not pass |
+
+Branch leaks have the same validation gap as the driver mark: "0 major leaks" counts towards Pass, but nothing checks that the judge can find leaks.
+
+**Must fix (4):**
+- **N1-M1. Validate the judge on every judged measure that counts towards Pass, not only contradictions.**
+  - *Leaks:* plant at least 5 leaks into a transcript copy; the judge must catch at least 4.
+  - *Driver-central scenes:* the same non-builder person marks them on the 20% sample. The judge must find at least 80% of them, with no more than 20% false marks.
+  - Until both checks pass, the leak and driver scores don't count.
+- **N1-M2. Driver mark needs a floor and a fair count.**
+  - *Floor:* the driver is central in **at least 3 scenes, at least one of them in the final third** (the note's own reasoning: the midpoint and the climax).
+  - *Fair count:* the script lists any "say your own" turns that deliberately steer to the driver (no more than 3 per script). Scenes answering those turns are excluded from the ceiling count.
+- **N1-M3. Make the opening rating mean the CEO's 8/10.**
+  - At least one reader must be a person; the CEO, if he wishes, since it is his bar.
+  - Every reader also rates, blind and mixed in, the CEO's two anchor openings from his design chat (the one he scored 6/10 and the Arthur Fenkle opening he scored 9/10). A reader's scores count only if they rate the 9/10 opening at least 2 points above the 6/10 one.
+  - Pass needs an average of 8 or better **and** no single opening averaging below 7.
+  - State that what is rated is the opening the CEO defined: about 180 to 220 words, a scene in motion, ending on a "your move" beat.
+- **N1-M4. A floor for "keep reading?"** The candidate must get "yes" on **at least half** of its answers, otherwise the result is Rework ("coherent but not gripping"), as well as being no worse than baseline (a) and the rival. Randomise the order the systems are shown at each checkpoint. The absolute rate still goes to the CEO.
+
+**Not blocking:**
+- The one-line version says everything must hold "in 3 of 3 runs". "Keep reading?" is measured on run 1 only, and the opening is averaged across runs, so word it that way.
+- Add an order of precedence to the outcomes table: Kill signal beats Rework, which beats Pass, when several rows apply.
+
+**Verdict on N1: ACCEPTED WITH CHANGES (N1-M1 to N1-M4).** The new marks are the right things to measure, and they bring in the CEO's two real bars (the opening, and the driver not being the goal). As written, three of them can be passed by a weak or flat build, and two are scored by a judge nobody has checked. After the edits, a line check is enough.

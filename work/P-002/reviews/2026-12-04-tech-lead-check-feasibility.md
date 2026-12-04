@@ -174,3 +174,29 @@ The Architect's reasoning holds. At 100 turns the whole transcript is fully in v
 **Proof-of-concept view (unchanged, updated for revision 2):** required. It must show that a budget-tier narrator with an automatically kept story record meets the absolute thresholds on a hidden script, is no worse than the whole transcript and better than module 7 and a rival, at £2.50 or less per typical player-month. About 2 weeks elapsed, 8 to 12 agent-days, hard stop at 10 working days. AI spend about £80 to £150, with a £150 cap and a stop-and-report at £100 (CEO decision at gate 2).
 
 **Line check (2026-12-04): ACCEPTED.** R1 (rival margin in Pass, and its Rework row), R2 (about £80 to £150 in sections 1 and 5.4), R3 (catch-all outcome) and R4 (200-turn stretch reported by 50-turn block) are all present in section 4.1 and the change log, and they match the conditions in 9.2. The note can go into the gate 2 pack.
+
+### 9.4 Line check of the staged proof of concept (S1, decision 0041)
+
+Checked: change-log row S1, sections 1, 4.2, 5.4 and 6. The pass marks and outcomes in 4.1 are textually unchanged. The cost working agrees with the per-turn figures I accepted earlier: candidate about $0.31 per 100 turns, judging $1.30, stage 3 about $23, planned path £45 to £55.
+
+**What is right:**
+- **"No fixing in stage 3" is the correct rule.** Once script B has been seen, any fix tested on B would be tuned against it, which brings back the loophole T1 closed.
+- Allowing a re-run only for an invalid run stops results being re-rolled until they pass.
+- The stage 2 exit (every threshold on script A in two confirmation runs) is stricter than needed. That is fine, because it is a spend gate, not the pass.
+- Using the real stage 3 judge in stage 1 is right.
+- The early stop in stage 2 is sensible: if the candidate still has 3 or more major contradictions, or isn't ahead of module 7, after 5 tuning rounds, the team stops and reports.
+- **First tranche £25:** makes sense, but it has no slack. Stage 1 is at most £5 and stage 2 at most £20.
+- **£100 ceiling:** makes sense. It covers the planned path plus the quality-tier diagnosis plus one extra stage 2 tranche. A repeat on script C sits above it as a fresh CEO decision, which is correct.
+- **Spend enforced by the harness:** a stop on logged cost is the real control. Provider limits are a backstop, and some providers enforce them late or monthly.
+
+**Must fix (3):**
+- **M1. Kill signal no longer reachable as written.** In 4.1 the kill signal is "fails the absolute thresholds in 2 or more runs on *both tiers*". Staged stage 3 runs only the budget tier on script B, and 2Q runs on script A. So the "both tiers on B" condition can never be met, and a clear failure on B falls into the catch-all as Rework. Restate the kill signal for the staged plan, for example: fails the absolute thresholds in 2 or more of 3 budget-tier runs on B **and** 2Q (if run) also failed on A, or can't beat module 7. Without 2Q evidence, the result is Rework, with the B result reported plainly. This is the one place where staging changed the meaning of an outcome.
+- **M2. Spare script C rules.** Script C must be written in stage 0 together with A and B, by the same non-builder author, to the same shape. It is held exactly like B (out of the builder's reach) and used once only. Once B's results are seen, B becomes development material like A. After C is used there is no hidden script left, so any later attempt needs a new script written by a non-builder. Also add: **freeze and record the candidate's configuration and the judge's instructions and model at the end of stage 2**, before script B is opened. "No fixing" needs a fixed thing to point to.
+- **M3. Name clash.** The test's "stage 0 to 3" collides with the pipeline's stage 3, the proof of concept itself. "Stage 3 allows no fixing" and section 6's "Before stage 3 starts" will confuse the CEO. Rename the test stages to **steps** (step 0 to step 3, step 2Q) throughout 4.2, 5.4, section 1 and the change log.
+
+**Recommended (not blocking):**
+- The narrator and judge are on different providers, so say how each tranche is split between the two accounts' limits.
+- Start the rival play-through on script B during step 2, because Friends & Fables needs 4 days, so it doesn't hold up step 3.
+- The 10-working-day hard stop should exclude days spent waiting for a tranche decision, or say that it includes them.
+
+**Verdict on S1: ACCEPTED WITH CHANGES (M1 to M3).** Staging does not weaken any pass mark. M1 restores the kill path and M2 keeps the hidden-script protection intact across a Rework. After those edits, a line check is enough.

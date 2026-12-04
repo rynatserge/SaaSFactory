@@ -202,3 +202,26 @@ Checked: change-log row S1, sections 1, 4.2, 5.4 and 6. The pass marks and outco
 **Verdict on S1: ACCEPTED WITH CHANGES (M1 to M3).** Staging does not weaken any pass mark. M1 restores the kill path and M2 keeps the hidden-script protection intact across a Rework. After those edits, a line check is enough.
 
 **Line check of M1 to M3 and L1 to L3 (2026-12-04): ACCEPTED.** The kill signal is restated and reachable (4.1). The script C and freeze rules are in 4.2, and the frozen record is checked by the Tech Lead as checker, with the Architect and Builder as makers. "Step" naming is consistent, and "stage 3" now means only the pipeline stage. The split of each tranche between the two provider accounts adds up (£6 + £19 = £25). The rival play-through starts in step 2 and is scored only by the frozen judge. Days waiting for the CEO pause the 10-day clock. Reporting a step 2 stop as Rework under the catch-all is accepted, since the CEO keeps the kill decision at gate 3. The note is ready for the gate 2 pack.
+
+### 9.5 Line check of B1 (revision for the CEO's brief) and two rulings
+
+Read: `work/P-002/brief.md` in full and the "Revision for the CEO's brief" section of the note, with change-log row B1. I reworked the cost per scene and per novel myself. Budget: narrator $0.0062, about $0.010 a scene, $0.62 a novel. Quality: $0.0361 before the 1.3 factor, about $4.40 a novel. These convert to £0.48 and £3.39 at $1.30 to the pound. The limits come out at 5.2 novels a month (web) and 4.4 (app) on budget. The tranche total is 5 + 20 + 30 = £55. The worst case is £95, under the £100 ceiling. All of this is right. Writing the story record only when a scene is locked is a real simplification, and treating the whole-novel baseline as a genuine contender is the honest call.
+
+**Ruling 1: minor contradictions. Accept 6 per novel, with a clustering cap.**
+- **Why:** the scored text is several times longer than before. Keeping 3 would make the bar several times stricter per word and would mostly measure the judge's nit-picking over 90,000 words. Six per novel is still stricter per word than the bar I accepted.
+- **Condition:** no more than **2 minor contradictions in any 10 consecutive scenes**. A reader notices clusters, and the cap stops all six landing together, for example straight after the reload.
+- **Unchanged:** 0 major contradictions; 0 major branch leaks; the margins against both baselines; the planted-element counts (30 facts, 8 returning characters, 6 threads, 15 returns, 10 probes, 5 traps). The new script must keep at least these counts.
+
+**Ruling 2: cost pass mark. Accept a per-novel limit at 2 novels a month, set against the stricter app-store channel.**
+- Using 2 novels a month, the top of the assumed typical range, is the right conservative choice.
+- The sales channel isn't decided, so the pass mark is **£1.06 or less per novel** (the app-store limit of £2.12 a month ÷ 2). If the CEO decides web-only before step 3, it becomes **£1.25**. The budget tier, at about £0.48, passes either way, so this doesn't change the expected result.
+- **Measured cost** covers everything a reader would trigger: narrator, rewrites, options, the previews the script opens, bookkeeping, checks, consolidation and the resend at the reload. It excludes the judge. Also report the 90-scene long-novel cost (informational) and the novels-a-month cap for heavy readers.
+
+**Must fix (1):**
+- **B1-M1. Previews must be the same for every system, and only locked text counts as story history.** The script must fix which previews are opened in each scene (for example, the first two options by position), and all three systems must follow the same rule. Every system, including baseline (a), the whole novel, must carry only the locked trunk as history, never discarded previews. Otherwise baseline (a) would be scored on leaks the candidate is protected from by design, or the reverse. The leak ledger is built from the discarded preview text, as stated.
+
+**Rival:** PLOT (an AI-written story, page by page) is the right rival play-through for R1, if its terms allow. If PLOT has no "say your own" option, the planted material can't be fed in. In that case compare on contradictions and branch leaks over the same number of scenes, plus the blind read, and flag that comparison as partial in the gate 3 pack.
+
+**Not blocking:** sections 1, 4.1 and 5 still describe 100 turns. The note says the revision section wins, which is acceptable for now, but the gate 2 pack must quote the revision figures. Fold them into the body at the next tidy-up.
+
+**Verdict on B1: ACCEPTED WITH CHANGES.** Write rulings 1 and 2 into the pass marks, and make B1-M1. After that, a line check is enough.

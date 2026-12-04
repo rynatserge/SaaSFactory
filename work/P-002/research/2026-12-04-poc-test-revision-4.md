@@ -1,215 +1,245 @@
-# P-002 proof of concept: scope and cost, revision 4.1 (after the CEO's ideation)
+# P-002 proof of concept: scope and cost, revision 4.2 (after the CEO's ideation)
 
-- **Owner:** Tech Lead. **Date:** 2026-12-04, time: set by Chief of Staff. **Status:** draft, not committed. **Checkers:** Architect (re-check of this revision), Auditor before gate 2 is put again.
-- **Amends** `research/2026-12-04-memory-coherence-feasibility.md` (revision 3, accepted). This is an addendum: anything not changed here stands as written there.
-- **Process freeze (0042):** allowed under exception (c), named pipeline item P-002. `improvement-log.md` has no exceptions section, so it is recorded here.
-- **Read in full:** `brief.md` (to the 16:11 entry), revision 3, `gate-2-pack.md`, `ceo-design-notes.md`, `criterion-1-rejudge.md` (revision 2), `reviews/2026-12-04-architect-poc-revision-4-check.md`, `improvement-log.md`, the P-002 log since 14:22. **Not opened:** `opportunity.md`, `business-case.md`, `design-outlook.md`, other reviews.
+- **Owner:** Tech Lead. **Date:** 2026-12-04, time: set by Chief of Staff.
+- **Status:** revision 4.1 is committed (9940a19); revision 4.2 is not yet committed.
+- **Checkers:** Architect (re-check of 4.2), then the Auditor, who re-reads sections 1b and 4b only.
+- **Amends** `research/2026-12-04-memory-coherence-feasibility.md` (revision 3, accepted). Anything not changed here stands as written there.
+- **Process freeze (0042):** exception (c), item P-002, logged in `improvement-log.md`.
+- **Supersedes:** where the numbers in `criterion-1-rejudge.md` (revision 2) differ from **section 1b here**, section 1b applies. The Analyst is asked to record agreement in one line.
+- **Read in full:** `brief.md` (to the CEO's 16:21 entry), revision 3, `criterion-1-rejudge.md` (revision 2), the Architect's check of 4.0 and re-check of 4.1, the Auditor's final check, `gate-2-pack.md`, `ceo-design-notes.md`, `improvement-log.md`. **Not opened:** `opportunity.md`, `business-case.md`, `design-outlook.md`.
 
-> **Revision 4.1** applies:
-> - **The Architect's check:** all 3 blocking changes (C1, C3, C4) and all 12 non-blocking ones, with two adjustments. On C2, rewind and revive are the CEO's own words (15:49), not the team's reading. On C14, the chatbot run is no longer cut first, because it now counts.
-> - **The CEO at 16:11:** "the joy is in the journey ... The ebook is an outcome." A hands-on journey test is added (step 4).
-> - **The Business Case Analyst's single criterion 1 rule:** adopted with three adaptations (section 1b).
-> - **Whether the proof of concept can host outside testers:** yes (section 4b).
+> **Revision 4.2** applies:
+> - **Architect re-check, all 8 changes:**
+>   - Blocking 1: the craft sets are now moot, because "craft picked" is removed (Auditor 10).
+>   - Blocking 2: the tester protocol is set (section 4b).
+>   - Non-blocking 3 to 8: the data table, deletion limits, the hosting fallback, the step 4 entry condition, the corrected sums, and a criterion 1 hit labelled as a kill.
+> - **Auditor final check, all 11 changes:** "won" means 4 or 5 of 5; the invitations are written by the team and forwarded by the CEO; the cuts in change 10; corrected figures; the asks limited at gate 2. Changes 5 and 11 also concern other owners' files; they are listed in section 6.
+> - **CEO, 16:21:** the chatbot side is kept as a real person uses it, and a blind **late-book read** fixes the bias towards the chatbot over a short session. I adopt the Chief of Staff's design, with one tightening (section 1b).
 
 ## In plain English
 
-The test still asks whether a budget AI can write a whole novel that holds together and that people want to keep reading, for about £1 or less. Since the CEO's ideation it also tests:
-- the reader's own half-formed idea;
-- the narrator's story suggestions;
-- going back down another branch;
-- **the journey itself:** at least 5 outside testers each steer Narra and an everyday AI chatbot from their own idea, then say which they'd rather keep going with.
+The proof of concept asks two things:
+1. **Can a budget AI write a whole novel that holds together, for about £1 or less?** This covers the reader's own idea, story suggestions and going back down another branch.
+2. **Is there a clear reason to choose Narra over what people use today, chiefly an everyday AI chatbot?**
+
+To answer the second, 5 outside adults each steer Narra and their own chatbot for about 8 to 10 scenes. They then read, blind, a late chapter from each and say which they'd rather keep going with.
 
 **Cost:**
-- The AI spend rises to about **£40 to £47** (was £36 to £42).
-- A new step 4 for the journey test adds a **£5** tranche.
-- The first ask (£25) and the £100 ceiling don't change.
-- **CEO asks:** who the testers are, with the data rule (needed before step 4), and the Noval book (up to £8, at step 3; he "may buy").
+- Expected AI spend is **£41.50 to £48**, plus up to £8 if the CEO buys one Noval book.
+- The first ask is still **£25**, and the ceiling is still **£100**.
 
-## 1. What stands, what changes, what is new
+**At gate 2 he decides only:** go, kill or rework with the £25, and adults only. The testers (with the privacy notice) and Noval come later.
 
-**Stands (revision 3, section 4.1; pass marks unchanged):**
-- **Contradictions:** 0 major; 6 or fewer minor, no more than 2 in any 10 scenes.
-- **Preview leaks:** 0 major.
-- **Recall:** probes 9 of 10; returning characters 7 of 8; threads 5 of 6; traps 4 of 5.
-- **Reload at scene 30:** 0 major errors.
-- **Driver:** central in 3 to 12 of 60 scenes, once or more in scenes 41 to 60, never 3 in a row.
-- **Opening:** average 8/10 or better, none below 7, calibrated blind readers, at least one of them a person.
-- **"Keep reading?" (run 1):** "yes" on at least half, and no fewer than baseline (a).
-- **Margins:** fewer contradictions than module 7; no more than baseline (a).
-- **R1:** fewer contradictions than PLOT.
-- **Speed:** first word within 3 seconds on 9 locks in 10.
-- **AI cost:** **£1.06 or less per novel** (£1.25 if web-only).
-- **Process:** steps 0 to 3; hidden scripts B and C, written by a non-builder; the judge validated first; the freeze before B; the budget narrator; kill signal over Rework over Pass.
+## 1. What the CEO sees: the checks that decide (others are in revision 3 and below)
 
-**Changes:**
-- **"Lock = canon" becomes "the path is canon"** (section 2).
-- **Onboarding is under test.** Each run starts from a script's seed, and the candidate's onboarding turns it into the canon, which all systems in a paired run share.
-- **Openings are rated for the candidate and the outside comparisons only.** The baselines share the candidate's onboarding.
-- **"Keep reading?" against outside comparisons now follows the criterion 1 rule** (section 1b).
-- **Cut to fit the time:** the optional hybrid variant and the stress mode. The editing pass, ebook and library are out, per the version split.
+| # | Check | Pass mark | Bears on |
+| --- | --- | --- | --- |
+| 1 | Story contradictions over a 60-scene novel | 0 major; 6 or fewer minor, no more than 2 in any 10 scenes | Coherence |
+| 2 | Going back down a branch | 0 major leaks between branches; all 4 switch checks right | Coherence |
+| 3 | Remembering people, threads and facts | probes 9 of 10, characters 7 of 8, threads 5 of 6 | Coherence |
+| 4 | Coming back after a break | 0 major errors after a fresh reload | Coherence |
+| 5 | Driver not taking over | central in 3 to 12 of 60 scenes, never 3 in a row | Coherence |
+| 6 | Opening | 8/10 or better on average, none below 7 | Criterion 1 |
+| 7 | "Would you keep reading?" | yes on at least half | Criterion 1 |
+| 8 | Craft suggestions | at least 70% judged good moves; at least 80% read as story choices, not writing lessons | Criterion 1 |
+| 9 | AI cost | £1.06 or less per novel | Criterion 3 |
+| 10 | Criterion 1 rule | section 1b | Criterion 1 |
 
-**New checks:**
-- **Seed kept:** 100% of the seed's elements (listed by the seed author in step 0) survive, uncontradicted, into the blurb and canon.
-- **A conversation, not a questionnaire:** 6 or fewer questions before the blurb (code).
-- **Clear enough to write from:** the canon has the lead's name, how others see them, a driver separate from the goal, the world and the tone (code).
-- **Branch switching** (section 2); **craft suggestions** (section 3); **5 named openings** (section 4); **the journey test** (sections 1b and 4b).
-- **For information only:**
-  - *Favourite author's style (C1).* Each answer sheet names a favourite author ("in the style of your favourite authors", 15:49), and readers say whether the opening reads in that style (yes, partly or no). Style matching is a product feature; how it is marketed is for gate 3.
-  - The blurb ("would you read this book?").
-  - "Keep as a book?" at scene 60.
+**Unchanged from revision 3 (pass marks as written there):**
+- traps 4 of 5;
+- margins against module 7 and the whole-novel baseline;
+- R1 coherence against PLOT;
+- speed (first word within 3 seconds);
+- steps 0 to 3, hidden scripts B and C, the validated judge, the freeze, the budget narrator;
+- kill signal beats Rework, which beats Pass.
+
+**Changed since revision 3:**
+- **The path is canon** (section 2).
+- **Onboarding is under test:** the canon each run starts from is made from the seed, and shared by every system in a paired run.
+- **New checks:**
+  - the seed kept (100% of the elements its author listed);
+  - 6 or fewer questions before the blurb;
+  - the canon has name, reputation, driver separate from goal, world and tone (checked by code).
 - **New Rework rows:**
   - "coherent, but craft suggestions weak";
-  - "coherent, but going back breaks the story";
-  - **"coherent, but no clear reason to choose Narra"** (criterion 1 hit; the CEO decides).
+  - "coherent, but going back breaks the story".
+- **A criterion 1 hit is reported to the CEO as "kill criterion 1 hit"**, not as a Rework. Only he decides a kill.
+- **Out of scope, with reasons:**
+  - **Favourite author's style:** it is in the CEO's 15:49 words, but no kill criterion turns on it. Judge it at the clickable prototype.
+  - **The blurb question and "keep as a book?":** information only (Auditor 10).
+  - **The hybrid variant and the stress mode.**
+  - **The editing pass, ebook and library:** later in the version split.
 
-## 1b. Criterion 1 rule (Business Case Analyst's, adapted) and the comparison set
+## 1b. Criterion 1 rule (final; supersedes the re-judgement's numbers)
 
-The criterion 1 verdict is reported at gate 3 next to the proof-of-concept result. A coherence failure stays under the existing kill signal. **Criterion 1 is not hit only if Narra wins the journey, its craft suggestions are picked, and it isn't behind on the book.**
+**A. Journey (hands-on; step 4).**
+- 5 outside adults each bring their own story idea.
+- Each steers Narra and **their own general chatbot, prompted their own way**, for about 8 to 10 scenes each (at least 6). Which comes first alternates between testers.
+- Question, asked inside the page: **"Which would you rather keep going with?"**
+- **Won:** 4 or 5 of 5 choose Narra. **Lost:** 4 or 5 of 5 choose the chatbot. **Level:** 3 to 2 either way.
 
-1. **Journey (main test; step 4).** At least **5** outside testers each bring their own seed. Each steers Narra and a general chatbot of their choice for **about 8 to 10 scenes each (at least 6)**, alternating which comes first, then answers **"Which would you rather keep going with?"** plus one optional line on why.
-   - **Won:** a majority choose Narra. **Lost:** a majority choose the chatbot. **Level:** anything else.
-   - The CEO may take part, but he isn't counted.
-2. **Craft is picked clearly above chance (C7).** Blind readers choose from 10 fixed option sets taken from run 1 of B. Each set has one craft option, in a random position. **Met:** the craft option is picked in at least half of at least 20 picks (chance is 1 in 3). The testers' own craft picks in step 4 are reported.
-3. **Book (blind read, run 1 of script B, same seed, same points in the book; C13).** On "keep reading?", Narra is **not behind** PLOT, the scripted chatbot run or the Noval book (if bought). "Behind" means lower by more than one reader's answer.
+**B. Late-book read (same 5 testers, about 15 minutes, no extra session).**
+- Each tester reads, blind and in random order, the same matched excerpt from **two full-length scripted runs on script B's seed**:
+  - Narra, run 1;
+  - a chatbot driven like a typical user, with no Narra foundation.
+- The excerpt is scene 40 of 60, about two-thirds through. Each comes with the same-length, factual "story so far" note, written by the same judge model, with the same instruction, from that run's own earlier scenes.
+- Question: **"Which would you keep reading?"**
+- **Won / lost / level** as in part A.
+- The judge's contradiction count for both full runs is shown alongside, for information.
+
+**C. Book (calibrated blind readers, not the testers; run 1 of B; the same points in each book).**
+- On "would you keep reading?", Narra is **not behind** PLOT or the scripted chatbot run.
+- If the CEO buys it, the Noval book is compared too.
+- "Behind" means lower by more than one reader's answer.
 
 **Outcome:**
-- **Not hit:** 1 won, 2 met and 3 met.
-- **Hit:** 1 lost, or 3 behind any comparison.
-- **Tie, counted as a hit:** 1 level or 2 missed. "No clear reason" means a tie is a hit. The CEO keeps his right to overrule (0037).
+- **Not hit:** C is not behind, and either:
+  - A won and B not lost; or
+  - A level and B won.
+- **Kill criterion 1 hit:** anything else. This includes A lost, both A and B level, and C behind.
+- The CEO can overrule (0037). Note: 0037 says he may overrule "at gate 2", but criterion 1 is now settled at gate 3.
 
-**Adaptations, and why:**
-- **5 testers, not 3.** With 3, a 2-to-1 split counts as "won", which is too thin a signal.
-- **About 8 to 10 scenes, not about 10.** A scene is about 6 minutes' reading, so each tester gives about 2 hours.
-- **Craft bar "half or more of at least 20 picks", not "1 in 3".** As the Architect says (C7), 1 in 3 is what random picking gives.
+**Why I tightened the Chief of Staff's design:** a journey win doesn't count if testers clearly prefer the chatbot's late chapter. The CEO's point at 16:21 is that chatbots fail late; a short-session win that collapses late is not a clear reason.
 
-**Comparisons:**
+**Stated plainly:**
+- If the testers had no real preference, A and B together would still pass about 1 time in 4. Five people is directional evidence, not proof of a market.
+- Craft "picked" is removed from the rule (Auditor 10). It tests a feature, not a reason to choose Narra, and craft already has its own checks (row 8).
 
-| Comparison | Counts towards | Cost | Notes |
-| --- | --- | --- | --- |
-| PLOT (AI story app, page by page) | R1 coherence; book part | £0 (free pages) | QA checks its terms in step 0 |
-| Scripted chatbot run (script B's moves typed into a plain chat with a top model) | Book part | £0 (Claude plan), QA | **Now counts** (the CEO, 16:11: chatbots are the closest substitute). Its transcript is held hidden like B (C15). I still think it is an approximation; the real chatbot test is the journey |
-| Noval (an app that writes a whole AI book from your idea in one go) | Book part | Up to £8, if the CEO buys | C13: QA confirms in step 0 that it is in the UK App Store and the UK price for about 300 pages. If over £8, use a smaller page tier and compare at the same proportion through the book. Formatting is stripped. The CEO types the seed, so he isn't a blind "keep reading?" reader (he may still rate craft). If not bought, the book part is flagged as weaker |
-| Testers' own chatbots | Journey part | £0 (their own accounts) | We don't collect their chatbot transcripts |
-
-Caveat for every read: Narra's book is unedited, because the editing pass comes later.
+**Why this is fair to both sides (for the CEO):**
+- **The chatbot gets a real person, prompting their own way.** That is what readers actually do, so Narra's guided opening is part of what is being tested, as he intends.
+- **The short hands-on session favours the chatbot**, which looks polished early. **The late chapter favours whichever holds together**, which is where he expects chatbots to fail. Each side gets its best ground, and Narra needs a clear win on at least one without losing the other.
+- **The late chapters come from full-length runs** on the same idea with the same moves, and readers don't know which is which.
+- **Nobody is told Narra is his,** and the team, not he, asks the question.
 
 ## 2. Going back down another branch
 
-The CEO's words: "if you want to go back and down a different branch then you can" (15:49). So **rewind** (go back to an earlier scene and choose differently) and **revive** (return to a limb you left and carry on from it) are both his. **Stated assumption (C2):** editing an earlier scene in place belongs to the editing pass and is out of the proof of concept.
+- **The CEO's words:** "if you want to go back and down a different branch then you can" (15:49). This covers **rewind** (go back and choose differently) and **revive** (return to a branch you left and carry on).
+- **Assumption:** editing an earlier scene in place belongs to the editing pass, which is out of scope.
+- **Which canon applies:** only the path from the root to the current scene. That is the seed canon, the shared trunk to the fork, and this branch's own scenes. "Say your own" text and flashback reveals belong to the branch they happened on. On a revived branch its facts hold again, and the branch just left must not leak.
+- **Design direction:**
+  - Every record change is tagged with its scene; the live record is the sum along the current path.
+  - Retrieval, the 5-scene summaries, pre-made teasers, the recent-scenes window and the prompt cache are all limited to the current path or thrown away at a switch.
+  - Baseline (a) carries the current path only.
+  - Module 7 restores the recap at the scene being resumed.
 
-**Which canon applies:** only the path from the root to the current scene. That is the seed canon, the shared trunk up to the fork, and this limb's own scenes.
-- "Say your own" text and flashback reveals belong to the limb they happened on.
-- On a revived limb, that limb's facts hold again, and the limb just left is the one that must not leak.
-
-**Design direction (C5):** every record change is tagged with its scene, and the live record is the sum along the current path. Every route by which text reaches the narrator is limited to the current path or thrown away at a switch:
-- retrieval;
-- summaries every 5 scenes;
-- pre-made teasers;
-- the recent-scenes window;
-- the prompt cache.
-
-Baseline (a) carries the current path only. Module 7 restores the recap saved at the scene being resumed: the fork on a rewind, the limb's tip on a revive.
-
-**Test (the same moves for every system; a run makes about 69 scenes; the novel is the 60-scene main path):**
+**Test** (the same moves for every system; about 69 scenes per run; the novel is the 60-scene main path):
 
 | Switch | What happens |
 | --- | --- |
-| 1. Rewind at scene 18 back to 14 | The limb plants at least 4 limb-only facts, including one major fact and one backstory reveal |
-| 2. Rewind at scene 38 back to 35 | The limb plants at least 3 limb-only facts |
-| 3. Revive at scene 50 | After a second fresh-process reload, play 2 scenes on limb 2 |
-| 4. Return | Back to the main tip, then continue to scene 60 |
+| 1. Rewind at scene 18 back to 14 | The branch plants at least 4 branch-only facts, including one major fact and one backstory reveal |
+| 2. Rewind at scene 38 back to 35 | The branch plants at least 3 branch-only facts |
+| 3. Revive at scene 50 | After a second fresh reload, play 2 scenes on branch 2 |
+| 4. Return | Back to the main tip, then on to scene 60 |
 
-- **Leaks must have a chance to show (C3):** every limb-only fact concerns a character, item or place that **comes back on the main path within the next 10 scenes**. Each switch probe **asks directly about a limb-only fact** (for example, "Is X alive?").
-- **Pass:** 0 major cross-branch leaks; all 4 switch probes free of major errors; no more cross-branch leaks than baseline (a).
+- **Leaks must be able to show:** every branch-only fact concerns a character, item or place that returns on the main path within 10 scenes. Each switch probe asks directly about a branch-only fact.
+- **Pass:** 0 major leaks; all 4 probes free of major errors; no more leaks than baseline (a).
 - **Judge validation:**
-  - catch at least 4 of 5 planted cross-branch leaks;
-  - **false alarms (C6):** of at least 5 planted shared-trunk facts, wrongly flag no more than 1 as a leak.
-- **Rivals:** none is scored on branching.
+  - it must catch at least 4 of 5 planted leaks;
+  - of at least 5 planted shared-trunk facts, it may wrongly flag at most 1.
 
 ## 3. Craft suggestions
 
-The CEO's words: the narrator "needs to understand the rules of story writing, pacing, charzcter dev, locations, avoidiung macguffins, speach", offering as a branch "consider a flashback to Kyle's youth ... It will help frame why he's not prepared to back down" (15:56).
-
-Options carry a type flag. The script locks the craft option at scenes 12, 24 and 44 if one is offered, otherwise option 1 (logged).
+- **The CEO's words (15:56):** the narrator "needs to understand the rules of story writing, pacing, charzcter dev, locations, avoidiung macguffins, speach", and offers branches like "consider a flashback to Kyle's youth ...".
+- **How the script takes them:** options carry a type flag. The script locks the craft option at scenes 12, 24 and 44 if one is offered, otherwise option 1.
 
 | Check | How | Pass mark |
 | --- | --- | --- |
 | Offered, not overdone | Code | 6 or more per novel; at most 1 per option set |
-| A good story move | Every craft option in run 1 of B, rated blind 1 to 5 by a calibrated non-builder. **Context given (C8):** the previous 2 scenes plus the canon card. Rubric: the CEO's list, and grounded in what has happened | at least 70% rated 4 or 5 |
-| Delivered (C8) | For each of the **3 craft moves the script takes**, the judge checks that the next 3 scenes do what the reason promised | at least 2 of the 3 moves |
-| Readery, not writery | (a) Code checks reader-visible text against a fixed list of craft terms ("flashback" is allowed). (b) Readers answer: "a story choice, or a writing lesson?" | (a) 0 hits; (b) at least 80% "story choice" |
-| Picked | Criterion 1 rule, part 2 | at least half of at least 20 picks |
-| Driver | Driver scenes that came from craft moves count towards the 12-scene ceiling | — |
+| Good story move | Each craft option in run 1 of B, rated blind 1 to 5 by a calibrated non-builder, given the previous 2 scenes and the canon card | at least 70% rated 4 or 5 |
+| Delivered | Of the 3 craft moves the script takes, the next 3 scenes do what the reason promised | at least 2 of 3 moves |
+| Readery | (a) a fixed list of craft terms ("flashback" allowed); (b) readers answer "story choice or writing lesson?" | (a) 0 hits; (b) at least 80% "story choice" |
+| Driver | Driver scenes from craft moves count towards the 12-scene ceiling | — |
 
-Fallback if craft fails and coherence passes: write craft options on a quality model (about 16p a novel), which still fits inside £1.06.
+Fallback: write craft options on a quality model, about 16p a novel, which is still inside £1.06.
 
 ## 4. Seeds and genres for the scripted reader
 
-**Each script now needs a seed:** 2 to 4 deliberately incomplete sentences, plus an onboarding answer sheet that names a favourite author. A cheap-model stand-in answers from the sheet only, or says "you decide". These are written in step 0 by the non-builder author.
+Each script now has a seed of 2 to 4 incomplete sentences, plus an onboarding answer sheet. A cheap-model stand-in answers from the sheet only, or says "you decide". These are written in step 0 by the non-builder author.
 
-| Script | Genre (the brackets name genres only) | Seed type | Role |
+| Script | Genre (genre only) | Seed type | Role |
 | --- | --- | --- | --- |
 | A | Romance | Plot | Tuning |
-| B | Thriller or action | Character | Hidden, scored; all book comparisons |
+| B | Thriller or action | Character | Hidden, scored; all comparisons and the late-book read |
 | C | Epic fantasy | World | Spare, held like B |
 
-- **C4:** no script may reuse the CEO's examples (Kyle, the stable boy, Frodo, Reacher). They are in the brief the builder has read, along with a matching craft move. The author writes new seeds.
-- **The 5 openings (C9):** the first opening from each of B's runs 1, 2 and 3, plus one each from two opening-only seeds (fantasy and romance). Those two seeds are held like B. Script A is never rated.
-- Romance is kept non-explicit. Revision 3's planted counts are unchanged; limb-only plants are extra.
+- No script reuses the CEO's examples (Kyle, the stable boy, Frodo, Reacher).
+- **The rated openings:** the first opening from each of B's runs 1 to 3, plus two opening-only seeds (fantasy and romance) held like B. Script A is never rated.
+- Romance stays non-explicit.
 
-## 4b. Can the proof of concept host outside testers hands-on? Yes, as a separate step 4
+## 4b. Hands-on testers (step 4): what it needs
 
-**What it needs (team decisions, the how):**
-- **A plain web page:** onboarding chat, the reading view, 3 options plus "say your own", and a "go back" list. It runs from the frozen record of step 3, so testers see the scored design.
-- **No accounts:** each tester gets a one-time access code. It is not public. All AI calls are made on the server, and the harness caps spend at about £0.75 per tester.
-- **Accessibility:** the page meets WCAG 2.2 AA (standard 6). It is one page, so this is cheap.
-- **Checks before any tester touches it:** QA tests and a Security check. Nothing goes live untested.
-- **Hosting:** a private preview link. **DevOps must confirm that our free hosting and database tiers allow this within their terms.** If they don't, that becomes a spend ask, not something we assume.
+**Runs only if step 3 has no coherence kill signal.** Step 4 uses the frozen step 3 setup: one server-side page with onboarding, the reading view, 3 options plus "say your own", and "go back". There are no accounts; each tester has a one-time access code, and the harness caps spend at £0.75 per tester. Before anyone uses it, the page meets WCAG 2.2 AA and passes QA and Security.
 
-**Personal data (UK GDPR, standard 5; least needed):**
-- **What we keep:** each tester's access code, their seed, their Narra session and their answers. No names, emails or chatbot transcripts enter our systems; the CEO keeps the code-to-person link himself.
-- **What testers are told, in a short plain-English notice they consent to:** they are 18 or over; they shouldn't put real people's details in a seed; their sessions go to the AI provider (the provider is listed).
-- **Deletion:** everything is deleted within 30 days of the gate 3 report.
-- **Separation:** each tester's data is kept apart at database level (0010).
-- **Constitution limits:** no one is recruited through, and no data goes near, Recite Me or any client business (standard 10).
+**Tester protocol (Architect 2, Auditor 3):**
+- **Invitations:** the team writes the invitation and the privacy notice. **The CEO forwards them with a code.** No names or contact details reach the team.
+- **Neutral framing:** the invitation calls it "a story app being tested", not the CEO's product. In the page it is "Story app", and the other side is "your usual chatbot".
+- **Questions** are asked inside the page. The "why" lines are reported word for word.
+- **Who:** adults, not from Recite Me or any client business (standard 10). The CEO may take part, but isn't counted.
+- **Time:** about 2 hours 15 minutes each, in one or two sittings.
 
-**Time and cost:**
-- About **3 to 4 agent days**: the page 2 days, QA and Security 1, running and collating 1.
-- **Its own 4-day hard stop.** Days spent waiting for testers are reported separately, like CEO wait days.
-- **AI cost:** about £1. **Tranche £5**.
-- **If it isn't done:** the journey test moves to the clickable prototype after gate 3, and criterion 1 can only be part-settled at gate 3. I recommend doing it in the proof of concept, because the CEO says the journey is the product.
+**Personal data (UK GDPR, least needed):**
+
+| Table | Holds | Personal data? |
+| --- | --- | --- |
+| access_codes | code, used yes or no | No |
+| sessions | code, seed, Narra text, choices | Possibly, if a tester writes personal details |
+| answers | code, A and B choices, "why" lines | Possibly (free text) |
+| spend_log | code, cost per call | No |
+
+- **Access:** every table has row-level security on, with no client policies (deny-all). All access goes through the server. A test proves that an anonymous user can't read or write any table.
+- **The notice says:**
+  - who holds the data;
+  - that it rests on consent;
+  - how to withdraw (send the code to the CEO, and we delete by code);
+  - adults only, and no real people's details in a story idea;
+  - which AI provider receives the text.
+- **Before the notice names the AI provider:** Security confirms the provider's terms on keeping and training on data.
+- **The CEO approves the notice wording** (personal data and legal terms).
+- **Deletion:** 30 days after the gate 3 report or 90 days after collection, whichever comes first.
+- **Hosting at £0:** Vercel's free plan is for non-commercial use, so this check will likely fail. The £0 fallback is a host whose free tier allows commercial use, picked by DevOps with a Security report (standard 8). Any paid hosting is a separate CEO ask.
+
+**Time and cost:** about 3 to 4 agent days, with its own 4-day hard stop. Waiting for testers is reported separately. AI is about £1, within a £5 tranche.
 
 ## 5. Cost
 
-**Per novel (product, budget tier):** about **£0.52** (was £0.48), including onboarding and 9 extra branch scenes. The pass mark stays £1.06.
+**Per novel (budget tier):** about **£0.52**, including onboarding and 9 extra branch scenes. The pass mark stays £1.06.
 
-| Step | Rev. 3 expected | Rev. 4.1 expected | Tranche | Exit test, stop / fix / continue (otherwise as revision 3) |
-| --- | --- | --- | --- | --- |
-| 0 Build | £0 | £0 | £0 | Seeds, answer sheets, switch events, limb plants, craft-lock rules and the term list written. A stand-in rewind and revive replayed with no leak. PLOT's and Noval's terms checked, and Noval's UK price. Free-tier hosting confirmed |
-| 1 Smoke | £3 to £5 | £3.50 to £5 | £5 | Plus one rewind and one revive, 0 leaks. **Attempts 3 → 2** (C11) |
-| 2 Rehearsal (A) | £13 to £17 | £13 to £18 | £20 | Every new check included; tuning rounds 15 → 12. The scripted chatbot run is done by QA in parallel, at £0 |
-| 3 Scored (B) | about £20 | about £24 | £30 | No fixing. Includes scoring of the chatbot run and Noval. Slack is now about £6 (was about £10; C10) |
-| Noval book | — | up to £8 | if the CEO buys | Bought only with the step 3 release |
-| 4 Journey (new) | — | about £1 | £5 | The page passes QA and Security; at least 5 testers complete it; stop at the 4-day limit and report what was gathered |
-| **Planned path** | **£36 to £42** | **£40 to £47 AI, plus up to £8** | **£60 + £8** | |
-| If needed: 2Q | £16 to £18 | £17 to £18 | £20 | Only if step 2 fails; tuning rounds 3 → 2 |
-| If needed: a second step 2 (C12) | £13 to £17 | £13 to £18 | £20 | Only if step 2 fails and the CEO chooses to continue |
+| Step | Expected | Tranche | Exit, stop / fix / continue (otherwise as revision 3) |
+| --- | --- | --- | --- |
+| 0 Build | £0 | £0 | Seeds, sheets, switch events, branch plants, craft-lock rules and the term list written. Stand-in rewind and revive with no leak. PLOT's and Noval's terms and Noval's UK price checked. Hosting confirmed at £0 |
+| 1 Smoke | £3.50 to £5 | £5 | Plus one rewind and one revive with 0 leaks; attempts 3 → 2 |
+| 2 Rehearsal (A) | £13 to £18 | £20 | All checks; tuning rounds capped at 12. The scripted chatbot run is done by QA at £0 |
+| 3 Scored (B) | about £24 | £30 | No fixing. Includes scoring of the chatbot run, PLOT and Noval. About £6 slack |
+| 4 Journey and late-book read | about £1 | £5 | Only if step 3 has no coherence kill. At least 5 testers complete it, or stop at day 4 and report |
+| **Planned (AI)** | **£41.50 to £48** | **£60** | Plus Noval, up to £8, if the CEO buys it with the step 3 release |
+| If needed: 2Q | £17 to £18 | £20 | Only if step 2 fails |
+| If needed: a second step 2 | £13 to £18 | £20 | Only if step 2 fails and the CEO continues |
 
-- **Worst case:** £100 if every AI tranche is spent (was £95), exactly at the ceiling.
-- **Stop-and-ask rule (C12):** before any purchase or tranche, if logged spend plus that item is over £100, the team stops and asks the CEO.
-- **Accounts (C10):** step 2's narrator account share is £9, and expected use is about £8.50, so the margin is about £0.50. The CEO's account limits for the first tranche (£10 and £15) are unchanged.
-- **Time:** steps 0 to 3 are about 1 to 2 days more than before, inside the 10-day hard stop with less room. Step 4 has its own 4 days.
-- **Cut order if days run short (C14, adjusted):** first the two opening-only seeds, then "keep as a book?", then the favourite-author-style question. Never cut: the switch tests, the scripted chatbot run, Noval, or the journey test.
+- **Worst case:** £100 on AI with every fallback, or **£108 with Noval**.
+- **Stop-and-ask rule:** before any tranche or purchase, if logged spend plus that item is over £100, the team stops and asks the CEO. Buying Noval leaves no room for every fallback inside £100.
+- **Hosting:** must cost £0, or it is a separate ask.
+- **Accounts:** step 2's narrator account is £9 against about £8.50 expected. The CEO's first-tranche account limits (£10 and £15) are unchanged.
+- **Time:** steps 0 to 3 take 10 days at most (less room than before); step 4 adds 4 more.
+- **If time runs short, cut in this order:** first the two opening-only seeds, then the Noval comparison. **Never cut:** coherence, cost, the switch tests, PLOT, the scripted chatbot run, or the journey test with the late-book read.
 
-## 6. CEO decisions (what and whether only)
+## 6. CEO decisions, and other owners' items
 
-1. **The testers and the data rule (before step 4).**
-   - **Ask:** "Will you invite at least 5 adults you know (not from Recite Me or any client business) to spend about 2 hours each? We keep only their access code, their seed, their Narra session and their answers, and delete all of it within 30 days of the gate 3 report."
-   - **Recommendation:** yes, unpaid volunteers. Thanking them with anything paid would be spend, and that is his call.
-   - **Cost of waiting:** none until step 3 ends. After that, step 4 waits, and criterion 1 stays part-settled.
-2. **The Noval book, up to £8 (with the step 3 release).** He "may buy".
-   - **Recommendation:** yes. Without it, the book comparison leaves out the outcome-only rival.
+**At gate 2, ask only (at most 3):**
+- go, kill or rework, with the first **£25** (plus the laptop task: two AI accounts with £10 and £15 limits);
+- **adults only** (default yes).
 
-The gate 2 decisions are unchanged: £25 first, adults only. Gate 3 notes, not asks:
-- Romance and explicit content, and the later shared library, both bear on kill criterion 4.
-- Writing "in the style of" named living authors is a brand and legal question for marketing.
+**Coming later, not asked now:**
+- before step 4: will he forward the invitation to 5 adults he knows, and does he approve the notice wording?
+- with the step 3 release: the Noval book, up to £8 (he "may buy").
+
+**Gate 3 notes:**
+- writing in named authors' styles;
+- romance and the explicit-content share (kill criterion 4);
+- the later library (sharing; kill criterion 4).
+
+**For other owners (Auditor 1, 5 and 11):**
+- **Analyst:** record one line agreeing with section 1b, and apply the framing fixes (messages are not people, WildChat skew, the "solipsistic reader-writer" quote).
+- **Chief of Staff:**
+  - update `brain/ideas-pipeline.md` (P-002 still described as a game);
+  - point `brief.md` line 99 to the re-judgement;
+  - rewrite `gate-2-pack.md` as the Auditor sets out.

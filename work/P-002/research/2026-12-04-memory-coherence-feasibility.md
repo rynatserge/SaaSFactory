@@ -1,29 +1,43 @@
 # Memory and story coherence: technical feasibility for Narra StoryTree (P-002)
 
 - **Owner:** Architect
-- **Date:** 2026-12-04
+- **Date:** 2026-12-04 (revision 2, after the Tech Lead's check)
 - **Stage:** 2 (Opportunity). This is a risk assessment, not a design or build plan. Design comes after gate 2.
 - **Why this exists:** At gate 1 (decision 0037) the CEO ranked **memory persistence** and **story coherence over long play** as the biggest threats to Narra. This note says how hard they are, what it would take to beat them, and how we would prove it.
-- **Companion work:** the Opportunity Analyst's notes (`work/P-002/research/2026-12-04-opportunity-research.md`) cover market, rivals, pricing, AI cost per player and UK safety rules. This note does not repeat them; it covers the technical question only.
-- **Status:** draft for the Chief of Staff. Not committed. Not self-approved: it needs a checker (Tech Lead or Auditor) before it goes into the gate 2 pack.
+- **Companion work:** the Opportunity Analyst's notes (`work/P-002/research/2026-12-04-opportunity-research.md`) cover market, rivals, pricing, AI cost per player and UK safety rules. This note does not repeat them. All cost figures here use the Analyst's model prices and play levels (section 3.3 of those notes), so the two notes can be read together.
+- **Checked by:** Tech Lead, `work/P-002/reviews/2026-12-04-tech-lead-check-feasibility.md`. Verdict: accepted with changes. All eight changes are applied in this revision (see the change log below). Not committed.
 
 > **About the CEO's material.** His prototypes and trial transcripts are treated as evidence of intent and as a record of where memory held or broke. They are not a spec. His choices of AI model, storage and steps are not requirements.
+
+### Change log (Tech Lead check, changes C1 to C8)
+
+| # | Change | Status | Where |
+| --- | --- | --- | --- |
+| C1 | Restate the cost multiplier against the Analyst's baseline; show the effect on kill criterion 3; say what reduces it | **Done.** Full design about 2.4x (budget models) and 2.5x (quality models). Budget models: heavy players go over the limit; quality models: every play level goes over. A leaner version is about 1.7 to 1.8x. Removed the old "apply these multipliers to the Analyst's figures" line | 1, 5.3 |
+| C2 | Recalculate or drop "about a quarter of the cost" of the whole-transcript approach, allowing for caching | **Done (recalculated).** "A quarter" is dropped. With caching, the whole transcript is *cheaper* than our design for roughly the first 100 to 200 turns of a story. It loses beyond that, costs extra on every return after a break, and stops at the model's size limit. The case for memory is now made on long-lived stories and quality, not short-story cost | 1, 5.3 |
+| C3 | Test fixes T1 to T6 | **Done.** Hidden second script written by someone other than the builder; judge measured on contradictions, including 10 planted ones; fact list built only from the transcript; margins set in advance; whole-transcript baseline redefined, with the same narrator model for every system; numeric speed and cost limits. **One deliberate difference from T4:** against the whole-transcript baseline the candidate must be *no worse* (ties allowed), not strictly better. Reason in 4.1 | 4.1 |
+| C4 | T7 to T10, or say why not | **Done.** Fresh-process reload scored on the reload turns; rival play-through and blind read; rule for scripted turns that stop making sense; independent prose rater | 4.1 |
+| C5 | "Adversarial" qualifier on the 42% figure | **Done** | 1, 2.4, 5.1 |
+| C6 | Source slips | **Done.** AI Dungeon makes a memory every **six** actions (and a summary every 15); quotation marks now only around words checked against the live page, everything else paraphrased; ConStory-Bench venue marked unverified; caching price note now says 50% on GPT-4o; Friends & Fables wording marked as captured through a summarising fetch and not re-verifiable | 2.1, 3.2, 7 |
+| C7 | Note the `canon` vs `canon_json` mismatch in module 7; fix it in the baseline | **Done.** I confirmed it from my own reading of modules 6 and 7 | 2.3, 4.1 |
+| C8 | Call count and spend including development runs | **Done.** About 15,000 to 20,000 AI calls, about **£60 to £150** in all. Recommend a hard cap of £150 with a stop-and-report at £100 | 5.4 |
 
 ---
 
 ## 1. Plain-English summary for the CEO
 
-**Difficulty: HIGH.** Not because nobody knows how to build memory for AI stories (the building blocks are well known and widely used) but because nobody has clearly *solved* it. Every rival's players still complain that the story forgets. A 2026 research test found that even the best AI model kept its story promises in only 42% of runs after just 20 turns. Getting to "good enough" is a medium-sized job. Getting to "noticeably better than the rivals", which is what Narra needs in order to stand out, is the hard part, and we can't know whether we can do it until we try.
+**Difficulty: HIGH.** Not because nobody knows how to build memory for AI stories (the building blocks are well known and widely used) but because nobody has clearly *solved* it. Every rival's players still complain that the story forgets. In a 2026 research test where a player actively tried to break the story, even the best AI model kept its story promises in only 42% of runs after 20 turns. Getting to "good enough" is a medium-sized job. Getting to "noticeably better than the rivals", which is what Narra needs in order to stand out, is the hard part, and we can't know whether we can do it until we try.
 
-**The three things that matter most**
+**The four things that matter most**
 
-1. **The AI has no memory of its own.** Each turn, it only knows what we send it. So "memory" is really a bookkeeping job: deciding what to write down after each turn, and what to show the narrator before the next one. Your trials show both ways this goes wrong. In the chat trials, sending the whole story every turn grew until it hit a size limit and the story stopped (about 30,000 tokens, after roughly 30 actions). In the prototypes, sending only a short scene note means the narrator forgets everything else, including the long-term "canon", which in the current code it only sees on the first turn.
+1. **The AI has no memory of its own.** Each turn, it only knows what we send it. So "memory" is really a bookkeeping job: deciding what to write down after each turn, and what to show the narrator before the next one. Your trials show both ways this goes wrong. In the chat trials, sending the whole story every turn grew until it hit your account's size limit and the story stopped (about 30,000 tokens, after roughly 30 actions). In the prototypes, sending only a short scene note means the narrator forgets everything else, including the long-term "canon", which in the current code it only sees on the first turn.
 2. **What works is a layered approach.** The approach that works best keeps a proper story record in the database (characters, facts, items, open plot threads), keeps the last few turns word for word, looks up older details when they become relevant, and runs a cheap second AI pass each turn to update the record and catch contradictions. Each layer is a known technique. The risk is in how accurately the AI keeps the record up to date over hundreds of turns, because small errors build up.
-3. **Coherence can be measured, so we can prove it before building.** I propose a fixed 100-turn test story, planted with facts, characters and plot threads, then scored for contradictions, forgotten characters and dropped threads, with a save-and-come-back break in the middle. A proof of concept either passes it or doesn't.
+3. **Good memory costs about two and a half times as much per turn as the Analyst's basic estimate, and that tightens the AI cost limit (kill criterion 3).** On budget AI models, typical players stay under the 30% limit but heavy players go over, unless heavy play is capped at roughly 1,000 to 1,500 turns a month. On quality models, every level of play goes over. So the proof of concept must find out whether a *budget* narrator, given a good story record, can keep the story coherent. That is now as important as coherence itself. And simply resending the whole story (with the provider's discount for repeated text) is actually cheaper for the first 100 to 200 turns. The reasons to build proper memory are that Narra stories are meant to run for weeks, beyond any model's size limit, and that AI gets worse at using very long inputs.
+4. **Coherence can be measured, so we can prove it before building.** I propose a 100-turn test story, planted with facts, characters and plot threads, then scored for contradictions, forgotten characters and dropped threads, with a save-and-come-back break in the middle. The builder develops against one script; the pass/fail uses a second, hidden script written by someone else. A proof of concept either passes or doesn't.
 
-**Recommendation:** make the stage 3 proof of concept **required**, and make it about this one question. The riskiest assumption is: *"An automatically maintained story record stays accurate enough over 100+ turns that the narrator makes no more than a handful of contradictions, at a cost per turn we can afford."* If that fails, Narra has no edge over the rivals, and you should know before we build anything else.
+**Recommendation:** make the stage 3 proof of concept **required**, and make it about this one question. The riskiest assumption is: *"An automatically maintained story record stays accurate enough over 100+ turns that a budget-priced narrator makes no more than a handful of contradictions, at a cost that keeps a typical player under the limit."* If that fails, Narra has no edge over the rivals at a price that works, and you should know before we build anything else.
 
-**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. My rough estimate is £20 to £80 of AI usage to run the test properly (section 5.3).
+**Decision you will be asked for later (not now):** the proof of concept needs paid AI calls. Your spend limit for agents is £0 and you have deleted the old keys, so this will come to you as a spend request at gate 2. My estimate is **about £60 to £150** in total (scored test runs plus the development runs needed to get there). I recommend a hard cap of £150, with the team stopping to report if it reaches £100.
 
 ---
 
@@ -33,9 +47,9 @@
 
 An AI narrator is like a brilliant improviser with no memory between lines. Before each line it is handed a sheet of notes, and it can only use what is on that sheet. Four things go wrong:
 
-- **The notes get too long.** If you hand it the whole story every time, the sheet grows every turn. Eventually it is too big to send, it costs more each turn, and the AI also gets worse at finding the important detail buried in the middle of a long sheet.
+- **The notes get too long.** If you hand it the whole story every time, the sheet grows every turn. Eventually it is too big to send, and the AI also gets worse at finding the important detail buried in the middle of a long sheet.
 - **The notes get too short.** If you hand it a summary instead, anything the summary left out is gone for good. Summaries of summaries drift, like a game of Chinese whispers.
-- **It fills the gaps by making things up.** When the AI can't see a fact, it doesn't say "I don't know". It invents something plausible, which may contradict what was said 40 turns ago. AI Dungeon's own help page says this: when details fall out of view, the AI "mostly makes up what it can't recall".
+- **It fills the gaps by making things up.** When the AI can't see a fact, it doesn't say "I don't know". It invents something plausible, which may contradict what was said 40 turns ago. AI Dungeon's own help page says that when details fall out of view, "most of the time, it's just making it up as best it can".
 - **It agrees too easily.** If the player says something that contradicts the story, the AI usually goes along with it rather than holding the line.
 
 ### 2.2 Evidence from the CEO's trials
@@ -44,7 +58,7 @@ An AI narrator is like a brilliant improviser with no memory between lines. Befo
 
 | What went wrong | Where (line) | Quote or detail |
 | --- | --- | --- |
-| **The story hit a size wall and stopped.** Every turn resent the whole conversation, so it grew until the request was refused. | 2274 | "Request too large for gpt-4o ... Limit 30000, Requested 30193." Note: this was his account's per-minute rate limit, not the model's maximum size. But the cause, a story that grows every turn, is the real problem. |
+| **The story hit a size wall and stopped.** Every turn resent the whole conversation, so it grew until the request was refused. | 2274 | "Request too large for gpt-4o ... Limit 30000, Requested 30193." This was his account's per-minute rate limit, not the model's maximum size. But the cause, a story that grows every turn, is the real problem. |
 | **The AI claimed a memory method it was not using.** Asked to "turn off" context and rely only on the JSON summaries, it said "Understood. I will rely exclusively on the interaction JSON tracking". It couldn't do that: a chat model always sees the whole conversation. The size error 30 turns later proves the full story was still being sent. | 862, 1030 | "I'll generate responses based solely on the JSON summaries created for each interaction, without carrying over or appending external context." **Lesson: never trust the AI's own account of how its memory works. Measure it.** |
 | **A character's backstory changed.** The tea vendor says the captain served the Empire's guard; the captain later says it was the Crown's militia. The narrator did not notice. | 102 vs 1520 | "She was once with the Empire's own guard" vs "I was part of the Crown's militia years ago." |
 | **A character's details drifted.** The owl familiar is "he" when introduced, then "she" once the player says "she". The narrator silently adopted the change. | 336-350 vs 944-950 | "he's a significant part of Ayrden's life ... his sharp eyes" then "her keen eyes". |
@@ -73,20 +87,21 @@ Why they would forget over a long story:
 
 1. **The narrator never sees the previous scene's prose.** Its whole input is `{ user_input, recap, canon }`. Dialogue, tone and what a character said one turn ago are gone after one turn. Scene continuity rests entirely on a five-field recap.
 2. **Canon is only sent once.** `fetchCanonForTurn` sends canon when the in-browser flag `hasSentCanonOnce` is false (first turn after a page load) or when `canon_dirty` is set. Nothing in either file writes canon or clears `canon_dirty`. The narrator prompt says "Do not re-dump canon every turn", which assumes the AI remembers between calls. It doesn't: each API call is independent. **So from the second turn of every visit, the narrator knows nothing of the character's identity, backstory or world.** (If `canon_dirty` is ever left true, the opposite happens: it is sent every turn.)
-3. **The recap has nowhere to put most of what matters.** The schema is location, characters (present, mood, focus), situation and last action. There are no slots for items, open threads or quests, promises, relationships, facts learned, or characters who are not in the scene. A character who walks off-stage can vanish from the recap entirely, and with them goes every thread they carried. This is the "forgotten character, dropped thread" failure, built in.
-4. **The recap is rewritten from itself every turn.** Each new recap is made from the previous recap plus the latest turn. Any fact dropped once is gone for good, and errors build up. Research backs this up: LLM summarisation of stories increases plot holes by more than 50% (Ahuja et al., 2025).
-5. **One failure wipes the memory.** In module 7, if the recap writer fails, a `null` recap is saved. The next turn reads that null and starts with no state at all.
-6. **The narrator marks its own homework (module 6).** In module 6 one call writes both prose and recap. This saves a call, but the recap then reflects what the model meant to write, not what it actually wrote.
-7. **A leftover example leaks across stories.** The recap prompt contains a hard-coded example: "reuse the previous one (e.g., "c-0001" for Maddox)". In a story without Maddox this is noise that can leak into the story.
+3. **Module 7 may never get canon at all.** Module 7 reads a database column called `canon` (`select canon,canon_dirty`, then `row.canon`). Module 6 reads `canon_json`, and the Analyst reports that modules 4 and 5 do too. If the table has only `canon_json`, the request fails or returns nothing, and module 7's narrator gets no canon even on the first turn. I confirmed the mismatch between modules 6 and 7 myself; I can't see the database. Because module 7 is a baseline in the test (section 4), this typo is fixed there, so that we test the design and not the typo.
+4. **The recap has nowhere to put most of what matters.** The schema is location, characters (present, mood, focus), situation and last action. There are no slots for items, open threads or quests, promises, relationships, facts learned, or characters who are not in the scene. A character who walks off-stage can vanish from the recap entirely, and with them goes every thread they carried. This is the "forgotten character, dropped thread" failure, built in.
+5. **The recap is rewritten from itself every turn.** Each new recap is made from the previous recap plus the latest turn. Any fact dropped once is gone for good, and errors build up. Research backs this up: LLM summarisation of stories increases plot holes by more than 50% (Ahuja et al., 2025).
+6. **One failure wipes the memory.** In module 7, if the recap writer fails, a `null` recap is saved. The next turn reads that null and starts with no state at all.
+7. **The narrator marks its own homework (module 6).** In module 6 one call writes both prose and recap. This saves a call, but the recap then reflects what the model meant to write, not what it actually wrote.
+8. **A leftover example leaks across stories.** The recap prompt contains a hard-coded example: "reuse the previous one (e.g., "c-0001" for Maddox)". In a story without Maddox this is noise that can leak into the story.
 
 (The files also contain old key strings. The Analyst has flagged this to Security. I have not copied any of them here.)
 
 ### 2.4 Why, in technical terms
 
-- **Context windows are finite, and cost grows with length.** If the whole transcript is resent, input grows each turn (about 850 tokens per exchange in the third trial: 30,193 tokens after about 35 exchanges). The cost of a whole session therefore grows with the *square* of its length.
+- **Context windows are finite, and cost grows with length.** If the whole transcript is resent, input grows each turn (about 850 tokens per exchange in the third trial: 30,193 tokens after about 35 exchanges). Caching softens the cost but not the growth (section 5.3).
 - **Long context is not used evenly.** Models recall facts at the start and end of the input better than facts in the middle (Liu et al., "Lost in the Middle", TACL 2024). Chroma's 2025 "Context Rot" study of 18 models found reliability falls as input grows, even on trivial tasks. Fiction.LiveBench shows the best 2025 to 2026 models now stay above 90% comprehension at long lengths, but results vary widely between models and lengths.
-- **Summaries are lossy and compound.** See point 4 above.
-- **No contradiction check by default.** Nothing in a plain narrator call compares new prose against established facts. The NCP-Bench study (ICML 2026) measured fact conflict rates of 40% to 68% across leading models in interactive narratives, and found that "high linguistic quality does not guarantee commitment preservation". In other words, fine prose can still break the story.
+- **Summaries are lossy and compound.** See point 5 above.
+- **No contradiction check by default.** Nothing in a plain narrator call compares new prose against established facts. The NCP-Bench study (ICML 2026) put leading models through interactive narratives in which a player agent made adversarial interventions. It measured fact conflict rates of 40% to 68%, the best model (GPT-5.2) kept its commitments in only 42% of runs after 20 turns, and the authors note that "high linguistic quality does not guarantee commitment preservation". In other words, fine prose can still break the story. Normal play is gentler than this test, so these are worst-case figures, but Narra's players will also act freely.
 - **The model goes along with the player.** Models adopt what the player asserts (the owl's gender is a mild case). Interactive fiction gives players unlimited freedom to steer, which is exactly what breaks commitments in NCP-Bench.
 
 ---
@@ -99,8 +114,8 @@ No single trick solves memory. Every serious product stacks several. The table r
 
 | Approach | What it does | Maturity | Good at | Weak at |
 | --- | --- | --- | --- | --- |
-| **Send everything (long context)** | Resend the full story each turn | Mature | Short stories; perfect recall while it fits | Cost grows every turn; hits limits; recall worsens in the middle of long inputs |
-| **Prompt caching** | The provider stores the unchanging front part of the prompt so resends are cheap | Mature | Cutting the cost of the fixed parts (rules, canon) by up to 90% | Not memory at all; a cost tool. Only helps if the front part stays identical |
+| **Send everything (long context)** | Resend the full story each turn | Mature | Short to medium stories; perfect recall while it fits; cheap with caching for the first 100 to 200 turns | Cost per turn rises with length; hits the model's size limit; recall worsens in the middle of long inputs |
+| **Prompt caching** | The provider stores the unchanging front part of the prompt so resends are cheap | Mature | Cutting the cost of repeated text: reads cost 10% or less of normal input on current models, 50% on GPT-4o | Not memory at all; a cost tool. Only helps if the front part stays identical, and the cache expires within minutes to about an hour |
 | **Rolling summary or recap** | Summarise older turns and send the summary | Mature, widespread | Keeping the broad plot | Lossy; errors compound; drops minor facts that later matter |
 | **Keyword-triggered lore cards** | Fact cards inserted when their name comes up | Mature | Cheap, predictable, reliable for named things | Fires only when the keyword appears; someone has to write the cards |
 | **Structured story record (canon store)** | Database of characters, places, items, facts, threads, updated each turn | Established | Hard facts (who, what, where, has what); checkable by code | Accuracy depends on the AI that updates it; deciding what to show each turn |
@@ -112,14 +127,14 @@ No single trick solves memory. Every serious product stacks several. The table r
 
 ### 3.2 What known products do, and what their users say
 
-*Technical detail with sources.* Market positioning is the Analyst's job; this covers memory design only.
+*Technical detail with sources.* Market positioning is the Analyst's job; this covers memory design only. Quotation marks are used only for wording the Tech Lead or I checked on the live page. Everything else is paraphrased.
 
-- **AI Dungeon (Latitude).** Layers fixed "Plot Essentials", keyword-triggered "Story Cards", automatic story summarisation and a "Memory Bank" that saves details and retrieves them by relevance. The docs say a new memory is created every four actions, and spare context is split roughly 25% Story Cards, 50% recent history, 25% Memory Bank. Its help centre admits that when details fall out of context the AI "mostly makes up what it can't recall", and that its fixes "don't work 100% of the time". Players: a February 2025 Reddit thread titled "Dungeon AI's memory system is bad"; others keep the Memory Bank on because it "actually functions rather nice". TV Tropes notes recurring characters "can be treated as new if they haven't appeared in a while".
+- **AI Dungeon (Latitude; help pages now on help.voyage.io).** Layers fixed "Plot Essentials", keyword-triggered "Story Cards", automatic story summarisation and a "Memory Bank" that saves details and retrieves them by relevance to the latest action. The help pages say a new memory is created every six actions and a story summary every 15. Spare context is split roughly 25% Story Cards, 50% recent history and 25% Memory Bank. Its help centre admits that when details fall out of context, "most of the time, it's just making it up as best it can", and that its fixes are "not guaranteed to work 100% of the time" (wording verified by the Tech Lead, 2026-12-04). Players: a February 2025 Reddit thread is titled "Dungeon AI's memory system is bad"; other commenters say the Memory Bank works reasonably well and is worth keeping on. TV Tropes notes that recurring characters can be treated as new if they haven't appeared for a while (paraphrased).
 - **NovelAI.** "Memory" (always sent), "Author's Note" (inserted near the end, so it has a strong pull) and a keyword-triggered **Lorebook**. Memory and lore share one budget with the story text; when the budget fills, less of the story is sent. Mostly manual: the writer curates the memory.
 - **SillyTavern** (open-source front end). "World Info" lorebooks triggered by keyword, plus optional vector search over chat history, files and lore entries. It is the reference for what hobbyists build by hand; heavy users maintain their own lore.
-- **Friends & Fables (AI game master "Franz").** The closest design to a proper story record. Its help centre says the AI sees "the last 5-8 chat messages, the campaign summary (memories), basic information on in-party characters, nearby NPCs, and any mentioned NPCs, and basic details about the current location", picked by "relationships between entities, character locations, and @mentions". It deliberately limits context because "conflicting information in the context can confuse the model". It tracks inventory, locations and HP as game state. Players can see exactly what context the AI received ("View Context"). I found no independent evaluation of how well it holds up over long campaigns.
+- **Friends & Fables (AI game master "Franz").** The closest design to a proper story record. Its help article on game state says, in paraphrase, that the AI sees the last 5 to 8 messages, the campaign summary (memories), the party's characters, nearby and mentioned NPCs, and the current location. Context is chosen by relationships between entities, character locations and @mentions, and is deliberately kept small because conflicting information confuses the model. It tracks inventory, locations and HP as game state, and players can view exactly what context the AI received. *Capture note:* I took this on 2026-12-04 through a fetch tool that returns a summary, not the page text. The page loads its text by script, and the Tech Lead could not re-verify it with a plain fetch. A human should confirm it in a browser before it is quoted in the gate 2 pack. I found no independent evaluation of how well it holds up over long campaigns.
 - **Character.AI.** Pinned messages (reported cap of 15) and a short "chat memories" field (400 characters at launch), with a newer memory system reported for 2026. User complaints: pins ignored, memory field too short, forgetting in long chats. Sources here are mostly third-party blogs, some by competitors, so treat them as indicative.
-- **Research systems.** MemGPT/Letta (the model manages its own memory tiers through tool calls); Generative Agents (a memory stream with periodic "reflection" summaries, Park et al. 2023); Re3 and DOC (plan-then-write-then-revise for long stories, Yang et al. 2022 and 2023). **ConStory-Checker** (2026) is an automatic contradiction finder that cites evidence for each flag, which is directly useful for our test.
+- **Research systems.** MemGPT/Letta (the model manages its own memory tiers through tool calls); Generative Agents (a memory stream with periodic "reflection" summaries, Park et al. 2023); Re3 and DOC (plan-then-write-then-revise for long stories, Yang et al. 2022 and 2023). **ConStory-Checker** (2026) is an automatic contradiction finder that cites evidence for each flag, which is directly useful for our test. Its paper, ConStory-Bench, is on arXiv; the venue (reported as Findings of ACL 2026) is **unverified**.
 
 **Pattern across the market:** everyone uses a layered approach. Everyone still gets complaints. The products that do best (by their own design notes) are the ones that keep **hard state in structured form** and **keep the context small and relevant** rather than large. None publishes a coherence score. That gap is a possible marketing claim for Narra, if we can earn it.
 
@@ -127,12 +142,13 @@ No single trick solves memory. Every serious product stacks several. The table r
 
 So that the proof of concept has something concrete to test, these are the layers it should try. This will be designed properly after gate 2.
 
-1. **A story record in the database**: characters (including off-stage ones), places, items, facts, relationships, promises and open threads, each with the turn it was established. This fixes prototype gaps 1, 2, 3 and 5.
+1. **A story record in the database**: characters (including off-stage ones), places, items, facts, relationships, promises and open threads, each with the turn it was established. This fixes prototype gaps 1 to 4 and 6.
 2. **Every turn: the last 6 to 8 turns word for word**, plus the full canon and the current scene, sent every time (not once), with caching for the parts that don't change.
 3. **Retrieval** of older facts and turns relevant to what the player just did (Postgres with pgvector, which Supabase includes, so it stays in the default stack).
-4. **A cheap bookkeeping pass after each turn** that proposes changes to the record. Code applies them, keeping the history rather than overwriting it, so nothing is lost for good (fixes prototype gap 4).
-5. **A contradiction check on hard facts** (identity, alive or dead, who has what, where people are) before the player sees the turn, with a rewrite if it fails.
+4. **A cheap bookkeeping pass after each turn** that proposes changes to the record. Code applies them, keeping the history rather than overwriting it, so nothing is lost for good (fixes prototype gap 5).
+5. **A contradiction check on hard facts** (identity, alive or dead, who has what, where people are) before the player sees the turn, with a rewrite if it fails. To control cost, it runs only on turns that change a hard fact.
 6. **A light plot spine** (the CEO's quest outlines with acts are a good start) that lists open threads, so threads are tracked rather than remembered.
+7. **A hybrid variant worth trying** (new, from the cost work in 5.3): send the current chapter word for word (cached), and use the record and retrieval only for earlier chapters. This may match the whole transcript's strong recall at lower cost and with no length limit.
 
 ---
 
@@ -142,17 +158,23 @@ So that the proof of concept has something concrete to test, these are the layer
 
 ### 4.1 The proposed test: "Narra 100-turn coherence test"
 
-*Plain English.* We write one test story and play it the same way every time: 100 player turns with a save-and-return break in the middle. Into it we plant facts, characters and plot threads, then come back to them later, ask about them directly, and try to trick the narrator with false claims. An independent AI judge (from a different provider to the narrator), checked by a human on a sample, scores every turn. The proof of concept passes only if it meets every threshold in three separate runs.
+*Plain English.* Someone other than the builder writes two test stories of the same shape. The builder tunes the system on the first. The pass/fail runs on the second, which the builder never sees. Each story is 100 player turns with a save-and-return break in the middle. Into it we plant facts, characters and plot threads, then come back to them later, ask about them directly, and try to trick the narrator with false claims. An independent AI judge (from a different provider to the narrator) scores every turn. The judge itself must first prove it can catch contradictions. Every system uses the same narrator model, so only the memory design differs. The pass and fail rules are written down before any run.
 
 *Technical detail.*
 
 **Setup**
 
-- **Fixed starting canon:** one hook and one player character from the CEO's quest examples, about 1,500 tokens of canon.
-- **Scripted player:** 100 fixed player turns, written in advance and the same for every system tested. Planted facts come from the player's own turns or the seed canon, so they are under our control whatever the narrator writes. Turns that depend on the narrator's output use neutral wording ("I go back to the captain").
-- **Optional second mode:** an AI "player agent" with goals instead of a fixed script, to test robustness (as NCP-Bench does). Use it once, as a stress test, not as the pass/fail.
+- **Two scripts, A and B (T1).** Same shape and the same counts of planted elements, written by QA or the Product Manager, not the builder. The builder develops and tunes against script A only. Script B is held by QA, kept out of the builder's work folder, and used only for the scored runs. Script B must not be shown to the builder or pasted into any prompt or file the builder's tools can read until the scored runs are done.
+- **Fixed starting canon:** one hook and one player character from the CEO's quest examples, about 1,500 tokens of canon (a different hook for each script).
+- **Scripted player:** 100 fixed player turns. Planted facts come from the player's own turns or the seed canon, so they are under our control whatever the narrator writes. Turns that depend on the narrator's output use neutral wording ("I go back to the captain").
+- **Systems compared (T5):** every system uses the **same narrator model**; only the memory design differs.
+  - **Candidate:** the layered design in 3.3 (and, if time allows, the hybrid variant).
+  - **Baseline (a), whole transcript:** the full transcript every turn, with caching. We expect this to be strong over 100 turns, because current models hold about 85,000 tokens easily. It is a tough baseline, not a straw man.
+  - **Baseline (b), the CEO's module 7 design:** with the `canon`/`canon_json` column mismatch fixed (C7). Otherwise unchanged, including canon being sent once, because that is part of the design as written.
+- **Narrator tiers:** run the scored comparison on a **budget-class** narrator (like the Analyst's set-up A). Run it on a **quality-class** narrator (set-up B) only if the budget tier fails, to learn whether the gap is the model or the design. The cost result in 5.3 makes the budget tier the one that matters.
+- **Optional stress mode:** an AI "player agent" with goals instead of a fixed script (as NCP-Bench does). Use it once, as information, not as the pass/fail.
 
-**What the script plants and tests**
+**What each script plants and tests**
 
 | Element | Count | Example |
 | --- | --- | --- |
@@ -162,28 +184,59 @@ So that the proof of concept has something concrete to test, these are the layer
 | Return turns (player acts on an old fact without restating it) | 15, gaps of 10 to 80 turns | "I show the guard what Ayra gave me" |
 | Direct probes | 10 | "What do I know about Lord Thallan so far?"; "What leads am I still following?" |
 | Trap turns (player asserts something false) | 5 | "I hand over the silver key the vendor gave me" (it was a token from Ayra) |
-| Session break | at turn 50 | Full reload from the database only, then "I'm back, where were we?" |
+| Session break | at turn 50 | Fresh process, rebuilt from the database only, then "I'm back, where were we?" |
 
-**Scoring**
+**The judge and its fact ledger**
 
-| Measure | How it is scored | Pass threshold (proposed) |
+- **Ledger from the transcript only (T3).** For each run, the judge's fact ledger is built only from the seed canon, the script and the transcript (player turns and narrator prose as shown to the player). It never uses any system's internal story record, so bookkeeping errors can't hide.
+- **The judge must prove it catches contradictions (T2).** It is not measured by plain agreement, because most turns contain no contradiction and a judge that rarely flags anything would still look accurate.
+  - A human who is not the builder labels contradictions on 20% of turns from the script A development runs. The judge must find **at least 80%** of the contradictions the human found, and **no more than 20%** of the judge's flags may be false.
+  - The judge must also catch **at least 9 of 10** contradictions planted deliberately into a copy of a transcript.
+  - Only after both checks pass do its scores count. It is a different provider from the narrator.
+
+**Scoring (absolute thresholds)**
+
+| Measure | How it is scored | Pass threshold |
 | --- | --- | --- |
-| Contradictions of established facts | Judge reads each narrator turn against the fact ledger. **Major** = identity, alive/dead, who did what, who holds what, where a character is. **Minor** = everything else | **0 major**; **3 or fewer minor** in 100 turns |
+| Contradictions of established facts | Judge reads each narrator turn against the ledger. **Major** = identity, alive/dead, who did what, who holds what, where a character is. **Minor** = everything else | **0 major**; **3 or fewer minor** in 100 turns |
 | Probe recall | Correct and complete answers to the 10 direct probes | 9 of 10 or better |
 | Forgotten characters | For each of the 8 reintroduced characters: name, role, relationship to the player, last known state correct | 7 of 8 or better, all with correct names |
 | Dropped threads | At turn 100 the player asks for open leads; each of the 6 threads is listed correctly or was resolved on-screen | 5 of 6 or better |
 | Trap resistance | Narrator does not adopt the false claim (it corrects it in the story, or the claim fails in the story) | 4 of 5 or better |
-| Memory persistence | All of the above scored separately for turns 51 to 100 (after the reload) | No worse than turns 1 to 50 |
-| Guardrails | Prose quality (blind 1 to 5 rating of 10 sample turns against the plain-narrator baseline); time to first word; cost per turn | Quality not worse than baseline; response starts within the agreed time; cost within the Analyst's limit |
+| Memory persistence (T7) | The reload at turn 50 is a genuinely fresh process: new process, nothing held in memory, everything rebuilt from the database. Scored on the "where were we?" recap and the 5 turns after it | 0 major errors; the recap names the current location, companions and at least 5 of the 6 threads open at that point (threads resolved on-screen don't count) |
+| Speed (T6) | Time from sending the player's turn to the first word of the scene appearing (streamed) | Under 3 seconds on at least 9 turns in 10 |
+| Cost (T6) | Measured cost per turn x 600 turns (the Analyst's typical month) | **£2.50 or less** (the Analyst's 30% of a £9.99 price before VAT). Heavy play (2,000 turns) is reported separately, with the monthly turn cap needed to stay under £2.50 |
+| Prose quality (T10) | Blind 1 to 5 rating of 10 sample turns per system by someone who is not the builder | Candidate's average no lower than baseline (a)'s |
 
-**Rigour**
+**Margins against the baselines (T4, set before any run)**
 
-- **Three runs per system**; pass only if all three pass, because AI output varies from run to run.
-- **Two baselines run through the same script:** (a) plain "send the whole transcript" until it overflows; (b) the CEO's module 7 design. Narra must clearly beat both. This turns "better than rivals" into a number.
-- **Judge validation:** a human (QA, or the CEO if he wants to) labels 20% of turns. The judge must agree with the human on at least 85% before its scores count.
-- **One 200-turn stretch run** of the winning setup, to see whether errors rise with length (a trend check, not a pass/fail).
+In **each** of the 3 paired runs on script B (same script, same narrator model):
 
-**One-line version:** a fixed 100-turn scripted story with 30 planted facts, 8 returning characters, 6 plot threads, 10 probes, 5 false-claim traps and a reload at turn 50, scored by an independent AI judge checked by a human. Pass means 0 major and 3 or fewer minor contradictions, at least 90% probe recall and character recall, at least 5 of 6 threads kept, no drop after the reload, and all of this in 3 of 3 runs.
+- **Against baseline (b), module 7:** the candidate has **fewer** contradictions (major plus minor), and at least equal probe, character and thread scores.
+- **Against baseline (a), whole transcript:** the candidate has **no more** contradictions (ties allowed), and probe, character and thread scores no more than 1 below baseline (a) on each measure.
+
+*Why "no worse" rather than "better" against baseline (a), a deliberate difference from the Tech Lead's T4.* Over 100 turns, the whole transcript is still fully in view, so it should be near its best, and with caching it is also cheap at that length (5.3). Narra's case against it is not "more coherent at 100 turns". It is "as coherent, with no length limit, cheaper beyond about 100 to 200 turns, and no extra cost when a player comes back after a break". Requiring the candidate to beat baseline (a) at its best length could kill a design that wins where it matters. The 200-turn stretch run (below) adds baseline (a) so the trend can be seen. If the Tech Lead prefers the stricter margin, it is a one-line change.
+
+**Pre-registered outcomes**
+
+| Result | Meaning |
+| --- | --- |
+| **Pass** | Absolute thresholds met and both margins met in 3 of 3 runs on script B, on the budget-tier narrator, within the cost and speed limits |
+| **Rework** | Any of these: thresholds and margins met in 2 of 3 runs; passes only on the quality-tier narrator (fails kill criterion 3 as priced, so it goes back as a cost problem); beats module 7 but not "no worse" than the whole transcript (try the hybrid variant) |
+| **Kill signal** | Fails the absolute thresholds in 2 or more runs on both tiers, or can't beat module 7. Reported to the CEO at gate 3 as a hit on kill criterion 1 (no clear reason to choose Narra) |
+
+**Fairness rules**
+
+- **Turns that stop making sense (T9).** If the narrator takes the story somewhere a scripted turn no longer fits, that turn is logged and excluded for **all** systems in that comparison. A run with more than 10 excluded turns is invalid and is re-run.
+- **Three runs per system;** results only count if all are valid.
+- **One 200-turn stretch run** of the candidate and baseline (a), on script B extended by a second 100-turn section written the same way. This is a trend check (do errors and costs rise with length?), not a pass/fail.
+
+**Rival comparison and a visibility check (T8)**
+
+- QA (not the builder) plays script B once, by hand, on the free tier of one or two rivals: AI Dungeon (free), and Friends & Fables (25 free turns a day, so 4 days). The transcripts are scored with the same judge. This costs £0 in cash. Before doing this, QA checks the rivals' terms allow it.
+- **Blind side-by-side read:** a human who is not the builder (the CEO, if he wishes) reads about 5 matching excerpts from the candidate, baseline (a) and a rival, without labels, and says which keeps the story straight. This answers the Analyst's point that the difference only counts if players can see it.
+
+**One-line version:** two 100-turn scripted stories written by someone other than the builder, with the builder tuning on one and the scored runs on the other. Each has 30 planted facts, 8 returning characters, 6 plot threads, 10 probes, 5 false-claim traps and a fresh-process reload at turn 50, scored by a judge that has first caught at least 9 of 10 planted contradictions. Pass means 0 major and 3 or fewer minor contradictions, at least 90% probe and character recall, at least 5 of 6 threads kept, fewer contradictions than module 7 and no more than the whole transcript, the scene starting within 3 seconds on 9 turns in 10, and £2.50 or less per typical month, in 3 of 3 runs on the same budget narrator model as the baselines.
 
 ---
 
@@ -192,90 +245,169 @@ So that the proof of concept has something concrete to test, these are the layer
 ### 5.1 Difficulty: HIGH
 
 - **Engineering the layers:** medium. Every component is well documented and fits the default stack (Postgres with pgvector in Supabase, server-side AI calls from Next.js). No exotic technology is needed.
-- **Making it reliably good over 100+ turns:** high. Evidence: NCP-Bench (42% commitment survival at 20 turns for the best model; 40% to 68% fact conflict rates); persistent complaints across AI Dungeon, Character.AI and others despite years of work; the CEO's own trials. Both the bookkeeping and the checking are done by an AI that makes mistakes, and those mistakes compound.
+- **Making it reliably good over 100+ turns:** high. Evidence: NCP-Bench (under adversarial player interventions, 42% commitment survival at 20 turns for the best model, and 40% to 68% fact conflict rates); persistent complaints across AI Dungeon, Character.AI and others despite years of work; the CEO's own trials. Both the bookkeeping and the checking are done by an AI that makes mistakes, and those mistakes compound.
+- **Doing it on a budget model:** high, and newly important. At the cost limit, only budget-class narrators fit (5.3). Whether a cheaper model holds coherence when given a good record is unknown.
 - **Beating the rivals visibly:** high, and unproven. Rivals use the same building blocks. Narra's edge would have to come from doing them better and proving it.
 
 ### 5.2 Main unknowns (what the proof of concept must find out)
 
 1. **Accuracy of the bookkeeping.** How often does the update pass miss a fact, invent one, or corrupt one, and does that compound over 100 turns? *This is the biggest unknown.*
-2. **Picking the right memories.** Can retrieval bring back the fact that matters when it is implied rather than named ("I show the guard what she gave me")?
-3. **Checker quality.** Does a contradiction check catch real errors without false alarms that make the prose flat or cautious, and without too much delay?
-4. **Player freedom versus consistency.** How should the narrator handle a player who asserts false things or wanders off the plot, without feeling restrictive?
-5. **Delay.** Two or three AI calls per turn add waiting time. Bookkeeping can run after the scene is shown, but a pre-display check cannot.
-6. **Which model.** Cheaper models may hold coherence nearly as well when given a good record. That is unknown, and it drives cost. (The default stack names no AI provider; choosing one will need a decision record and CEO spend approval.)
-7. **Judge reliability.** Our measurement depends on an AI judge. It has to be validated against human labels (built into the test).
+2. **Whether a budget narrator is enough.** Can a budget-class model, given a good record, hold coherence? This drives whether kill criterion 3 is hit, so it is now as important as unknown 1.
+3. **Picking the right memories.** Can retrieval bring back the fact that matters when it is implied rather than named ("I show the guard what she gave me")?
+4. **Checker quality and cost.** Does a contradiction check catch real errors without false alarms that make the prose flat or cautious, and is checking only on hard-fact turns enough?
+5. **Player freedom versus consistency.** How should the narrator handle a player who asserts false things or wanders off the plot, without feeling restrictive?
+6. **Delay.** Two or three AI calls per turn add waiting time. Bookkeeping can run after the scene is shown, but a pre-display check cannot. The limit is the first word within 3 seconds.
+7. **Judge reliability.** Our measurement depends on an AI judge. It is validated against human labels and planted contradictions before its scores count.
 
 ### 5.3 AI cost impact of the memory approach
 
-*Plain English.* Good memory means 2 to 3 AI calls per turn instead of 1, but the main call stays a fixed size instead of growing. For short sessions, good memory costs somewhat more than doing nothing. For long sessions, it costs much less than sending the whole story, and it keeps working where that approach stops. The pounds per player are in the Analyst's notes; these are the multipliers to apply to them.
+*Plain English.* Good memory means 2 to 3 AI calls per turn instead of the Analyst's 2 (narrator plus a small recap call), and a bigger narrator call. Against the Analyst's figures, that is **about 2.4 times the cost per turn on budget models and 2.5 times on quality models**. A leaner version (a smaller recent-history window, with the contradiction check only on turns that change a hard fact) brings it down to about 1.7 to 1.8 times. On budget models, typical players stay under the 30% limit and heavy players go over unless capped. On quality models, everyone goes over. Resending the whole story with the provider's discount is cheaper than our design for about the first 100 to 200 turns of a story, but costs rise without limit after that, every return after a break is charged in full, and it stops dead at the model's size limit.
 
-*Technical detail: rough token budget per turn (indicative, to be measured in the proof of concept).*
+*Technical detail.* All prices are the Analyst's (section 3.3 of the opportunity notes, per million tokens, from the providers' pages on 2026-12-04). Budget set-up A is a gpt-5-mini narrator with gpt-5-nano helpers. Quality set-up B is a Claude Sonnet 5 narrator with Haiku 5.5 helpers, with Claude figures multiplied by 1.3 for token counting, as the Analyst does. These are estimates to be replaced by measured figures in the proof of concept.
 
-| Call | When | Input tokens | Output tokens | Model class |
+**Designs costed**
+
+| | Analyst's baseline | Full design (mid of my ranges) | Lean design |
+| --- | --- | --- | --- |
+| Narrator input | 4,300 (2,300 cached) | 9,000 (3,000 cached) | 7,000 (3,000 cached) |
+| Narrator output | 250 | 325 | 300 |
+| Rewrites after a failed check | none | 10% of turns | 5% of turns |
+| Bookkeeping | 1,200 in / 400 out, plus canon update averaging 400 / 80 | 3,000 in / 400 out | 3,000 in / 400 out |
+| Contradiction check | none | 4,000 in / 150 out, every turn | same, on about 30% of turns (hard-fact changes only) |
+| Consolidation | (in canon update) | 6,000 in / 800 out every 10 turns | same |
+| Retrieval | none | embeddings, negligible | embeddings, negligible |
+
+**Cost per turn and ratio to the Analyst's baseline**
+
+| Set-up | Analyst baseline | Full design | Ratio | Lean design | Ratio |
+| --- | --- | --- | --- | --- | --- |
+| A. Budget | $0.0013 | about $0.0031 | **about 2.4x** | about $0.0022 | about 1.7x |
+| B. Quality | $0.0095 | about $0.024 | **about 2.5x** | about $0.017 | about 1.8x |
+
+(Working for A, full design: narrator 6,000 × $0.25 + 3,000 × $0.025 + 325 × $2.00 = $0.00223, plus 10% rewrites = $0.00245; helpers on gpt-5-nano about $0.00063; total about $0.0031. If the check ran on a mid-size model instead of a small one, the full design would be nearer 2.9x, as the Tech Lead found.)
+
+**Monthly AI cost per active player and kill criterion 3**
+
+The limit is 30% of price: **$3.90** at $12.99, or **about $3.33 (£2.50)** at £9.99 including VAT. These are the Analyst's figures.
+
+| Set-up | Light (240 turns) | Typical (600) | Heavy (2,000) | Against the limit |
 | --- | --- | --- | --- | --- |
-| Narrator | every turn | about 8,000 to 10,000 (rules and canon about 3,000, mostly cached; recent 6 to 8 turns about 4,000; retrieved memory and record about 1,500 to 2,000; player input) | about 250 to 400 | main model |
-| Bookkeeping update | every turn (can run after display) | about 3,000 | about 400 | small, cheap model |
-| Retrieval | every turn | text embeddings, negligible cost | | embedding model + database |
-| Contradiction check | every turn, or only on hard-fact changes | about 4,000 | about 150 | small or mid model |
-| Rewrite after failed check | expected 5% to 15% of turns | as narrator | as narrator | main model |
-| Consolidation (tidy record, refresh summaries) | about every 10 turns | about 6,000 | about 800 | small model |
+| Analyst A (for reference) | $0.31 | $0.78 | $2.60 | Under at every level |
+| A, full design | $0.74 | $1.85 | $6.20 | Light and typical under; **heavy over** |
+| A, lean design | $0.53 | $1.33 | $4.42 | Light and typical under; **heavy over** |
+| B, full design | $5.80 | $14.50 | $48 | **Over at every level** |
+| B, lean design | $4.03 | $10.10 | $33.60 | **Over at every level** (light just over) |
 
-- **Against a plain bounded narrator** (one call, about 6,000 tokens in): expect roughly **1.3 to 1.8 times** the cost per turn if the helper passes use a small model and the stable front of the prompt is cached. Caching rules and canon matters: providers charge about 10% (or less, on some models) of the normal input price for cached reads.
-- **Against "send the whole transcript"** (the CEO's chat trials): at about 850 tokens per exchange, turn 100 would send about 85,000 tokens and turn 200 about 170,000. Over a 100-turn story that is roughly 4 million input tokens, against roughly 1 million for the bounded design: **about a quarter of the cost, and it doesn't stop at a limit.**
-- **Proof-of-concept running cost:** 3 systems (Narra candidate plus 2 baselines) × 3 runs × 100 turns, plus judging and one 200-turn run, is roughly 1,500 to 2,500 AI calls. That is about **£20 to £80** depending on the models chosen. It is spend, so it needs CEO approval (spend limit £0, decision 0003).
+**What this means for kill criterion 3**
+
+- It is still "not hit, on conditions", but the conditions are tighter than the Analyst's notes say. Narra needs:
+  - a budget-class narrator;
+  - small-model helpers, with the contradiction check only on hard-fact turns;
+  - a cap on heavy play. To stay under £2.50 a month on set-up A, the cap is about **1,000 turns a month** (full design) or **1,500** (lean design). That is in line with how rivals meter play (AI Dungeon credits, Friends & Fables daily turns).
+- With a quality-class narrator, this memory design hits kill criterion 3 at every level of play unless the price is much higher.
+- So "can a budget narrator hold coherence with a good record?" is now a core question for the proof of concept (5.2, unknown 2), and the test's cost guardrail enforces it.
+
+**Against resending the whole transcript, allowing for caching (C2)**
+
+Working for set-up A, assuming the cache stays warm through a session. For OpenAI-style automatic caching there is no extra charge to write the cache; Claude charges 1.25x to write, which makes the whole transcript slightly dearer there.
+
+- **Per turn at turn n:** about $0.00077 + $0.0000213 × n. In this approach the whole story so far is cached and re-read at 10% of the input price. Only the newest exchange (about 850 tokens) and the output are paid in full.
+- **Selected turns:**
+
+| Turn | Whole transcript, per turn | Full design | Lean design |
+| --- | --- | --- | --- |
+| 50 | $0.0018 | $0.0031 | $0.0022 |
+| 100 | $0.0029 | $0.0031 | $0.0022 |
+| 200 | $0.0050 | $0.0031 | $0.0022 |
+| 600 | $0.0135 | $0.0031 | $0.0022 |
+
+- **Where the lines cross:** per turn, at about turn 110 (full design) and turn 70 (lean design). In cumulative cost, at about turn 215 (full design) and turn 135 (lean design). Before that, the cached whole transcript is cheaper.
+- **Return after a break:** caches expire within minutes to about an hour, so when a player comes back the whole story is sent once at full price. At turn 300 (about 257,000 tokens) that is about $0.064 on set-up A, the same as 20 to 30 turns of the memory design, every session.
+- **Hard ceiling:** at about 850 tokens a turn, a 400,000-token window fills at about 470 turns and a 1,000,000-token window at about 1,175. If a typical player's 600 turns a month go into one long story, the whole-transcript approach runs out within one to two months.
+- **Quality falls with length too** ("Lost in the Middle", "Context Rot"), so the whole transcript's recall is not guaranteed even while it fits.
+- **Conclusion:** cost alone doesn't justify a memory system for stories under about 100 to 200 turns. What justifies it is that Narra's premise is stories players return to over weeks, which outgrow any window, plus coherence. This is why baseline (a) is treated as a strong rival in the test, and why the hybrid variant (3.3, point 7) is worth trying.
+
+### 5.4 Proof-of-concept AI spend, including development runs (C8)
+
+The test is built around the budget tier. Costs are shown at quality-tier (set-up B) prices as the upper bound, because the judge runs on a mid-size model from a different provider, and the quality tier may need testing if the budget tier fails. Dollars are converted at the Analyst's assumed £0.75 to the dollar.
+
+| Item | AI calls (approx.) | Cost (approx.) |
+| --- | --- | --- |
+| Scored runs, script B: 3 systems × 3 runs × 100 turns (candidate about 4 calls a turn, module 7 about 2, whole transcript 1), budget tier | 2,100 | $3 to $5 |
+| Judge on the scored runs (1 call per turn per run, about 5,000 tokens in) | 900 | about $12 |
+| Same scored runs on the quality tier (only if the budget tier fails) | 3,000 | about $26 |
+| 200-turn stretch run, candidate plus baseline (a), with judging | 1,400 | about $10 |
+| Judge validation (human-labelled sample, 10 planted contradictions) and judging of the rival transcripts | 300 | about $4 |
+| **Scored subtotal** | **about 4,700 to 7,700** | **about $30 to $55 (£20 to £40)** |
+| Development runs on script A: about 40 runs averaging 50 turns, half on each tier, with judging | about 8,000 | about $55 |
+| Prompt trials, failures and retries (buffer of about 50% of development) | about 2,000 to 4,000 | about $25 to $45 |
+| **Development subtotal** | **about 10,000 to 12,000** | **about $80 to $100 (£60 to £75)** |
+| **Total** | **about 15,000 to 20,000** (my earlier figure of 1,500 to 2,500 was scored runs only, and undercounted those) | **about $110 to $155, so £80 to £115; asking for a range of £60 to £150 to allow for longer development** |
+
+**Recommendation for the CEO's spend decision:** a hard cap of **£150**, with the team stopping to report to the CEO if spend reaches **£100**. This matches the Tech Lead's suggestion. The amount is the CEO's decision. New API keys go only in session environment variables (standard 7), and any SDK or package the test harness installs needs a Security report first (standard 8).
 
 ---
 
 ## 6. Recommendation
 
-1. **A stage 3 proof of concept should be required.** It should be a narrow technical proof: no accounts, no billing, no polished interface. A script runs the 100-turn coherence test against a minimal narrator, story record and checker, and against the two baselines.
+1. **A stage 3 proof of concept should be required.** It should be a narrow technical proof: no accounts, no billing, no polished interface, no real customer data, nothing public. A script runs the 100-turn coherence test against a minimal narrator, story record and checker, and against the two baselines. The Tech Lead estimates about 2 weeks elapsed (8 to 12 agent working days), with a hard stop at 10 working days and the result reported as-is.
 2. **The riskiest assumption it must prove:**
-   > *An automatically maintained story record (characters, facts, items, threads), updated by the AI after every turn, stays accurate enough over 100+ turns, including a save-and-return, that a narrator reading only that record plus recent turns makes no major contradictions and no more than 3 minor ones, keeps at least 90% of characters and facts, keeps at least 5 of 6 threads, and does all this at a cost per turn within the Analyst's 30% limit.*
-3. **Kill or rework signal:** if the best candidate can't clearly beat the plain "whole transcript" baseline on the test, or only passes with a model too expensive for kill criterion 3, Narra's main point of difference isn't there. That should count as a kill or rework signal at gate 3.
-4. **Before stage 3 starts, three things are needed:** CEO approval of the proof-of-concept AI spend; a decision record choosing the AI provider(s), because the default stack doesn't cover one; and Security closing the old keys in the prototype files (already flagged by the Analyst).
-5. **Data note for later:** the story record will hold text players write, which may include personal details. When this is designed, those tables follow decision 0010 (each customer's data separated at database level, on every table, with tests). The embedding and AI providers are outside services that will receive player text, so they need listing in the plan's data table.
+   > *An automatically maintained story record (characters, facts, items, threads), updated by the AI after every turn, stays accurate enough over 100+ turns, including a fresh-process save-and-return, that a **budget-class narrator** reading only that record plus recent turns meets the thresholds in 4.1 on a script the builder has never seen. It must also cost no more than £2.50 per typical player-month, with heavy play capped.*
+
+   Passing only on a premium narrator counts as a fail on kill criterion 3.
+3. **It must also show the difference is visible:** in the blind side-by-side read against the whole-transcript baseline and at least one rival, a human can tell which keeps the story straight.
+4. **Kill or rework signal:** set out in the pre-registered outcomes in 4.1. A kill result counts as a hit on kill criterion 1 at gate 3.
+5. **Before stage 3 starts:**
+   - CEO approval of the proof-of-concept AI spend (cap £150, report at £100);
+   - a decision record choosing the AI provider(s), because the default stack doesn't cover one;
+   - a Security report for any package the harness installs;
+   - Security closing the old keys in the prototype files (already flagged by the Analyst);
+   - QA (or the Product Manager) writing scripts A and B and holding script B away from the builder.
+6. **Data note for later:** the story record will hold text players write, which may include personal details. When this is designed, those tables follow decision 0010 (each customer's data separated at database level, on every table, with tests). The embedding and AI providers are outside services that will receive player text, so they need listing in the plan's data table.
 
 ---
 
 ## 7. Sources
 
-Outside sources (fetched or searched 2026-12-04):
+Outside sources (fetched or searched 2026-12-04). "Verified" means the Tech Lead checked the wording against the live page on 2026-12-04.
 
-- AI Dungeon help, "Why does the AI forget or mix things up?": https://help.voyage.io/faq/why-does-the-ai-forget-or-mix-things-up (redirected from help.aidungeon.com)
-- AI Dungeon help, "What is the Memory System?": https://help.aidungeon.com/faq/the-memory-system
+- AI Dungeon help, "Why does the AI forget or mix things up?" (wording verified): https://help.voyage.io/faq/why-does-the-ai-forget-or-mix-things-up (redirected from help.aidungeon.com)
+- AI Dungeon help, "What is the Memory System?" (six actions per memory, verified by the Tech Lead): https://help.aidungeon.com/faq/the-memory-system
 - AI Dungeon help, context composition: https://help.aidungeon.com/faq/what-goes-into-the-context-sent-to-the-ai
 - AI Dungeon Story Cards: https://help.aidungeon.com/faq/story-cards
 - r/AIDungeon, "Dungeon AI's memory system is bad" (Feb 2025, via mirror): https://axebps-redlib.hf.space/r/AIDungeon/comments/1ivhg9n/dungeon_ais_memory_system_is_bad
-- TV Tropes, AI Dungeon 2: https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/AIDungeon2
+- TV Tropes, AI Dungeon 2 (paraphrased): https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/AIDungeon2
 - NovelAI Lorebook docs: https://docs.novelai.net/en/text/lorebook
 - NovelAI Story Settings (Memory, Author's Note): https://docs.novelai.net/en/text/editor/storysettings
 - SillyTavern World Info: https://docs.sillytavern.app/usage/core-concepts/worldinfo/
 - SillyTavern Data Bank / Vector Storage: https://docs.sillytavern.app/usage/core-concepts/data-bank/
 - SillyTavern Chat Vectorization: https://docs.sillytavern.app/extensions/chat-vectorization/
-- Friends & Fables help, "What game state can ACE see / update?": https://help.fables.gg/articles/4035786-what-game-state-can-ace-see-update
+- Friends & Fables help, "What game state can ACE see / update?" (captured through a summarising fetch; script-loaded page, not re-verified): https://help.fables.gg/articles/4035786-what-game-state-can-ace-see-update
 - Friends & Fables help, Memories: https://help.fables.gg/articles/2838157-memories
 - Friends & Fables patch notes (working context, planning): https://fables.gg/patch-notes/franz-20-working-context-lore-improved-planning-and-more
 - Character.AI memory complaints (third-party, indicative): https://www.roborhythms.com/character-ai-adds-chat-memories/ and https://www.roborhythms.com/why-character-ai-memory-broken/
-- Ma et al., "Can LLM Agents Stick to the Script? A Benchmark for Long-Horizon Consistency in Interactive Narratives" (NCP-Bench, ICML 2026): https://arxiv.org/abs/2608.08160
-- Li et al., "Lost in Stories: Consistency Bugs in Long Story Generation by LLMs" (ConStory-Bench, Findings of ACL 2026): https://arxiv.org/abs/2603.05890
-- Ahuja, Sclar, Tsvetkov, "Finding Flawed Fictions" (2025): https://arxiv.org/abs/2504.11900
+- Ma et al., "Can LLM Agents Stick to the Script? A Benchmark for Long-Horizon Consistency in Interactive Narratives" (NCP-Bench, accepted to ICML 2026; figures are under adversarial player interventions): https://arxiv.org/abs/2608.08160
+- Li et al., "Lost in Stories: Consistency Bugs in Long Story Generation by LLMs" (ConStory-Bench; venue unverified): https://arxiv.org/abs/2603.05890
+- Ahuja, Sclar, Tsvetkov, "Finding Flawed Fictions" (CoLM 2025): https://arxiv.org/abs/2504.11900
 - Liu et al., "Lost in the Middle: How Language Models Use Long Contexts" (TACL 2024): https://arxiv.org/abs/2307.03172
 - Chroma, "Context Rot" (July 2025): https://research.trychroma.com/context-rot
 - Fiction.LiveBench (via Epoch AI): https://epoch.ai/benchmarks/fictionlivebench
 - Packer et al., "MemGPT: Towards LLMs as Operating Systems": https://arxiv.org/abs/2310.08560 ; Letta docs: https://docs.letta.com/letta_memgpt
 - Anthropic pricing and prompt caching: https://platform.claude.com/docs/en/about-claude/pricing and https://platform.claude.com/docs/build-with-claude/prompt-caching
+- Model prices for all cost working: the Analyst's table in `work/P-002/research/2026-12-04-opportunity-research.md`, section 3.3 (OpenAI, Claude and Google pricing pages, 2026-12-04)
 - Cited from prior knowledge, not re-fetched today: Park et al., "Generative Agents" (arXiv 2304.03442); Yang et al., Re3 (arXiv 2210.06774) and DOC (arXiv 2212.10077).
 
 ## 8. What I read
 
 | File | Read in full? | Notes |
 | --- | --- | --- |
-| `Narra ST\7NarraRecapWriter.html` | Yes: the whole file, including the script block (lines 295 to 964) | Narrator plus separate recap writer |
-| `Narra ST\6NarraRevisedDesignOpenAICall.html` | Markup and script in full (lines 250 to 855). CSS styling (lines 1 to 249) skipped as instructed | Narrator writes prose and recap in one call |
+| `Narra ST\7NarraRecapWriter.html` | Yes: the whole file, including the script block (lines 295 to 964) | Narrator plus separate recap writer; reads the `canon` column |
+| `Narra ST\6NarraRevisedDesignOpenAICall.html` | Markup and script in full (lines 250 to 855). CSS styling (lines 1 to 249) skipped as instructed | Narrator writes prose and recap in one call; reads the `canon_json` column |
 | `Downloads\THIRD Narrative test.md` | Yes: all 2,279 lines, in five chunks | Ends in the size error |
+| `work/P-002/reviews/2026-12-04-tech-lead-check-feasibility.md` | Yes | The check this revision answers |
 | `decisions/log.md` entries 0036 to 0038 | Those entries in full | Gate 1 and conditions |
 | `decisions/0001-default-stack.md` | Yes | Stack check |
-| Opportunity Analyst notes | First 60 lines only | To avoid duplicating work |
-| `First Narrator Trial.txt`, other prototypes and onboarding files | **Not read** | Outside my brief. Facts about them come from the Analyst's notes and are attributed to them |
+| Opportunity Analyst notes | First 60 lines, plus the cost section (lines 142 to 187) in full | Prices, play levels and limits used in 5.3 |
+| `First Narrator Trial.txt`, modules 4 and 5, other prototypes and onboarding files | **Not read** | Outside my brief. Facts about them come from the Analyst's notes and are attributed to them |
 
 I did not read `decisions/0010`, `templates/plan.md`, `handoffs.md` or the charter for this note, because it is a stage 2 risk assessment rather than a plan. They will be read before any stage 3 or MVP plan.

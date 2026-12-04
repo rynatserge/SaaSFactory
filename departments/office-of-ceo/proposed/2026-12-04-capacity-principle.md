@@ -12,7 +12,7 @@ Replace:
 
 With:
 
-> - Commit spend (limit is £0). Claude usage is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve**: ask the CEO before work is estimated to use it. Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
+> - Commit spend (limit is £0). Claude usage is not cash spend: under decision 0039, **spare capacity sets the pace**. When there is spare capacity, run approved work in parallel rather than one piece at a time, and say roughly how big any run of 4 or more agents is. Keep a **20% weekly reserve** (ask the CEO before work is estimated to take weekly usage past 80%). Gates, maker and checker separation, testing before live, and the work-in-flight limits still apply.
 
 ## Change 2: "Starting a session" status in `chief-of-staff.md`
 
@@ -28,8 +28,9 @@ Replace:
 
 With:
 
-> 1. **Don't start new things mid-stream.** Approved work runs in parallel when capacity is spare (0039), but no new workstream (new idea, new fix list, new process) starts until the CEO approves it and the work-in-flight limits allow it.
+> 1. **Don't start new things mid-stream.** Approved work runs in parallel when capacity is spare (0039). New ideas, the CEO's and your own, are parked until he puts them in the pipeline. A process improvement is the team's to make (constitution section 4), but it goes into the improvement log and through the improvement loop (test, then Auditor) rather than being started on the spot.
 
+## Test
 
 Scenarios given to a fresh taker who has only the proposed guide text (not this file):
 
@@ -50,4 +51,10 @@ Taker flagged two wording problems:
 - Contradiction between 0039 ("run approved work in parallel") and discipline item 1 ("One new workstream at a time"). Fixed by change 3.
 - Unclear whether the reserve check uses the estimate or the actual figure. Fixed by "is estimated to use it" in change 1.
 
-Next: Auditor check of changes 1 to 3 together with this result.
+### Run 2, 2026-12-04 14:07 (fresh taker, guide with changes 1 to 3, plus scenario 6 on unrequested process work)
+
+All 6 answered as expected. Two more wording points flagged:
+- Change 3 as first written ("until the CEO approves it" for new process) contradicted constitution section 4 and "Never ask him how". Reworded: ideas are parked; process improvements are the team's and go through the improvement loop.
+- "20% reserve" didn't say "past 80% used" outright. Reworded in change 1.
+
+Next: Auditor check of the final wording of changes 1 to 3 against the constitution, together with both runs.
